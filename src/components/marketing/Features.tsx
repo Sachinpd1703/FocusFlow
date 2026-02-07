@@ -38,7 +38,7 @@ export default function Features() {
               <div className="space-y-2">
                 <div className="bg-blue-100 border-l-4 border-blue-500 p-4 rounded-lg">
                   <p className="text-sm font-semibold text-blue-900">
-                    Math – Calculus
+                    Data Structure – Arrays
                   </p>
                   <p className="text-xs text-blue-700">
                     9:00 AM – 11:00 AM
