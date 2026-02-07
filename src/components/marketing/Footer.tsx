@@ -29,7 +29,7 @@ export default function Footer() {
             </div>
 
             <p className="text-slate-600">
-              AI Productivity for Students
+              AI Productivity for Students.
             </p>
 
             <div className="flex items-center gap-3 pt-2">
