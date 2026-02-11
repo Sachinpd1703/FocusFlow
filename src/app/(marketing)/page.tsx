@@ -14,10 +14,10 @@ export default function MarketingPage() {
     <>
       <Navbar />
 
-      <main className="pt-32">
+      <main >
         {/* Hero & Trust */}
         <Hero />
-        <TrustedBy />
+        {/* <TrustedBy /> */}
 
         {/* Product */}
         <Features />
