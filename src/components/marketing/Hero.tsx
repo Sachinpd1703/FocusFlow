@@ -7,7 +7,6 @@ import {
   Check,
 } from "lucide-react";
 
-// ❌ Import line ko hta diya gaya hai
 // import hero from "../../../../public/hero-image.jpg";
 
 export default function Hero() {
