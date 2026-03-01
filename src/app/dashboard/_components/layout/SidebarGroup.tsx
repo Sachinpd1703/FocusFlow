@@ -1,0 +1,46 @@
+// src/app/dashboard/_components/layout/SidebarGroup.tsx
+
+import NavItem from "./NavItem"
+
+type SidebarItem = {
+  label: string
+  href: string
+  icon: React.ComponentType
+}
+
+type Props = {
+  title: string
+  items: SidebarItem[]
+  pathname: string
+  collapsed: boolean
+}
+
+export default function SidebarGroup({
+  title,
+  items,
+  pathname,
+  collapsed,
+}: Props) {
+  return (
+    <div className="space-y-3">
+      {/* Section Title */}
+      {!collapsed && (
+        <p className="text-xs font-medium uppercase tracking-wider text-neutral-400 px-3">
+          {title}
+        </p>
+      )}
+
+      {/* Navigation Items */}
+      <div className="space-y-1">
+        {items.map((item) => (
+          <NavItem
+            key={item.href}
+            item={item}
+            pathname={pathname}
+            collapsed={collapsed}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
