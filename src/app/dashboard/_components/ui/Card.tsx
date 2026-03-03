@@ -1,14 +1,17 @@
 // src/app/dashboard/_components/ui/Card.tsx
 
-import { ReactNode } from "react"
+import { ReactNode, HTMLAttributes } from "react"
 import clsx from "clsx"
 
-type Props = {
+type Props = HTMLAttributes<HTMLDivElement> & {
   children: ReactNode
-  className?: string
 }
 
-export default function Card({ children, className }: Props) {
+export default function Card({
+  children,
+  className,
+  ...props
+}: Props) {
   return (
     <div
       className={clsx(
@@ -16,6 +19,7 @@ export default function Card({ children, className }: Props) {
         "p-6",
         className
       )}
+      {...props}
     >
       {children}
     </div>

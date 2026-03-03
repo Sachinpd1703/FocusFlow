@@ -9,7 +9,7 @@ export default function DashboardPage() {
     <div className="space-y-8">
 
       {/* ============================= */}
-      {/* 1️⃣ Stats Overview */}
+      {/* 1️ - Stats Overview */}
       {/* ============================= */}
 
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -32,7 +32,7 @@ export default function DashboardPage() {
       </section>
 
       {/* ============================= */}
-      {/* 2️⃣ Quick Actions */}
+      {/* 2️ - Quick Actions */}
       {/* ============================= */}
 
       <section>
@@ -58,7 +58,7 @@ export default function DashboardPage() {
       </section>
 
       {/* ============================= */}
-      {/* 3️⃣ Recent Activity */}
+      {/* 3️ - Recent Activity */}
       {/* ============================= */}
 
       <section>
