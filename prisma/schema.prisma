@@ -5,9 +5,11 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
 //----------------------------------------------------------
 // ENUMS
 //----------------------------------------------------------
+
 enum NoteStatus {
   DRAFT
   ORGANIZED
@@ -42,12 +44,16 @@ model User {
 
   // Relations
   spaces         Space[]
+  subjects       Subject[]
+  chapters       Chapter[]
   notes          Note[]
   driveFolders   DriveFolder[]
   embeddings     NoteEmbedding[]
 
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
+
+  @@index([googleId])
 }
 
 //----------------------------------------------------------
@@ -62,8 +68,8 @@ model Space {
   userId    String
   user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  position  Float
-  isDefault Boolean @default(false)
+  position  Float    @default(0)
+  isDefault Boolean  @default(false)
 
   subjects  Subject[]
   notes     Note[]
@@ -76,17 +82,20 @@ model Space {
 }
 
 //----------------------------------------------------------
-// SUBJECT (Only used in Academic space)
+// SUBJECT (Used mainly in Academic space)
 //----------------------------------------------------------
 
 model Subject {
   id        String   @id @default(cuid())
   name      String
 
+  userId    String
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   spaceId   String
   space     Space @relation(fields: [spaceId], references: [id], onDelete: Cascade)
 
-  position  Float
+  position  Float  @default(0)
 
   chapters  Chapter[]
   notes     Note[]
@@ -106,10 +115,13 @@ model Chapter {
   id        String   @id @default(cuid())
   name      String
 
+  userId    String
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   subjectId String
   subject   Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
 
-  position  Float
+  position  Float   @default(0)
 
   notes     Note[]
 
@@ -121,7 +133,8 @@ model Chapter {
 }
 
 //----------------------------------------------------------
-// NOTE (Core Entity - NO CONTENT STORED)
+// NOTE (Core Entity — metadata only)
+// NOTE CONTENT IS STORED IN GOOGLE DRIVE
 //----------------------------------------------------------
 
 model Note {
@@ -131,7 +144,7 @@ model Note {
   title         String?
   status        NoteStatus @default(DRAFT)
 
-  // Organization (Optional while Draft)
+  // Organization (nullable while draft)
   spaceId       String?
   subjectId     String?
   chapterId     String?
@@ -140,15 +153,15 @@ model Note {
   subject       Subject? @relation(fields: [subjectId], references: [id], onDelete: SetNull)
   chapter       Chapter? @relation(fields: [chapterId], references: [id], onDelete: SetNull)
 
-  // Drive Reference
+  // Drive File Reference
   driveFileId   String   @unique
   driveFolderId String
 
   // Ordering
-  position      Float
+  position      Float    @default(0)
   isPinned      Boolean  @default(false)
 
-  // AI Metadata (NOT full content)
+  // Metadata (AI-ready but optional)
   wordCount      Int?
   readingTime    Int?
   summary        String?
@@ -163,9 +176,9 @@ model Note {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
-//----------------------------------------------------------
+  //----------------------------------------------------------
   // Index Strategy
-//----------------------------------------------------------
+  //----------------------------------------------------------
 
   @@index([userId])
   @@index([status])
@@ -196,7 +209,7 @@ model DriveFolder {
   parent         DriveFolder? @relation("FolderHierarchy", fields: [parentId], references: [id])
   children       DriveFolder[] @relation("FolderHierarchy")
 
-  // Mapping to hierarchy (nullable depending on type)
+  // Optional mapping to metadata hierarchy
   spaceId        String?
   subjectId      String?
   chapterId      String?
@@ -207,10 +220,13 @@ model DriveFolder {
   @@index([spaceId])
   @@index([subjectId])
   @@index([chapterId])
+
+  // Prevent duplicate mappings
+  @@unique([userId, type, spaceId, subjectId, chapterId])
 }
 
 //----------------------------------------------------------
-// EMBEDDINGS (For Future AI Semantic Search)
+// NOTE EMBEDDINGS (Future AI Semantic Search)
 //----------------------------------------------------------
 
 model NoteEmbedding {
@@ -222,7 +238,7 @@ model NoteEmbedding {
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  // Store reference to vector DB (Pinecone, Supabase, etc.)
+  // Vector reference (Pinecone / Supabase / Weaviate)
   vectorId  String
 
   createdAt DateTime @default(now())
