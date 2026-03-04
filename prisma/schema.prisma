@@ -6,12 +6,242 @@ datasource db {
   provider = "postgresql"
 }
 
+//----------------------------------------------------------
+// ENUMS
+//----------------------------------------------------------
+
+enum NoteStatus {
+  DRAFT
+  ORGANIZED
+  ARCHIVED
+}
+
+enum SpaceType {
+  ACADEMIC
+  PROJECT
+  PERSONAL
+  CUSTOM
+}
+
+enum FolderType {
+  ROOT
+  SPACE
+  SUBJECT
+  CHAPTER
+  RECENT
+}
+
+//----------------------------------------------------------
+// USER
+//----------------------------------------------------------
+
 model User {
   id             String   @id @default(uuid())
   googleId       String   @unique
   email          String   @unique
   name           String?
   profilePicture String?
+
+  // Relations
+  spaces         Space[]
+  subjects       Subject[]
+  chapters       Chapter[]
+  notes          Note[]
+  driveFolders   DriveFolder[]
+  embeddings     NoteEmbedding[]
+
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
+
+  @@index([googleId])
+}
+
+//----------------------------------------------------------
+// SPACE (Top-Level Organization)
+//----------------------------------------------------------
+
+model Space {
+  id        String   @id @default(cuid())
+  name      String
+  type      SpaceType
+
+  userId    String
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  position  Float    @default(0)
+  isDefault Boolean  @default(false)
+
+  subjects  Subject[]
+  notes     Note[]
+
+  createdAt DateTime @default(now())
+
+  @@unique([userId, name])
+  @@index([userId])
+  @@index([userId, position])
+}
+
+//----------------------------------------------------------
+// SUBJECT (Used mainly in Academic space)
+//----------------------------------------------------------
+
+model Subject {
+  id        String   @id @default(cuid())
+  name      String
+
+  userId    String
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  spaceId   String
+  space     Space @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+
+  position  Float  @default(0)
+
+  chapters  Chapter[]
+  notes     Note[]
+
+  createdAt DateTime @default(now())
+
+  @@unique([spaceId, name])
+  @@index([spaceId])
+  @@index([spaceId, position])
+}
+
+//----------------------------------------------------------
+// CHAPTER
+//----------------------------------------------------------
+
+model Chapter {
+  id        String   @id @default(cuid())
+  name      String
+
+  userId    String
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  subjectId String
+  subject   Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  position  Float   @default(0)
+
+  notes     Note[]
+
+  createdAt DateTime @default(now())
+
+  @@unique([subjectId, name])
+  @@index([subjectId])
+  @@index([subjectId, position])
+}
+
+//----------------------------------------------------------
+// NOTE (Core Entity — metadata only)
+// NOTE CONTENT IS STORED IN GOOGLE DRIVE
+//----------------------------------------------------------
+
+model Note {
+  id            String   @id @default(cuid())
+
+  // Basic Info
+  title         String?
+  status        NoteStatus @default(DRAFT)
+
+  // Organization (nullable while draft)
+  spaceId       String?
+  subjectId     String?
+  chapterId     String?
+
+  space         Space?   @relation(fields: [spaceId], references: [id], onDelete: SetNull)
+  subject       Subject? @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  chapter       Chapter? @relation(fields: [chapterId], references: [id], onDelete: SetNull)
+
+  // Drive File Reference
+  driveFileId   String   @unique
+  driveFolderId String
+
+  // Ordering
+  position      Float    @default(0)
+  isPinned      Boolean  @default(false)
+
+  // Metadata (AI-ready but optional)
+  wordCount      Int?
+  readingTime    Int?
+  summary        String?
+  summaryVersion Int?
+
+  // Ownership
+  userId        String
+  user          User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  embedding     NoteEmbedding?
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  //----------------------------------------------------------
+  // Index Strategy
+  //----------------------------------------------------------
+
+  @@index([userId])
+  @@index([status])
+  @@index([spaceId])
+  @@index([subjectId])
+  @@index([chapterId])
+
+  @@index([userId, status])
+  @@index([spaceId, position])
+  @@index([chapterId, position])
+}
+
+//----------------------------------------------------------
+// DRIVE FOLDER CACHE
+//----------------------------------------------------------
+
+model DriveFolder {
+  id             String   @id @default(cuid())
+  googleFolderId String   @unique
+
+  name           String
+  type           FolderType
+
+  userId         String
+  user           User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  parentId       String?
+  parent         DriveFolder? @relation("FolderHierarchy", fields: [parentId], references: [id])
+  children       DriveFolder[] @relation("FolderHierarchy")
+
+  // Optional mapping to metadata hierarchy
+  spaceId        String?
+  subjectId      String?
+  chapterId      String?
+
+  createdAt      DateTime @default(now())
+
+  @@index([userId])
+  @@index([spaceId])
+  @@index([subjectId])
+  @@index([chapterId])
+
+  // Prevent duplicate mappings
+  @@unique([userId, type, spaceId, subjectId, chapterId])
+}
+
+//----------------------------------------------------------
+// NOTE EMBEDDINGS (Future AI Semantic Search)
+//----------------------------------------------------------
+
+model NoteEmbedding {
+  id        String   @id @default(cuid())
+
+  noteId    String   @unique
+  note      Note     @relation(fields: [noteId], references: [id], onDelete: Cascade)
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Vector reference (Pinecone / Supabase / Weaviate)
+  vectorId  String
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
 }
