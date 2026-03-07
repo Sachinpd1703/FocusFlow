@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getPrismaClient } from "@/lib/prisma";
 import { getUser } from "@/lib/auth/getUser"; // Apne auth helper ka path match kar lena
 
-import { createDriveClient, getFile } from "@/services/drive";
+import { createDriveClient, getFile, updateFile } from "@/services/drive";
 
 export async function GET(
   req: NextRequest,
@@ -50,6 +50,66 @@ export async function GET(
     console.error("Fetch Note Content Error:", error);
     return NextResponse.json(
       { error: "Failed to fetch note content" },
+      { status: 500 }
+    );
+  }
+}
+
+export async function PATCH(
+  req: NextRequest,
+  { params }: { params: Promise<{ noteId: string }> }
+) {
+  try {
+    const prisma = getPrismaClient();
+    const user = await getUser();
+
+    if (!user || !user.accessToken) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const { noteId } = await params;
+    const body = await req.json().catch(() => null);
+
+    if (!body || !body.blocks) {
+      return NextResponse.json(
+        { error: "Invalid payload: Blocks are required" },
+        { status: 400 }
+      );
+    }
+
+    // 1️⃣ Verify Ownership & Get Drive File ID
+    const note = await prisma.note.findFirst({
+      where: {
+        id: noteId,
+        userId: user.id,
+      },
+    });
+
+    if (!note) {
+      return NextResponse.json({ error: "Note not found" }, { status: 404 });
+    }
+
+    // 2️⃣ Setup Drive Client
+    const drive = createDriveClient(user.accessToken);
+
+    // 3️⃣ Overwrite File in Google Drive
+    await updateFile(drive, note.driveFileId, body);
+
+    // 4️⃣ Update `updatedAt` in DB Metadata
+    await prisma.note.update({
+      where: { id: note.id },
+      data: {
+        title: body.title || note.title, // Agar title change hua hai toh DB me bhi update karo
+        updatedAt: new Date(),
+      },
+    });
+
+    return NextResponse.json({ success: true, message: "Saved successfully" }, { status: 200 });
+
+  } catch (error) {
+    console.error("Autosave API Error:", error);
+    return NextResponse.json(
+      { error: "Failed to autosave note" },
       { status: 500 }
     );
   }
