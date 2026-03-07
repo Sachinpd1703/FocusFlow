@@ -6,10 +6,10 @@ import StarterKit from "@tiptap/starter-kit";
 import Placeholder from "@tiptap/extension-placeholder";
 import { useState } from "react";
 import { useNoteContent } from "../queries/notesQueries";
-import { useUpdateNote } from "../mutations/updateNote";
-import { NoteContent, NoteBlock } from "@/types/noteContent";
+import { NoteContent } from "@/types/noteContent";
+import { useAutosave } from "../hooks/useAutosave";
 
-// 1️⃣ THE INNER COMPONENT (Renders only WHEN data is fully loaded)
+// 1️ - THE INNER COMPONENT (Renders only WHEN data is fully loaded)
 function EditorInner({
   noteId,
   initialContent,
@@ -17,9 +17,6 @@ function EditorInner({
   noteId: string;
   initialContent: NoteContent;
 }) {
-  const { mutate: saveNote, isPending: isSaving } = useUpdateNote(noteId);
-
-  // No useEffect needed! We initialize state directly from the loaded props.
   const [title, setTitle] = useState(initialContent.title || "");
 
   const editor = useEditor({
@@ -31,36 +28,18 @@ function EditorInner({
     ],
     editorProps: {
       attributes: {
-        class:
-          "prose prose-slate sm:prose-lg max-w-none focus:outline-none min-h-[500px] outline-none",
+        class: "prose prose-slate sm:prose-lg max-w-none focus:outline-none min-h-[500px] outline-none",
       },
     },
     autofocus: true,
     immediatelyRender: false,
-    // TipTap directly supports setting initial content on initialization!
-    content:
-      initialContent.blocks && initialContent.blocks.length > 0
-        ? {
-            type: "doc",
-            content: initialContent.blocks as unknown as JSONContent[],
-          }
-        : undefined,
+    content: initialContent.blocks && initialContent.blocks.length > 0 
+      ? { type: "doc", content: initialContent.blocks as unknown as JSONContent[] } 
+      : undefined,
   });
 
-  // 🔥 Manual Save Function
-  const handleSave = () => {
-    if (!editor) return;
-
-    const json = editor.getJSON();
-    // Replaced 'any' with proper TS bridging (unknown -> Target Type)
-    const blocks = (json.content || []) as unknown as NoteBlock[];
-
-    saveNote({
-      version: 1,
-      title: title,
-      blocks: blocks,
-    });
-  };
+  // Yahan humne Autosave hook laga diya!
+  const { saveStatus, markTitleUnsaved } = useAutosave({ noteId, editor, title });
 
   return (
     <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8 h-full flex flex-col">
@@ -69,23 +48,27 @@ function EditorInner({
           type="text"
           placeholder="Untitled Note"
           value={title}
-          onChange={(e) => setTitle(e.target.value)}
+          onChange={(e) => {
+            setTitle(e.target.value); // React ko update karo
+            markTitleUnsaved(); // Autosave timer ko trigger karo
+          }}
           className="text-4xl font-bold text-gray-900 border-none outline-none w-full bg-transparent placeholder-gray-300"
         />
-
-        <button
-          onClick={handleSave}
-          disabled={isSaving}
-          className={`ml-4 px-5 py-2 rounded-lg font-medium text-white whitespace-nowrap transition-all shadow-sm ${
-            isSaving
-              ? "bg-gray-400 cursor-not-allowed"
-              : "bg-green-600 hover:bg-green-700 active:scale-95"
-          }`}
-        >
-          {isSaving ? "Saving..." : "💾 Save Note"}
-        </button>
+        
+        {/* THE INVISIBLE AUTOSAVE INDICATOR */}
+        <div className="ml-4 px-3 py-1 rounded-full text-sm font-medium flex items-center gap-2 bg-gray-50 border border-gray-200 text-gray-500 whitespace-nowrap">
+          {saveStatus === "Unsaved" && (
+            <><span className="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span> Unsaved</>
+          )}
+          {saveStatus === "Saving..." && (
+            <><svg className="animate-spin h-4 w-4 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Saving...</>
+          )}
+          {saveStatus === "Saved" && (
+            <><span className="text-green-500">✓</span> Saved to Drive</>
+          )}
+        </div>
       </div>
-
+      
       <div className="text-gray-800 flex-1 overflow-y-auto">
         <EditorContent editor={editor} />
       </div>
@@ -93,7 +76,7 @@ function EditorInner({
   );
 }
 
-// 2️⃣ THE WRAPPER COMPONENT (Handles fetching and loading states)
+// 2️ - THE WRAPPER COMPONENT (Handles fetching and loading states)
 export default function Editor({ noteId }: { noteId: string }) {
   const { data: noteContent, isLoading, isError } = useNoteContent(noteId);
 
