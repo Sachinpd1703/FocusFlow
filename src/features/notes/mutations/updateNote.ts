@@ -1,0 +1,21 @@
+// src/features/notes/mutations/updateNote.ts
+
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { updateNoteContent } from "../api/updateContent";
+import { notesKeys } from "../queries/notesKeys";
+import { NoteContent } from "@/types/noteContent";
+
+export function useUpdateNote(noteId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (content: NoteContent) => updateNoteContent(noteId, content),
+    onSuccess: () => {
+      // 1. Sidebar drafts list ko refresh karo (taaki naya title / date dikhe)
+      queryClient.invalidateQueries({ queryKey: notesKeys.drafts() });
+      
+      // 2. Is specific note ki details ko bhi cache me fresh mark karo
+      queryClient.invalidateQueries({ queryKey: notesKeys.detail(noteId) });
+    },
+  });
+}
