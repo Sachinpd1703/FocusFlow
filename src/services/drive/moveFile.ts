@@ -14,7 +14,7 @@ export async function moveFile(
       fileId,
       addParents: newFolderId,
       removeParents: oldFolderId,
-      fields: "id, parents",
+      fields: "id, parents", // Atomic update to prevent orphan files
     });
   } catch (error) {
     handleDriveError(error);
