@@ -11,6 +11,7 @@ export async function retryDriveOperation<T>(
       return await operation();
     } catch (error) {
       lastError = error;
+      // Wait before retrying (exponential backoff)
       await new Promise((res) => setTimeout(res, 500 * (i + 1)));
     }
   }
