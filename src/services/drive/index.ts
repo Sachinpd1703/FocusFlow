@@ -9,3 +9,4 @@ export * from "./getFile";
 export * from "./deleteFile";
 export * from "./driveErrors";
 export * from "./retryDriveOperation";
+export * from "./initializeFolders";

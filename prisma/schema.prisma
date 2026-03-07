@@ -41,6 +41,8 @@ model User {
   email          String   @unique
   name           String?
   profilePicture String?
+  accessToken    String?
+  refreshToken   String?
 
   // Relations
   spaces         Space[]
