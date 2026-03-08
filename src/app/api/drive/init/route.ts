@@ -17,7 +17,7 @@ export async function POST() {
     }
 
     // 2️ - Create Drive Client
-    const drive = createDriveClient(user.accessToken);
+    const drive = createDriveClient(user.accessToken, user.refreshToken, user.id);
 
     // 3️ - Initialize Folders
     const result = await initializeUserDriveFolders(drive, user.id);

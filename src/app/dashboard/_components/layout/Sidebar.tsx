@@ -3,7 +3,7 @@
 "use client"
 
 import { Dispatch, SetStateAction } from "react"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import SidebarGroup from "./SidebarGroup"
 
 type Props = {
@@ -102,8 +102,7 @@ export default function Sidebar({ collapsed }: Props) {
           collapsed={collapsed}
         />
       </div>
-
-      {/* Bottom Section (Profile Placeholder) */}
+      
       <div className="border-t border-neutral-200 p-4">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-full bg-neutral-300" />
@@ -114,6 +113,11 @@ export default function Sidebar({ collapsed }: Props) {
             </div>
           )}
         </div>
+        {!collapsed && (
+          <div className="mt-3 flex justify-center hover:bg-gray-100 rounded-md">
+            <LogoutButton />
+          </div>
+        )}
       </div>
     </aside>
   )
@@ -169,6 +173,27 @@ function ChartIcon() {
       <path d="M4 20V10M10 20V4M16 20v-8M22 20H2" />
     </svg>
   )
+}
+
+function LogoutButton() {
+  const router = useRouter();
+  const handleLogout = async () => {
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+      router.push("/");
+    } catch (err) {
+      console.error("Logout failed", err);
+    }
+  };
+
+  return (
+    <button
+      onClick={handleLogout}
+      className="w-full text-center text-sm text-red-600 hover:text-red-700"
+    >
+      Logout
+    </button>
+  );
 }
 
 function TimerIcon() {

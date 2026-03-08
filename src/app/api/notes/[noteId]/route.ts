@@ -36,7 +36,7 @@ export async function DELETE(
 
     // 2️ - Agar Note ke paas Drive File ID hai, toh Google Drive se physically delete karo
     if (note.driveFileId) {
-      const drive = createDriveClient(user.accessToken);
+      const drive = createDriveClient(user.accessToken, user.refreshToken, user.id);
       await deleteFile(drive, note.driveFileId);
     }
 

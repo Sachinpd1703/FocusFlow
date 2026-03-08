@@ -8,6 +8,7 @@ export interface AuthUser {
   name?: string;
   profilePicture?: string;
   accessToken?: string; // For Google Drive access
+  refreshToken: string | null; // Google Drive refresh token
 }
 
 export async function getUser(): Promise<AuthUser | null> {
@@ -39,6 +40,7 @@ export async function getUser(): Promise<AuthUser | null> {
         name: true,
         profilePicture: true,
         accessToken: true,
+        refreshToken: true,
       },
     });
 
@@ -52,6 +54,7 @@ export async function getUser(): Promise<AuthUser | null> {
       name: user.name || undefined,
       profilePicture: user.profilePicture || undefined,
       accessToken: user.accessToken || undefined,
+      refreshToken: user.refreshToken || null,
     };
   } catch (error) {
     console.error("Error getting user:", error);
