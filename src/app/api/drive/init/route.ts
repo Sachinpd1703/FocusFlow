@@ -1,7 +1,7 @@
 // src/app/api/drive/init/route.ts
 
 import { NextResponse } from "next/server";
-import { getUser } from "@/lib/auth/getUser"; // Ya jo bhi tumhara auth helper hai (e.g., "@/lib/auth/getUser")
+import { getUser } from "@/lib/auth/getUser";
 import { createDriveClient, initializeUserDriveFolders } from "@/services/drive";
 
 export async function POST() {

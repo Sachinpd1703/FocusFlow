@@ -10,6 +10,9 @@ export function useUpdateNote(noteId: string) {
 
   return useMutation({
     mutationFn: (content: NoteContent) => updateNoteContent(noteId, content),
+    //  Background Retry Logic
+    retry: 3, // 3 baar try karega fail hone par
+    retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 10000), // Exponential backoff (1s, 2s, 4s...)
     onSuccess: () => {
       // 1. Sidebar drafts list ko refresh karo (taaki naya title / date dikhe)
       queryClient.invalidateQueries({ queryKey: notesKeys.drafts() });

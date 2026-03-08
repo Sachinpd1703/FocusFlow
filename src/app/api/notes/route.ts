@@ -2,11 +2,44 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { getPrismaClient } from "@/lib/prisma";
-import { getUser } from "@/lib/auth/getUser"; // Apna correct auth helper import use karna
+import { getUser } from "@/lib/auth/getUser"; 
 
 import { createDriveClient, createFile } from "@/services/drive";
 import { createNoteSchema } from "@/validators/noteValidator";
 import { DEFAULT_NOTE_CONTENT } from "@/constants/defaultNoteContent";
+
+export async function GET(req: NextRequest) {
+  try {
+    const prisma = getPrismaClient();
+    const user = await getUser();
+
+    if (!user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    // URL se search parameters nikalo
+    const { searchParams } = new URL(req.url);
+    const subjectId = searchParams.get("subjectId");
+
+    const whereClause = {
+      userId: user.id,
+      ...(subjectId ? { subjectId } : {}), // Agar subjectId hai, toh object me add kar do
+    };
+
+    const notes = await prisma.note.findMany({
+      where: whereClause,
+      orderBy: { updatedAt: "desc" },
+    });
+
+    return NextResponse.json({ success: true, notes }, { status: 200 });
+  } catch (error) {
+    console.error("Fetch Notes API Error:", error);
+    return NextResponse.json(
+      { error: "Failed to fetch notes" },
+      { status: 500 }
+    );
+  }
+}
 
 export async function POST(req: NextRequest) {
   try {
