@@ -57,6 +57,11 @@ export default function Sidebar({ collapsed }: Props) {
               href: "/dashboard/tasks",
               icon: CheckIcon,
             },
+            {
+              label: "WorkSpace",
+              href: "/dashboard/workspace",
+              icon: CheckIcon,
+            },
           ]}
           collapsed={collapsed}
         />
