@@ -5,19 +5,16 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import NewNoteButton from "./NewNoteButton";
 import { useWorkspace } from "../workspace/queries/workspaceQueries";
-import { useState } from "react";
+import { useState, Suspense } from "react";
 
-export default function NotesSidebar() {
+function NotesSidebarContent() {
   const searchParams = useSearchParams();
   const currentView = searchParams.get("view");
   const currentSubjectId = searchParams.get("subjectId");
   
   const { data: workspace, isLoading } = useWorkspace();
 
-  // Simple state to toggle Space dropdowns
-  const [expandedSpaces, setExpandedSpaces] = useState<Record<string, boolean>>({
-    // By default, let's keep the first space open if we want, or all closed.
-  });
+  const [expandedSpaces, setExpandedSpaces] = useState<Record<string, boolean>>({});
 
   const toggleSpace = (spaceId: string) => {
     setExpandedSpaces(prev => ({ ...prev, [spaceId]: !prev[spaceId] }));
@@ -25,7 +22,6 @@ export default function NotesSidebar() {
 
   return (
     <aside className="w-64 border-r border-gray-200 h-full p-4 flex flex-col gap-6 bg-gray-50/50 overflow-y-auto">
-      
       {/* Create Note Button */}
       <div>
         <NewNoteButton />
@@ -50,7 +46,7 @@ export default function NotesSidebar() {
         </nav>
       </div>
 
-      {/* Dynamic Workspace (Spaces & Subjects) */}
+      {/* Dynamic Workspace */}
       <div className="flex-1">
         <div className="font-semibold text-gray-500 text-xs uppercase tracking-wider mb-2 flex items-center justify-between">
           <span>My Spaces</span>
@@ -62,7 +58,6 @@ export default function NotesSidebar() {
           <nav className="flex flex-col gap-1">
             {workspace?.map((space) => (
               <div key={space.id} className="mb-2">
-                {/* Space Header (Click to expand/collapse) */}
                 <button 
                   onClick={() => toggleSpace(space.id)}
                   className="w-full flex items-center justify-between text-gray-800 px-2 py-1.5 rounded-md hover:bg-gray-200 transition-colors text-sm font-semibold"
@@ -72,7 +67,6 @@ export default function NotesSidebar() {
                   </span>
                 </button>
 
-                {/* Subjects under this Space */}
                 {expandedSpaces[space.id] && (
                   <div className="ml-4 mt-1 flex flex-col gap-1 border-l-2 border-gray-100 pl-2">
                     {space.subjects.length === 0 ? (
@@ -100,5 +94,13 @@ export default function NotesSidebar() {
         )}
       </div>
     </aside>
+  );
+}
+
+export default function NotesSidebar() {
+  return (
+    <Suspense fallback={<div className="w-64 border-r border-gray-200 h-full p-4 bg-gray-50/50 animate-pulse">Loading sidebar...</div>}>
+      <NotesSidebarContent />
+    </Suspense>
   );
 }
