@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
     }
 
     // 2️ - Create Folder in Google Drive
-    const drive = createDriveClient(user.accessToken);
+    const drive = createDriveClient(user.accessToken, user.refreshToken, user.id);
     const googleFolderId = await createFolder(drive, name, spaceDriveFolder.googleFolderId);
 
     if (!googleFolderId) {

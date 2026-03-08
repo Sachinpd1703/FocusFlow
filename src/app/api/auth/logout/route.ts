@@ -1,16 +1,19 @@
-export const runtime = "nodejs";
-
+// src/app/api/auth/logout/route.ts
 import { NextResponse } from "next/server";
 
 export async function POST() {
-  const response = NextResponse.json({
-    message: "Logged out successfully",
-  });
+  try {
+    const response = NextResponse.json(
+      { success: true, message: "Logged out successfully" },
+      { status: 200 }
+    );
 
-  response.cookies.set("focusflow_token", "", {
-    expires: new Date(0),
-    path: "/",
-  });
+    // Cookie delete karne ka Next.js App Router tareeqa
+    response.cookies.delete("focusflow_token");
 
-  return response;
-} 
+    return response;
+  } catch (error) {
+    console.error("Logout Error:", error);
+    return NextResponse.json({ error: "Failed to logout" }, { status: 500 });
+  }
+}

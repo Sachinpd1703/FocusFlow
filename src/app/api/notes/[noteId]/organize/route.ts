@@ -30,7 +30,7 @@ export async function PATCH(
 
     const { spaceId, subjectId, chapterId, targetDriveFolderId } = body;
 
-    // 1️⃣ Verify Ownership
+    // 1️ - Verify Ownership
     const note = await prisma.note.findFirst({
       where: {
         id: noteId,
@@ -42,7 +42,7 @@ export async function PATCH(
       return NextResponse.json({ error: "Note not found" }, { status: 404 });
     }
 
-    // 2️⃣ Resolve Target Google Drive Folder ID
+    // 2️ - Resolve Target Google Drive Folder ID
     // Production me ya toh frontend seedha targetDriveFolderId bhejta hai, 
     // ya hum DB se chapterId/spaceId ke through nikalte hain.
     let targetFolderGoogleId = targetDriveFolderId;
@@ -68,10 +68,10 @@ export async function PATCH(
       targetFolderGoogleId = folderRecord.googleFolderId;
     }
 
-    // 3️⃣ Setup Drive Client
-    const drive = createDriveClient(user.accessToken);
+    // 3️ - Setup Drive Client
+    const drive = createDriveClient(user.accessToken, user.refreshToken, user.id);
 
-    // 4️⃣ Move File in Google Drive (Atomic Update)
+    // 4️ - Move File in Google Drive (Atomic Update)
     await moveFile(
       drive,
       note.driveFileId,
@@ -79,7 +79,7 @@ export async function PATCH(
       targetFolderGoogleId // New parent
     );
 
-    // 5️⃣ Update DB Metadata
+    // 5️ - Update DB Metadata
     const updatedNote = await prisma.note.update({
       where: { id: note.id },
       data: {
