@@ -4,25 +4,16 @@
 import { useSearchParams } from "next/navigation";
 import { useDraftNotes, useNotes } from "../queries/notesQueries";
 import Link from "next/link";
+import { Suspense } from "react";
 
-export default function NotesList() {
+function NotesListContent() {
   const searchParams = useSearchParams();
   const subjectId = searchParams.get("subjectId");
   
-  // Agar URL mein subjectId hai, toh subject ke notes lao, warna drafts lao
   const isSubjectView = !!subjectId;
 
-  const { 
-    data: draftsData, 
-    isLoading: isLoadingDrafts, 
-    isError: isDraftsError 
-  } = useDraftNotes();
-
-  const { 
-    data: subjectNotesData, 
-    isLoading: isLoadingSubjectNotes, 
-    isError: isSubjectNotesError 
-  } = useNotes(subjectId);
+  const { data: draftsData, isLoading: isLoadingDrafts, isError: isDraftsError } = useDraftNotes();
+  const { data: subjectNotesData, isLoading: isLoadingSubjectNotes, isError: isSubjectNotesError } = useNotes(subjectId);
 
   const isLoading = isSubjectView ? isLoadingSubjectNotes : isLoadingDrafts;
   const isError = isSubjectView ? isSubjectNotesError : isDraftsError;
@@ -74,5 +65,13 @@ export default function NotesList() {
         ))}
       </div>
     </div>
+  );
+}
+
+export default function NotesList() {
+  return (
+    <Suspense fallback={<div className="p-8 text-gray-500 animate-pulse">Loading list...</div>}>
+      <NotesListContent />
+    </Suspense>
   );
 }
