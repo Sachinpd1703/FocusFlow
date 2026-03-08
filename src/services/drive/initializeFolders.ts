@@ -45,6 +45,7 @@ export async function initializeUserDriveFolders(
       { name: "Recent", type: "RECENT" },
     ] as const;
 
+
     // 4️ - Create Subfolders in Drive & Save to DB
     for (const folder of subfolders) {
       const subFolderDriveId = await createFolder(
@@ -53,6 +54,18 @@ export async function initializeUserDriveFolders(
         rootDriveFolderId // Parent is the FocusFlow root folder
       );
 
+      let newSpaceId = undefined;
+      if (folder.type === "SPACE") {
+        const newSpace = await prisma.space.create({
+          data: {
+            name: folder.name,
+            type: folder.name.toUpperCase() as "ACADEMIC" | "PROJECT" | "PERSONAL", 
+            userId: userId,
+          },
+        });
+        newSpaceId = newSpace.id;
+      }
+
       await prisma.driveFolder.create({
         data: {
           googleFolderId: subFolderDriveId,
@@ -60,6 +73,7 @@ export async function initializeUserDriveFolders(
           type: folder.type,
           userId: userId,
           parentId: rootRecord.id,
+          spaceId: newSpaceId,
         },
       });
     }

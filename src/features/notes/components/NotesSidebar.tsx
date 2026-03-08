@@ -19,10 +19,10 @@ export default function NotesSidebar() {
         </div>
         <nav className="flex flex-col gap-1">
           <Link href="/dashboard/notes?space=academic" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md hover:bg-blue-50 transition-colors text-sm font-medium">
-            📚 Academic
+            Academic
           </Link>
           <Link href="/dashboard/notes?space=project" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md hover:bg-blue-50 transition-colors text-sm font-medium">
-            🚀 Project
+            Project
           </Link>
         </nav>
       </div>
