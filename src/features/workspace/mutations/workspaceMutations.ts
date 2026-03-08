@@ -55,3 +55,28 @@ export function useCreateChapter() {
     },
   });
 }
+
+export function useInitDriveWorkspace() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async () => {
+      const response = await fetch("/api/drive/init", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || "Failed to initialize Drive workspace");
+      }
+
+      return response.json();
+    },
+    onSuccess: () => {
+      // Init hone ke baad workspace aur notes cache ko refresh karo
+      queryClient.invalidateQueries({ queryKey: ["workspace"] });
+      queryClient.invalidateQueries({ queryKey: ["notes"] });
+    },
+  });
+}

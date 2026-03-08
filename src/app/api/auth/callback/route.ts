@@ -160,7 +160,7 @@ export async function GET(req: NextRequest) {
       }
     );
 
-    // 🔁 7. Redirect to Dashboard
+    // 7. Redirect to Dashboard
     const response = NextResponse.redirect(
       new URL("/dashboard", req.url)
     );
