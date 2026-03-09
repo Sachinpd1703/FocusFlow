@@ -3,7 +3,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { navlinks } from "../data/navlinks";
 import type { INavLink } from "../types";
-import { NavLink } from "react-router-dom";
+import Link from "next/link";
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
@@ -16,15 +16,15 @@ export default function Navbar() {
                 viewport={{ once: true }}
                 transition={{ type: "spring", stiffness: 250, damping: 70, mass: 1 }}
             >
-                <div>
-                    <img className="h-8.5 w-auto" src="" alt="logo" width={130} height={34} />
-                </div>
+                <Link href="/" className="text-xl font-bold text-purple-500">
+                    FocusFlow
+                </Link>
 
                 <div className="hidden md:flex items-center gap-8 transition duration-500">
                     {navlinks.map((link: INavLink) => (
-                        <NavLink key={link.name} to={link.href} className="hover:text-purple-500 transition">
+                        <Link key={link.name} href={link.href} className="hover:text-purple-500 transition">
                             {link.name}
-                        </NavLink>
+                        </Link>
                     ))}
                 </div>
 
@@ -38,9 +38,9 @@ export default function Navbar() {
 
             <div className={`fixed inset-0 z-100 bg-black/40 backdrop-blur flex flex-col items-center justify-center text-lg gap-8 md:hidden transition-transform duration-400 ${isOpen ? "translate-x-0" : "-translate-x-full"}`}>
                 {navlinks.map((link: INavLink) => (
-                    <NavLink key={link.name} to={link.href} onClick={() => setIsOpen(false)}>
+                    <Link key={link.name} href={link.href} onClick={() => setIsOpen(false)}>
                         {link.name}
-                    </NavLink>
+                    </Link>
                 ))}
                 <button onClick={() => setIsOpen(false)} className="px-6 py-2.5 bg-purple-600 hover:bg-purple-700 transition rounded-full text-white">
                     Get started

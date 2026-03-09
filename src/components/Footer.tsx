@@ -2,7 +2,7 @@ import { footerData } from "../data/footer";
 import { DribbbleIcon, LinkedinIcon, TwitterIcon, YoutubeIcon } from "lucide-react";
 import { motion } from "motion/react";
 import type { IFooterLink } from "../types";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 
 export default function Footer() {
     return (
@@ -22,7 +22,7 @@ export default function Footer() {
                         <ul className="mt-2 space-y-2">
                             {section.links.map((link: IFooterLink, index: number) => (
                                 <li key={index}>
-                                    <Link to={link.href} className="hover:text-purple-600 transition">
+                                    <Link href={link.href} className="hover:text-purple-600 transition">
                                         {link.name}
                                     </Link>
                                 </li>

@@ -1,8 +1,8 @@
-import { Route, Routes } from "react-router-dom";
+"use client";
+
 import HomePage from "./pages/HomePage";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import "./globals.css";
 import LenisScroll from "./components/LenisScroll";
 
 export default function App() {
@@ -10,9 +10,7 @@ export default function App() {
         <>
             <LenisScroll />
             <Navbar />
-            <Routes>
-                <Route path="/" element={<HomePage />} />
-            </Routes>
+            <HomePage />
             <Footer />
         </>
     );
