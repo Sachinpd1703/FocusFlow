@@ -24,3 +24,152 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.feature-card {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: featureReveal 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.feature-card:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.feature-card:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+@keyframes featureReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-card {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+.ff-schedule-item {
+  animation: ffScheduleFloat 4s ease-in-out infinite;
+}
+
+.ff-schedule-list .ff-schedule-item:nth-child(2) {
+  animation-delay: 250ms;
+}
+
+.ff-schedule-list .ff-schedule-item:nth-child(3) {
+  animation-delay: 500ms;
+}
+
+.ff-focus-dial {
+  animation: ffDialPulse 2.8s ease-in-out infinite;
+}
+
+.ff-focus-ring {
+  transform-origin: 50% 50%;
+  animation: ffRingSweep 3.8s ease-in-out infinite;
+}
+
+.ff-toggle-knob {
+  animation: ffTogglePulse 2s ease-in-out infinite;
+}
+
+.ff-analytics-area {
+  transform-origin: 50% 100%;
+  animation: ffChartRise 1.2s ease-out both;
+}
+
+.ff-analytics-line {
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+  animation: ffChartDraw 1.6s ease-out 220ms forwards;
+}
+
+@keyframes ffScheduleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes ffDialPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.018);
+  }
+}
+
+@keyframes ffRingSweep {
+  0%,
+  100% {
+    stroke-dashoffset: 120;
+    filter: drop-shadow(0 0 0 rgba(236, 72, 153, 0.1));
+  }
+
+  50% {
+    stroke-dashoffset: 96;
+    filter: drop-shadow(0 0 5px rgba(236, 72, 153, 0.45));
+  }
+}
+
+@keyframes ffTogglePulse {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes ffChartRise {
+  from {
+    opacity: 0.35;
+    transform: translateY(10px) scaleY(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes ffChartDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ff-schedule-item,
+  .ff-focus-dial,
+  .ff-focus-ring,
+  .ff-toggle-knob,
+  .ff-analytics-area,
+  .ff-analytics-line {
+    animation: none;
+  }
+
+  .ff-analytics-line {
+    stroke-dashoffset: 0;
+  }
+}

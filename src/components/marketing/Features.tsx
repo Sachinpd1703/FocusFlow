@@ -1,177 +1,160 @@
 // src/components/marketing/Features.tsx
 
+import { Circle, ThumbsUp, Zap } from "lucide-react";
+
 export default function Features() {
   return (
-    <section className="bg-[#F8FAFC] py-20" id="features">
-      <div className="max-w-7xl mx-auto px-6">
-        
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-5xl font-extrabold text-slate-900 mb-4">
-            Everything you need to ace your exams.
+    <section className="relative overflow-hidden bg-black py-24" id="features">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(65%_100%_at_50%_0%,rgba(139,92,246,0.3)_0%,rgba(0,0,0,0)_70%)]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-[radial-gradient(80%_120%_at_50%_100%,rgba(139,92,246,0.24)_0%,rgba(0,0,0,0)_72%)]" />
+
+      <div className="relative mx-auto max-w-7xl px-6">
+        <div className="mx-auto mb-14 max-w-3xl text-center">
+          <span className="inline-flex rounded-full border border-[#8b5cf6]/70 bg-[#8b5cf6]/25 px-7 py-2 text-sm font-semibold text-[#ddd6fe] md:text-base">
+            Features
+          </span>
+          <h2 className="mt-6 text-3xl font-black tracking-tight text-white md:text-5xl">
+            What you get
           </h2>
-          <p className="text-xl text-slate-600">
-            Smart tools built for students, by students.
+          <p className="mt-3 text-sm text-white/70 md:text-lg">
+            Everything you need to ace your exam. Smart tools for students, by
+            students.
           </p>
         </div>
 
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr">
-          
-          {/* AI Auto-Scheduler */}
-          <div className="md:col-span-2 bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-            <h3 className="text-2xl font-bold text-slate-900 mb-6">
-              AI Auto-Scheduler
-            </h3>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <article className="feature-card rounded-3xl border border-[#8b5cf6]/55 bg-[#0a121d] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#8b5cf6]/90 hover:shadow-[0_16px_50px_rgba(139,92,246,0.35)]">
+            <div className="mb-6 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#8b5cf6]/55 text-[#ddd6fe]">
+              <Zap className="h-5 w-5" />
+            </div>
+            <h3 className="text-xl font-bold text-white md:text-2xl">AI Auto-Scheduler</h3>
+            <p className="mt-3 text-sm text-white/60 md:text-base">
+              Launch production-ready plans in minutes with prebuilt scheduling
+              blocks.
+            </p>
 
-            <div className="space-y-3">
-              <div className="grid grid-cols-7 gap-2 text-center text-xs font-medium text-slate-500 mb-4">
-                <div>Mon</div>
-                <div>Tue</div>
-                <div>Wed</div>
-                <div>Thu</div>
-                <div>Fri</div>
-                <div>Sat</div>
-                <div>Sun</div>
+            <div className="mt-6">
+              <div className="grid grid-cols-7 gap-1 text-center text-[11px] text-indigo-100/50 md:text-xs">
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+                <span>Sun</span>
               </div>
 
-              <div className="space-y-2">
-                <div className="bg-blue-100 border-l-4 border-blue-500 p-4 rounded-lg">
-                  <p className="text-sm font-semibold text-blue-900">
-                    Data Structure – Arrays
-                  </p>
-                  <p className="text-xs text-blue-700">
-                    9:00 AM – 11:00 AM
-                  </p>
+              <div className="ff-schedule-list mt-3 space-y-2.5">
+                <div className="ff-schedule-item rounded-xl border border-[#7c93af]/45 bg-[#d9e4f0] p-3">
+                  <p className="text-sm font-semibold text-[#24364b] md:text-base">Data Structure - Arrays</p>
+                  <p className="text-xs text-[#3a4f67] md:text-sm">9:00 AM - 11:00 AM</p>
                 </div>
-
-                <div className="bg-purple-100 border-l-4 border-purple-500 p-4 rounded-lg">
-                  <p className="text-sm font-semibold text-purple-900">
-                    Physics – Mechanics
-                  </p>
-                  <p className="text-xs text-purple-700">
-                    2:00 PM – 4:00 PM
-                  </p>
+                <div className="ff-schedule-item rounded-xl border border-[#8da3bd]/45 bg-[#e2eaf3] p-3">
+                  <p className="text-sm font-semibold text-[#2d4057] md:text-base">Physics - Mechanics</p>
+                  <p className="text-xs text-[#465d77] md:text-sm">2:00 PM - 4:00 PM</p>
                 </div>
-
-                <div className="bg-green-100 border-l-4 border-green-500 p-4 rounded-lg">
-                  <p className="text-sm font-semibold text-green-900">
-                    Chemistry – Organic
-                  </p>
-                  <p className="text-xs text-green-700">
-                    6:00 PM – 7:30 PM
-                  </p>
+                <div className="ff-schedule-item rounded-xl border border-[#94a9c2]/45 bg-[#ebf1f7] p-3">
+                  <p className="text-sm font-semibold text-[#31465e] md:text-base">Chemistry - Organic</p>
+                  <p className="text-xs text-[#4a617b] md:text-sm">6:00 PM - 7:30 PM</p>
                 </div>
               </div>
             </div>
-          </div>
+          </article>
 
-          {/* Deep Focus Mode */}
-          <div className="lg:row-span-2 bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition-shadow flex flex-col">
-            <h3 className="text-2xl font-bold text-slate-900 mb-8">
-              Deep Focus Mode
-            </h3>
+          <article className="feature-card rounded-3xl border border-[#8b5cf6]/80 bg-[#0a121d] p-6 shadow-[0_0_0_1px_rgba(139,92,246,0.35)_inset] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(139,92,246,0.3)]">
+            <div className="mb-6 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#8b5cf6]/55 text-[#ddd6fe]">
+              <ThumbsUp className="h-5 w-5" />
+            </div>
+            <h3 className="text-xl font-bold text-white md:text-2xl">Deep Focus Mode</h3>
+            <p className="mt-3 text-sm text-white/60 md:text-base">
+              25:00 timer with distraction blocking that keeps you locked in.
+            </p>
 
-            <div className="flex-1 flex items-center justify-center">
-              <div className="relative">
-                <svg className="w-48 h-48 transform -rotate-90">
+            <div className="mt-8 flex justify-center">
+              <div className="ff-focus-dial relative h-44 w-44">
+                <svg className="h-44 w-44 -rotate-90" viewBox="0 0 176 176">
+                  <circle cx="88" cy="88" r="70" stroke="#cbd5e1" strokeOpacity="0.35" strokeWidth="14" fill="none" />
                   <circle
-                    cx="96"
-                    cy="96"
-                    r="88"
-                    stroke="#e2e8f0"
-                    strokeWidth="12"
+                    className="ff-focus-ring"
+                    cx="88"
+                    cy="88"
+                    r="70"
+                    stroke="url(#focusGradient)"
+                    strokeWidth="14"
                     fill="none"
-                  />
-                  <circle
-                    cx="96"
-                    cy="96"
-                    r="88"
-                    stroke="url(#gradient)"
-                    strokeWidth="12"
-                    fill="none"
-                    strokeDasharray="552.92"
-                    strokeDashoffset="138.23"
+                    strokeDasharray="439.8"
+                    strokeDashoffset="98"
                     strokeLinecap="round"
                   />
                   <defs>
-                    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#9333ea" />
-                      <stop offset="100%" stopColor="#ec4899" />
+                    <linearGradient id="focusGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#8b5cf6" />
+                      <stop offset="100%" stopColor="#c4b5fd" />
                     </linearGradient>
                   </defs>
                 </svg>
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-5xl font-bold text-slate-900">
-                    25:00
-                  </span>
+                <div className="absolute inset-0 flex items-center justify-center text-4xl font-bold text-white md:text-5xl">
+                  25:00
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-between mt-8 p-4 bg-slate-50 rounded-xl">
-              <span className="text-sm font-semibold text-slate-700">
-                Block Distractions
-              </span>
-              <div className="relative w-14 h-7 bg-gradient-to-r from-purple-600 to-pink-500 rounded-full shadow-inner">
-                <div className="absolute right-1 top-1 w-5 h-5 bg-white rounded-full shadow" />
+            <div className="mt-7 flex items-center justify-between rounded-2xl bg-slate-200/95 px-5 py-4">
+              <span className="text-base font-semibold text-slate-700 md:text-lg">Block Distractions</span>
+              <div className="ff-toggle-track relative h-8 w-16 rounded-full bg-gradient-to-r from-[#8b5cf6] to-[#a78bfa]">
+                <div className="ff-toggle-knob absolute right-1 top-1 h-6 w-6 rounded-full bg-white" />
               </div>
             </div>
-          </div>
+          </article>
 
-          {/* Performance Analytics */}
-          <div className="md:col-span-2 bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-            <h3 className="text-2xl font-bold text-slate-900 mb-6">
-              Performance Analytics
-            </h3>
+          <article className="feature-card rounded-3xl border border-[#8b5cf6]/55 bg-[#0a121d] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#8b5cf6]/90 hover:shadow-[0_16px_50px_rgba(139,92,246,0.35)]">
+            <div className="mb-6 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#8b5cf6]/55 text-[#ddd6fe]">
+              <Circle className="h-5 w-5" />
+            </div>
+            <h3 className="text-xl font-bold text-white md:text-2xl">Performance Analytics</h3>
+            <p className="mt-3 text-sm text-white/60 md:text-base">
+              Visual progress trends with weekly learning metrics at a glance.
+            </p>
 
-            <div className="relative h-48">
-              <svg
-                className="w-full h-full"
-                viewBox="0 0 400 150"
-                preserveAspectRatio="none"
-              >
+            <div className="mt-7 overflow-hidden rounded-2xl border border-[#8b5cf6]/35 bg-[#8b5cf6]/15 p-4">
+              <svg className="ff-analytics-svg h-36 w-full" viewBox="0 0 320 120" preserveAspectRatio="none">
                 <path
-                  d="M 0 120 L 0 100 L 50 85 L 100 90 L 150 70 L 200 65 L 250 50 L 300 45 L 350 30 L 400 25 L 400 120 Z"
-                  fill="url(#chartGradient)"
+                  className="ff-analytics-area"
+                  d="M 0 110 L 0 95 L 40 86 L 80 76 L 120 68 L 160 63 L 200 58 L 240 50 L 280 40 L 320 34 L 320 110 Z"
+                  fill="url(#analyticsFill)"
+                />
+                <path
+                  className="ff-analytics-line"
+                  d="M 0 95 L 40 86 L 80 76 L 120 68 L 160 63 L 200 58 L 240 50 L 280 40 L 320 34"
+                  fill="none"
+                  stroke="#c4b5fd"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
                 />
                 <defs>
-                  <linearGradient id="chartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#9333ea" stopOpacity="0.3" />
-                    <stop offset="100%" stopColor="#ec4899" stopOpacity="0.05" />
+                  <linearGradient id="analyticsFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.65" />
+                    <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.1" />
                   </linearGradient>
                 </defs>
               </svg>
             </div>
 
-            <div className="grid grid-cols-3 gap-4 mt-6">
-              <div className="text-center">
-                <p className="text-2xl font-bold text-slate-900">
-                  24.5h
-                </p>
-                <p className="text-sm text-slate-600">
-                  This Week
-                </p>
+            <div className="mt-6 grid grid-cols-3 gap-2 text-center">
+              <div>
+                <p className="text-3xl font-bold text-white md:text-4xl">24.5h</p>
+                <p className="mt-1 text-sm text-white/65">This Week</p>
               </div>
-              <div className="text-center">
-                <p className="text-2xl font-bold text-green-600">
-                  +18%
-                </p>
-                <p className="text-sm text-slate-600">
-                  vs Last Week
-                </p>
+              <div>
+                <p className="text-3xl font-bold text-[#c4b5fd] md:text-4xl">+18%</p>
+                <p className="mt-1 text-sm text-white/65">vs Last Week</p>
               </div>
-              <div className="text-center">
-                <p className="text-2xl font-bold text-purple-600">
-                  94%
-                </p>
-                <p className="text-sm text-slate-600">
-                  Goal Progress
-                </p>
+              <div>
+                <p className="text-3xl font-bold text-[#b4c6da] md:text-4xl">94%</p>
+                <p className="mt-1 text-sm text-white/65">Goal Progress</p>
               </div>
             </div>
-          </div>
-
+          </article>
         </div>
       </div>
     </section>
