@@ -7,7 +7,9 @@ import Features from "@/components/marketing/Features";
 import HowItWorks from "@/components/marketing/HowItWorks";
 import Testimonials from "@/components/marketing/Testimonials";
 import FinalCTA from "@/components/marketing/FinalCTA";
+import ContactSection from "@/components/marketing/ContactSection";
 import Footer from "@/components/marketing/Footer";
+
 
 export default function MarketingPage() {
   return (
@@ -28,6 +30,9 @@ export default function MarketingPage() {
 
         {/* Conversion */}
         <FinalCTA />
+
+        {/* Contact */}
+        <ContactSection />
       </main>
 
       <Footer />
