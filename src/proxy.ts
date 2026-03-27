@@ -13,8 +13,8 @@ export function proxy(req: NextRequest) {
 
   const token = req.cookies.get("focusflow_token")?.value;
 
-  console.log("🔐 Proxy triggered for:", pathname);
-  console.log("🍪 Token:", token ? "Present" : "Missing");
+  console.log("Proxy triggered for:", pathname);
+  console.log("Token:", token ? "Present" : "Missing");
 
   if (!token) {
     console.log("❌ No token. Redirecting to /"); 

@@ -5,7 +5,11 @@
 import { Menu, X, Zap } from "lucide-react";
 import { useState } from "react";
 
-export default function Navbar() {
+interface NavbarProps {
+  isAuthenticated?: boolean;
+}
+
+export default function Navbar({ isAuthenticated = false }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const closeMenu = () => setIsOpen(false);
@@ -55,16 +59,10 @@ export default function Navbar() {
           {/* Right - Actions */}
           <div className="hidden sm:flex items-center gap-3">
             <a
-              href="/api/auth/login"
-              className="rounded-xl border border-white/30 px-5 py-2.5 text-white font-medium hover:bg-white/10 transition-colors"
-            >
-              Login
-            </a>
-            <a
-              href="/api/auth/login"
+              href={isAuthenticated ? "/dashboard" : "/api/auth/login"}
               className="rounded-xl bg-[#8b5cf6] px-5 py-2.5 text-white font-semibold shadow-[0_0_0_1px_rgba(255,255,255,0.08)_inset] hover:bg-[#a78bfa] transition-colors"
             >
-              Get started
+              {isAuthenticated ? "Dashboard" : "Get started"}
             </a>
           </div>
 
@@ -95,16 +93,10 @@ export default function Navbar() {
 
           <div className="mt-4 flex gap-3">
             <a
-              href="/api/auth/login"
-              className="flex-1 rounded-xl border border-white/30 px-4 py-2.5 text-center text-white font-medium hover:bg-white/10 transition-colors"
-            >
-              Login
-            </a>
-            <a
-              href="/api/auth/login"
+              href={isAuthenticated ? "/dashboard" : "/api/auth/login"}
               className="flex-1 rounded-xl bg-[#8b5cf6] px-4 py-2.5 text-center text-white font-semibold hover:bg-[#a78bfa] transition-colors"
             >
-              Get started
+              {isAuthenticated ? "Dashboard" : "Get started"}
             </a>
           </div>
         </div>

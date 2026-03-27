@@ -9,12 +9,16 @@ import Testimonials from "@/components/marketing/Testimonials";
 import FinalCTA from "@/components/marketing/FinalCTA";
 import ContactSection from "@/components/marketing/ContactSection";
 import Footer from "@/components/marketing/Footer";
+import { getUser } from "@/lib/auth/getUser";
 
+export const dynamic = "force-dynamic";
 
-export default function MarketingPage() {
+export default async function MarketingPage() {
+  const user = await getUser();
+  const isAuthenticated = !!user;
   return (
     <>
-      <Navbar />
+      <Navbar isAuthenticated={isAuthenticated} />
 
       <main >
         {/* Hero & Trust */}
