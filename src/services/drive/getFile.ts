@@ -19,7 +19,7 @@ export async function getFile(
       }
     );
 
-    // Google API typing returns Schema$File, but with alt=media we get file content.
+    // Google API typing Schema$File return karti hai, but media content JSON hai.
     return response.data as unknown as NoteContent;
   } catch (error) {
     handleDriveError(error);

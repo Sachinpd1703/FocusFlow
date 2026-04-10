@@ -39,14 +39,23 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section className="bg-[#F8FAFC] py-20" id="testimonials">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="relative overflow-hidden bg-black py-24" id="testimonials">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-[radial-gradient(62%_100%_at_50%_0%,rgba(139,92,246,0.2)_0%,rgba(0,0,0,0)_72%)]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-[radial-gradient(78%_120%_at_50%_100%,rgba(139,92,246,0.15)_0%,rgba(0,0,0,0)_75%)]" />
+
+      <div className="relative max-w-7xl mx-auto px-6">
         
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="text-5xl font-extrabold text-slate-900">
+          <span className="inline-flex rounded-full border border-[#8b5cf6]/60 bg-[#8b5cf6]/20 px-7 py-2 text-sm font-semibold text-[#ddd6fe] md:text-base">
+            Testimonials
+          </span>
+          <h2 className="mt-6 text-3xl font-black tracking-tight text-white md:text-5xl">
             Loved by Students at Top Universities.
           </h2>
+          <p className="mt-4 text-sm text-white/70 md:text-lg">
+            Real stories from students who turned stress into structure.
+          </p>
         </div>
 
         {/* Horizontal Scroll */}
@@ -55,7 +64,7 @@ export default function Testimonials() {
             {testimonials.map((t) => (
               <div
                 key={t.name}
-                className="w-[380px] bg-white rounded-2xl p-8 shadow-md hover:shadow-lg transition-shadow"
+                className="w-85 rounded-3xl border border-[#8b5cf6]/70 bg-[#030a25] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#8b5cf6]/90 hover:shadow-[0_16px_50px_rgba(139,92,246,0.35)]"
               >
                 {/* Stars */}
                 <div className="flex gap-1 mb-4">
@@ -68,22 +77,22 @@ export default function Testimonials() {
                 </div>
 
                 {/* Quote */}
-                <p className="text-slate-700 mb-6 leading-relaxed">
+                <p className="mb-6 leading-relaxed text-white/75">
                   “{t.quote}”
                 </p>
 
                 {/* User */}
                 <div className="flex items-center gap-3">
                   <div
-                    className={`w-12 h-12 bg-gradient-to-br ${t.gradient} rounded-full flex items-center justify-center text-white font-bold`}
+                    className={`h-12 w-12 bg-linear-to-br ${t.gradient} rounded-full flex items-center justify-center text-white font-bold`}
                   >
                     {t.initial}
                   </div>
                   <div>
-                    <p className="font-semibold text-slate-900">
+                    <p className="font-semibold text-white">
                       {t.name}
                     </p>
-                    <p className="text-sm text-slate-500">
+                    <p className="text-sm text-white/60">
                       {t.role}
                     </p>
                   </div>

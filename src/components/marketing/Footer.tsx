@@ -4,31 +4,24 @@ import { Zap, Twitter, Github, Linkedin } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="bg-white border-t border-slate-200">
-      <div className="max-w-7xl mx-auto px-6 py-16">
-          {/* Noise texture */}
-          <div
-            className="absolute inset-0 opacity-30"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' /%3E%3C/svg%3E")`,
-              backgroundSize: "200px 200px",
-            }}
-          />
+    <footer className="relative overflow-hidden border-t border-[#8b5cf6]/60 bg-black">
+      <div className="relative max-w-7xl mx-auto px-6 py-16">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(70%_100%_at_50%_0%,rgba(139,92,246,0.18)_0%,rgba(0,0,0,0)_75%)]" />
         {/* Top Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
 
           {/* Brand */}
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-purple-600 to-pink-500 rounded-lg flex items-center justify-center">
+            <div className="w-8 h-8 bg-linear-to-br from-[#8b5cf6] to-[#c4b5fd] rounded-lg flex items-center justify-center">
                 <Zap className="w-5 h-5 text-white" fill="white" />
               </div>
-              <span className="text-xl font-bold text-slate-800">
+              <span className="text-xl font-bold text-white">
                 FocusFlow
               </span>
             </div>
 
-            <p className="text-slate-600">
+            <p className="text-white/65">
               AI Productivity for Students.
             </p>
 
@@ -36,21 +29,21 @@ export default function Footer() {
               <a
                 href="#twitter"
                 aria-label="Twitter"
-                className="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center hover:bg-purple-100 hover:text-purple-600 transition-colors"
+                className="w-10 h-10 bg-[#101a3a] rounded-full flex items-center justify-center text-white/80 hover:bg-[#182552] hover:text-[#ddd6fe] transition-colors"
               >
                 <Twitter className="w-5 h-5" />
               </a>
               <a
                 href="#github"
                 aria-label="GitHub"
-                className="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center hover:bg-purple-100 hover:text-purple-600 transition-colors"
+                className="w-10 h-10 bg-[#101a3a] rounded-full flex items-center justify-center text-white/80 hover:bg-[#182552] hover:text-[#ddd6fe] transition-colors"
               >
                 <Github className="w-5 h-5" />
               </a>
               <a
                 href="#linkedin"
                 aria-label="LinkedIn"
-                className="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center hover:bg-purple-100 hover:text-purple-600 transition-colors"
+                className="w-10 h-10 bg-[#101a3a] rounded-full flex items-center justify-center text-white/80 hover:bg-[#182552] hover:text-[#ddd6fe] transition-colors"
               >
                 <Linkedin className="w-5 h-5" />
               </a>
@@ -59,22 +52,18 @@ export default function Footer() {
 
           {/* Product */}
           <div>
-            <h4 className="font-bold text-slate-900 mb-4">
+            <h4 className="font-bold text-white mb-4">
               Product
             </h4>
             <ul className="space-y-3">
               <li>
-                <a href="#features" className="text-slate-600 hover:text-purple-600 transition-colors">
+                <a href="#features" className="text-white/65 hover:text-[#ddd6fe] transition-colors">
                   Features
                 </a>
               </li>
+
               <li>
-                <a href="#pricing" className="text-slate-600 hover:text-purple-600 transition-colors">
-                  Pricing
-                </a>
-              </li>
-              <li>
-                <a href="#login" className="text-slate-600 hover:text-purple-600 transition-colors">
+                <a href="/api/auth/login" className="text-white/65 hover:text-[#ddd6fe] transition-colors">
                   Login
                 </a>
               </li>
@@ -83,22 +72,22 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h4 className="font-bold text-slate-900 mb-4">
+            <h4 className="font-bold text-white mb-4">
               Company
             </h4>
             <ul className="space-y-3">
               <li>
-                <a href="#about" className="text-slate-600 hover:text-purple-600 transition-colors">
+                <a href="#about" className="text-white/65 hover:text-[#ddd6fe] transition-colors">
                   About Us
                 </a>
               </li>
               <li>
-                <a href="#blog" className="text-slate-600 hover:text-purple-600 transition-colors">
+                <a href="#blog" className="text-white/65 hover:text-[#ddd6fe] transition-colors">
                   Blog
                 </a>
               </li>
               <li>
-                <a href="#contact" className="text-slate-600 hover:text-purple-600 transition-colors">
+                <a href="#contact" className="text-white/65 hover:text-[#ddd6fe] transition-colors">
                   Contact
                 </a>
               </li>
@@ -107,17 +96,17 @@ export default function Footer() {
 
           {/* Legal */}
           <div>
-            <h4 className="font-bold text-slate-900 mb-4">
+            <h4 className="font-bold text-white mb-4">
               Legal
             </h4>
             <ul className="space-y-3">
               <li>
-                <a href="#privacy" className="text-slate-600 hover:text-purple-600 transition-colors">
+                <a href="#privacy" className="text-white/65 hover:text-[#ddd6fe] transition-colors">
                   Privacy Policy
                 </a>
               </li>
               <li>
-                <a href="#terms" className="text-slate-600 hover:text-purple-600 transition-colors">
+                <a href="#terms" className="text-white/65 hover:text-[#ddd6fe] transition-colors">
                   Terms of Service
                 </a>
               </li>
@@ -126,7 +115,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-slate-200 pt-8 text-center text-slate-600">
+        <div className="border-t border-[#8b5cf6]/60 pt-8 text-center text-white/55">
           <p>
             © {new Date().getFullYear()} FocusFlow. Built with ❤️ for students.
           </p>

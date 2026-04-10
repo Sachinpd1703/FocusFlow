@@ -55,6 +55,7 @@ export async function GET(req: NextRequest) {
     const tokenData: {
       id_token?: string;
       access_token?: string;
+      refresh_token?: string;
     } = await tokenResponse.json();
 
     if (!tokenResponse.ok || !tokenData.id_token) {
@@ -130,8 +131,21 @@ export async function GET(req: NextRequest) {
           email,
           name,
           profilePicture: picture,
+          accessToken: tokenData.access_token,
+          refreshToken: tokenData.refresh_token,
         },
       });
+    } else {
+      // Update tokens if they exist
+      if (tokenData.access_token || tokenData.refresh_token) {
+        user = await prisma.user.update({
+          where: { id: user.id },
+          data: {
+            ...(tokenData.access_token && { accessToken: tokenData.access_token }),
+            ...(tokenData.refresh_token && { refreshToken: tokenData.refresh_token }),
+          },
+        });
+      }
     }
 
     // 6. Generate Custom Application JWT
@@ -146,7 +160,7 @@ export async function GET(req: NextRequest) {
       }
     );
 
-    // 🔁 7. Redirect to Dashboard
+    // 7. Redirect to Dashboard
     const response = NextResponse.redirect(
       new URL("/dashboard", req.url)
     );

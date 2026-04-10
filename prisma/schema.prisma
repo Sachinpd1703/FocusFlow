@@ -31,27 +31,42 @@ enum FolderType {
   RECENT
 }
 
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  DONE
+}
+
 //----------------------------------------------------------
 // USER
 //----------------------------------------------------------
 
 model User {
-  id             String   @id @default(uuid())
-  googleId       String   @unique
-  email          String   @unique
+  id             String  @id @default(uuid())
+  googleId       String  @unique
+  email          String  @unique
   name           String?
   profilePicture String?
+  accessToken    String?
+  refreshToken   String?
 
   // Relations
-  spaces         Space[]
-  subjects       Subject[]
-  chapters       Chapter[]
-  notes          Note[]
-  driveFolders   DriveFolder[]
-  embeddings     NoteEmbedding[]
+  spaces       Space[]
+  subjects     Subject[]
+  chapters     Chapter[]
+  notes        Note[]
+  driveFolders DriveFolder[]
+  embeddings   NoteEmbedding[]
+  tasks        Task[]
 
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([googleId])
 }
@@ -61,18 +76,19 @@ model User {
 //----------------------------------------------------------
 
 model Space {
-  id        String   @id @default(cuid())
-  name      String
-  type      SpaceType
+  id   String    @id @default(cuid())
+  name String
+  type SpaceType
 
-  userId    String
-  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  position  Float    @default(0)
-  isDefault Boolean  @default(false)
+  position  Float   @default(0)
+  isDefault Boolean @default(false)
 
-  subjects  Subject[]
-  notes     Note[]
+  subjects Subject[]
+  notes    Note[]
+  tasks    Task[]
 
   createdAt DateTime @default(now())
 
@@ -86,19 +102,20 @@ model Space {
 //----------------------------------------------------------
 
 model Subject {
-  id        String   @id @default(cuid())
-  name      String
+  id   String @id @default(cuid())
+  name String
 
-  userId    String
-  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  spaceId   String
-  space     Space @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  spaceId String
+  space   Space  @relation(fields: [spaceId], references: [id], onDelete: Cascade)
 
-  position  Float  @default(0)
+  position Float @default(0)
 
-  chapters  Chapter[]
-  notes     Note[]
+  chapters Chapter[]
+  notes    Note[]
+  tasks    Task[]
 
   createdAt DateTime @default(now())
 
@@ -112,18 +129,18 @@ model Subject {
 //----------------------------------------------------------
 
 model Chapter {
-  id        String   @id @default(cuid())
-  name      String
+  id   String @id @default(cuid())
+  name String
 
-  userId    String
-  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   subjectId String
   subject   Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
 
-  position  Float   @default(0)
+  position Float @default(0)
 
-  notes     Note[]
+  notes Note[]
 
   createdAt DateTime @default(now())
 
@@ -138,28 +155,28 @@ model Chapter {
 //----------------------------------------------------------
 
 model Note {
-  id            String   @id @default(cuid())
+  id String @id @default(cuid())
 
   // Basic Info
-  title         String?
-  status        NoteStatus @default(DRAFT)
+  title  String?
+  status NoteStatus @default(DRAFT)
 
   // Organization (nullable while draft)
-  spaceId       String?
-  subjectId     String?
-  chapterId     String?
+  spaceId   String?
+  subjectId String?
+  chapterId String?
 
-  space         Space?   @relation(fields: [spaceId], references: [id], onDelete: SetNull)
-  subject       Subject? @relation(fields: [subjectId], references: [id], onDelete: SetNull)
-  chapter       Chapter? @relation(fields: [chapterId], references: [id], onDelete: SetNull)
+  space   Space?   @relation(fields: [spaceId], references: [id], onDelete: SetNull)
+  subject Subject? @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  chapter Chapter? @relation(fields: [chapterId], references: [id], onDelete: SetNull)
 
   // Drive File Reference
-  driveFileId   String   @unique
+  driveFileId   String @unique
   driveFolderId String
 
   // Ordering
-  position      Float    @default(0)
-  isPinned      Boolean  @default(false)
+  position Float   @default(0)
+  isPinned Boolean @default(false)
 
   // Metadata (AI-ready but optional)
   wordCount      Int?
@@ -168,13 +185,13 @@ model Note {
   summaryVersion Int?
 
   // Ownership
-  userId        String
-  user          User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  embedding     NoteEmbedding?
+  embedding NoteEmbedding?
 
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   //----------------------------------------------------------
   // Index Strategy
@@ -185,7 +202,6 @@ model Note {
   @@index([spaceId])
   @@index([subjectId])
   @@index([chapterId])
-
   @@index([userId, status])
   @@index([spaceId, position])
   @@index([chapterId, position])
@@ -196,33 +212,32 @@ model Note {
 //----------------------------------------------------------
 
 model DriveFolder {
-  id             String   @id @default(cuid())
-  googleFolderId String   @unique
+  id             String @id @default(cuid())
+  googleFolderId String @unique
 
-  name           String
-  type           FolderType
+  name String
+  type FolderType
 
-  userId         String
-  user           User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  parentId       String?
-  parent         DriveFolder? @relation("FolderHierarchy", fields: [parentId], references: [id])
-  children       DriveFolder[] @relation("FolderHierarchy")
+  parentId String?
+  parent   DriveFolder?  @relation("FolderHierarchy", fields: [parentId], references: [id])
+  children DriveFolder[] @relation("FolderHierarchy")
 
   // Optional mapping to metadata hierarchy
-  spaceId        String?
-  subjectId      String?
-  chapterId      String?
+  spaceId   String?
+  subjectId String?
+  chapterId String?
 
-  createdAt      DateTime @default(now())
+  createdAt DateTime @default(now())
 
+  // Prevent duplicate mappings
+  @@unique([userId, type, spaceId, subjectId, chapterId])
   @@index([userId])
   @@index([spaceId])
   @@index([subjectId])
   @@index([chapterId])
-
-  // Prevent duplicate mappings
-  @@unique([userId, type, spaceId, subjectId, chapterId])
 }
 
 //----------------------------------------------------------
@@ -230,18 +245,60 @@ model DriveFolder {
 //----------------------------------------------------------
 
 model NoteEmbedding {
-  id        String   @id @default(cuid())
+  id String @id @default(cuid())
 
-  noteId    String   @unique
-  note      Note     @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  noteId String @unique
+  note   Note   @relation(fields: [noteId], references: [id], onDelete: Cascade)
 
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   // Vector reference (Pinecone / Supabase / Weaviate)
-  vectorId  String
+  vectorId String
 
   createdAt DateTime @default(now())
 
   @@index([userId])
+}
+
+//----------------------------------------------------------
+// TASK (Productivity Engine)
+//----------------------------------------------------------
+
+model Task {
+  id          String  @id @default(cuid())
+  title       String
+  description String? @db.Text // Use Text for longer descriptions
+
+  status   TaskStatus   @default(TODO)
+  priority TaskPriority @default(MEDIUM)
+  position Float        @default(0) // Crucial for Kanban drag-and-drop order
+
+  dueDate   DateTime?
+  deletedAt DateTime? // Soft delete support for "Undo" functionality
+
+  // Relations
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  spaceId String
+  space   Space  @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+
+  subjectId String?
+  subject   Subject? @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  //----------------------------------------------------------
+  // Index Strategy
+  //----------------------------------------------------------
+
+  @@index([userId])
+  @@index([spaceId])
+  @@index([subjectId])
+  @@index([status])
+  // Composite index: Kanban board me ek specific space ke andar 
+  // status ke hisaab se ordered tasks fetch karne ke liye (Super fast queries)
+  @@index([spaceId, status, position])
 }

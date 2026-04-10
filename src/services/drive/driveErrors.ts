@@ -9,8 +9,5 @@ export class DriveServiceError extends Error {
 
 export function handleDriveError(error: unknown): never {
   console.error("Google Drive API Error:", error);
-
-  throw new DriveServiceError(
-    "Failed to perform Google Drive operation"
-  );
+  throw new DriveServiceError("Failed to perform Google Drive operation");
 }
