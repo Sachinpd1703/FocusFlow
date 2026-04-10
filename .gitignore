@@ -34,6 +34,7 @@ yarn-error.log*
 .env*
 structure.txt
 
+/docs
 # vercel
 .vercel
 
