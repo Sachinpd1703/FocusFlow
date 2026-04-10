@@ -12,7 +12,12 @@ export async function GET(req: NextRequest) {
 
     const { searchParams } = new URL(req.url);
     const filterParam = searchParams.get("filter")?.toUpperCase();
-    const filter = filterParam === "TODAY" ? "TODAY" : "ALL_ACTIVE";
+    const filter =
+      filterParam === "TODAY"
+        ? "TODAY"
+        : filterParam === "UPCOMING"
+          ? "UPCOMING"
+          : "ALL_ACTIVE";
     
     const localStartDate = searchParams.get("localStartDate") || undefined;
     const localEndDate = searchParams.get("localEndDate") || undefined;

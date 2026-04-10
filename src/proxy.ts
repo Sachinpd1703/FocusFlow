@@ -17,17 +17,17 @@ export function proxy(req: NextRequest) {
   console.log("Token:", token ? "Present" : "Missing");
 
   if (!token) {
-    console.log("❌ No token. Redirecting to /"); 
+    console.log("No token. Redirecting to /"); 
     return NextResponse.redirect(new URL("/", req.url));
   }
 
   try {
     jwt.verify(token, process.env.JWT_SECRET as string);
 
-    console.log("✅ JWT verified successfully");
+    console.log("JWT verified successfully");
     return NextResponse.next();
   } catch (error) {
-    console.log("❌ JWT verification failed:", error);
+    console.log("JWT verification failed:", error);
 
     const response = NextResponse.redirect(new URL("/", req.url));
 

@@ -1,14 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { Task, Space, Subject } from "@prisma/client";
-import { startOfDay, endOfDay } from "date-fns";
+import { addDays, endOfDay, startOfDay } from "date-fns";
 
 export type GlobalTask = Task & {
-  space: Pick<Space, "name" | "type">;
-  subject: Pick<Subject, "name"> | null;
+  space: Pick<Space, "id" | "name" | "type">;
+  subject: Pick<Subject, "id" | "name"> | null;
 };
 
 export const useGlobalTasks = (
-  filter: "TODAY" | "ALL_ACTIVE" = "ALL_ACTIVE",
+  filter: "TODAY" | "UPCOMING" | "ALL_ACTIVE" = "ALL_ACTIVE",
   showCompleted: boolean = false
 ) => {
   return useQuery<GlobalTask[]>({
@@ -20,10 +20,12 @@ export const useGlobalTasks = (
         url.searchParams.append("showCompleted", "true");
       }
 
-      if (filter === "TODAY") {
+      if (filter === "TODAY" || filter === "UPCOMING") {
         const now = new Date();
-        url.searchParams.append("localStartDate", startOfDay(now).toISOString());
-        url.searchParams.append("localEndDate", endOfDay(now).toISOString());
+        const rangeStart = filter === "TODAY" ? startOfDay(now) : startOfDay(addDays(now, 1));
+        const rangeEnd = filter === "TODAY" ? endOfDay(now) : endOfDay(addDays(now, 7));
+        url.searchParams.append("localStartDate", rangeStart.toISOString());
+        url.searchParams.append("localEndDate", rangeEnd.toISOString());
       }
 
       const res = await fetch(url.toString());

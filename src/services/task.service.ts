@@ -16,6 +16,11 @@ export class TaskService {
         ...(subjectId ? { subjectId } : {}),
         deletedAt: null, // Sirf non-deleted tasks fetch karein
       },
+      include: {
+        subject: {
+          select: { id: true, name: true },
+        },
+      },
       orderBy: {
         position: "asc", // Drag and drop ka order maintain karne ke liye
       },
@@ -25,19 +30,20 @@ export class TaskService {
   // 1.5. Fetch Global Tasks (Across all workspaces)
   static async getGlobalTasks(
     userId: string,
-    filter?: "TODAY" | "ALL_ACTIVE",
+    filter?: "TODAY" | "UPCOMING" | "ALL_ACTIVE",
     localStartDate?: string,
     localEndDate?: string,
     showCompleted: boolean = false
   ) {
-    const isTodayFilter = filter === "TODAY" && localStartDate && localEndDate;
+    const hasDateWindow =
+      (filter === "TODAY" || filter === "UPCOMING") && localStartDate && localEndDate;
 
     return await prisma.task.findMany({
       where: {
         userId,
         deletedAt: null,
         ...(showCompleted ? {} : { status: { not: "DONE" } }),
-        ...(isTodayFilter
+        ...(hasDateWindow
           ? {
               dueDate: {
                 gte: new Date(localStartDate),
@@ -48,10 +54,10 @@ export class TaskService {
       },
       include: {
         space: {
-          select: { name: true, type: true },
+          select: { id: true, name: true, type: true },
         },
         subject: {
-          select: { name: true },
+          select: { id: true, name: true },
         },
       },
       orderBy: [

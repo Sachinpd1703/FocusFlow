@@ -2,6 +2,7 @@
 
 "use client"
 
+import Link from "next/link"
 import { Dispatch, SetStateAction } from "react"
 import { usePathname, useRouter } from "next/navigation"
 import SidebarGroup from "./SidebarGroup"
@@ -26,14 +27,18 @@ export default function Sidebar({ collapsed }: Props) {
     >
       {/* Logo Area */}
       <div className="h-16 flex items-center px-4 border-b border-neutral-200">
-        <div className="flex items-center gap-2">
+        <Link
+          href="/dashboard"
+          className="flex items-center gap-2 rounded-lg transition-colors hover:bg-neutral-100 px-2 py-1"
+          aria-label="Go to dashboard home"
+        >
           <div className="w-8 h-8 rounded-lg bg-indigo-600" />
           {!collapsed && (
             <span className="text-lg font-semibold tracking-tight">
               FocusFlow
             </span>
           )}
-        </div>
+        </Link>
       </div>
 
       {/* Navigation */}
