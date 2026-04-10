@@ -16,6 +16,7 @@ export const useCreateTask = () => {
       return res.json();
     },
     onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ["tasks", "global"] });
       queryClient.invalidateQueries({ queryKey: ["tasks", variables.spaceId] });
     },
   });

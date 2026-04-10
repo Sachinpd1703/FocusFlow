@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { Task } from "@prisma/client";
+import { TaskWithContext } from "@/features/tasks/types";
 
 export const useTasks = (spaceId: string, subjectId?: string) => {
-  return useQuery<Task[]>({
+  return useQuery<TaskWithContext[]>({
     queryKey: ["tasks", spaceId, subjectId],
     queryFn: async () => {
       const url = new URL("/api/tasks", window.location.origin);
