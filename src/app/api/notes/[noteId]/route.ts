@@ -8,7 +8,7 @@ import { deleteFile } from "@/services/drive/deleteFile";
 
 export async function DELETE(
   req: NextRequest,
-  // 1️ - Type ko Promise me wrap kiya
+  // 1. Type ko Promise me wrap kiya
   { params }: { params: Promise<{ noteId: string }> } 
 ) {
   try {
@@ -19,10 +19,10 @@ export async function DELETE(
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    // 2️ - Params ko await karke destructure kiya
+    // 2. Params ko await karke destructure kiya
     const { noteId } = await params;
 
-    // 1️ - Database me check karo ki Note exist karta hai aur isi user ka hai
+    // 1. Database me check karo ki Note exist karta hai aur isi user ka hai
     const note = await prisma.note.findUnique({
       where: { id: noteId },
     });
@@ -34,13 +34,13 @@ export async function DELETE(
       );
     }
 
-    // 2️ - Agar Note ke paas Drive File ID hai, toh Google Drive se physically delete karo
+    // 2. Agar Note ke paas Drive File ID hai, toh Google Drive se physically delete karo
     if (note.driveFileId) {
       const drive = createDriveClient(user.accessToken, user.refreshToken, user.id);
       await deleteFile(drive, note.driveFileId);
     }
 
-    // 3️ - Aakhiri me, Database se Note ko hamesha ke liye hata do
+    // 3. Aakhiri me, Database se Note ko hamesha ke liye hata do
     await prisma.note.delete({
       where: { id: noteId },
     });

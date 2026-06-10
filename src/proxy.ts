@@ -6,7 +6,7 @@ import jwt from "jsonwebtoken";
 export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  // 🔹 Only protect /dashboard routes
+  // Only protect /dashboard routes
   if (!pathname.startsWith("/dashboard")) {
     return NextResponse.next();
   }

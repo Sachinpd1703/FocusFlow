@@ -21,7 +21,7 @@ export async function GET(
     // Await params as required in newer Next.js versions
     const { noteId } = await params;
 
-    // 1️ - DB se Note ka Metadata uthao
+    // 1. DB se Note ka Metadata uthao
     const note = await prisma.note.findFirst({
       where: {
         id: noteId,
@@ -33,17 +33,17 @@ export async function GET(
       return NextResponse.json({ error: "Note not found" }, { status: 404 });
     }
 
-    // 2️ - Drive Client Setup
+    // 2. Drive Client Setup
     const drive = createDriveClient(user.accessToken, user.refreshToken, user.id);
 
-    // 3️ - Google Drive se Content Fetch karo
+    // 3. Google Drive se Content Fetch karo
     const content = await getFile(drive, note.driveFileId);
 
     if (!content) {
        throw new Error("File content is empty or unreadable");
     }
 
-    // 4️ - Return Content to Editor
+    // 4. Return Content to Editor
     return NextResponse.json({ success: true, content }, { status: 200 });
 
   } catch (error) {
@@ -77,7 +77,7 @@ export async function PATCH(
       );
     }
 
-    // 1️ - Verify Ownership & Get Drive File ID
+    // 1. Verify Ownership & Get Drive File ID
     const note = await prisma.note.findFirst({
       where: {
         id: noteId,
@@ -89,13 +89,13 @@ export async function PATCH(
       return NextResponse.json({ error: "Note not found" }, { status: 404 });
     }
 
-    // 2️ - Setup Drive Client
+    // 2. Setup Drive Client
     const drive = createDriveClient(user.accessToken, user.refreshToken, user.id);
 
-    // 3️ - Overwrite File in Google Drive
+    // 3. Overwrite File in Google Drive
     await updateFile(drive, note.driveFileId, body);
 
-    // 4️ - Update `updatedAt` in DB Metadata
+    // 4. Update `updatedAt` in DB Metadata
     await prisma.note.update({
       where: { id: note.id },
       data: {
