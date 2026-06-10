@@ -30,7 +30,7 @@ export default function FinalCTA() {
           {/* Content */}
           <div className="relative z-10 text-center space-y-6">
             <h2 className="text-5xl md:text-6xl font-extrabold text-white leading-tight">
-              Ready to master your time?
+              Ready to master your time ?
             </h2>
 
             <p className="text-lg text-slate-300 max-w-2xl mx-auto md:text-xl">
