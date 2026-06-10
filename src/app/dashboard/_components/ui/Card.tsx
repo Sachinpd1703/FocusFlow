@@ -17,6 +17,9 @@ export default function Card({
       className={clsx(
         "bg-white rounded-xl border border-neutral-200 shadow-sm",
         "p-6",
+        "transition-all duration-300 ease-out",
+        "hover:shadow-lg hover:border-neutral-300 hover:scale-101",
+        "cursor-pointer",
         className
       )}
       {...props}

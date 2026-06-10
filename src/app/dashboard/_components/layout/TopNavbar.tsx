@@ -21,9 +21,11 @@ export default function TopNavbar({ collapsed, setCollapsed }: Props) {
       {/* Left Section */}
       <div className="flex items-center gap-4">
         {/* Collapse Toggle */}
-        <button
+        <button 
           onClick={() => setCollapsed((prev) => !prev)}
           className="p-2 rounded-lg hover:bg-neutral-100 transition-colors"
+          title="Toggle sidebar"
+          aria-label="Toggle sidebar"
         >
           <MenuIcon />
         </button>
@@ -38,12 +40,21 @@ export default function TopNavbar({ collapsed, setCollapsed }: Props) {
       <div className="flex items-center gap-4">
         
         {/* Future AI Search Placeholder */}
-        <div className="hidden md:flex items-center bg-neutral-100 px-3 py-1.5 rounded-lg text-sm text-neutral-500">
+        <div className="hidden md:flex items-center bg-neutral-100 px-3 py-1.5 rounded-lg text-sm text-neutral-500 hover:bg-neutral-200 transition-colors cursor-text">
           Search or ask AI...
         </div>
 
-        {/* User Avatar Placeholder */}
-        <div className="w-8 h-8 rounded-full bg-neutral-300" />
+        {/* User Profile Menu */}
+        <button 
+          className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-neutral-100 transition-colors group"
+          title="User profile menu"
+          aria-label="User profile menu"
+        >
+          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-semibold text-sm">
+            A
+          </div>
+          <span className="hidden sm:inline text-sm font-medium text-neutral-700 group-hover:text-neutral-900">Profile</span>
+        </button>
       </div>
     </header>
   )
