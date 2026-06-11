@@ -41,7 +41,7 @@ function NotesSidebarContent() {
                 : "text-gray-600 hover:bg-gray-100"
             }`}
           >
-            <span>📝 Drafts</span>
+            <span>Drafts</span>
           </Link>
         </nav>
       </div>
@@ -63,7 +63,7 @@ function NotesSidebarContent() {
                   className="w-full flex items-center justify-between text-gray-800 px-2 py-1.5 rounded-md hover:bg-gray-200 transition-colors text-sm font-semibold"
                 >
                   <span className="flex items-center gap-2">
-                    {expandedSpaces[space.id] ? "📂" : "📁"} {space.name}
+                    {space.name}
                   </span>
                 </button>
 
@@ -82,7 +82,7 @@ function NotesSidebarContent() {
                               : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
                           }`}
                         >
-                          📘 {subject.name}
+                          {subject.name}
                         </Link>
                       ))
                     )}

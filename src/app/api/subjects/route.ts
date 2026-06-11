@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 1️ - Find the Parent Space to get its Google Drive Folder ID
+    // 1. Find the Parent Space to get its Google Drive Folder ID
     const parentSpace = await prisma.space.findUnique({
       where: { id: spaceId },
     });
@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 2️ - Create Folder in Google Drive
+    // 2. Create Folder in Google Drive
     const drive = createDriveClient(user.accessToken, user.refreshToken, user.id);
     const googleFolderId = await createFolder(drive, name, spaceDriveFolder.googleFolderId);
 
@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
       throw new Error("Failed to create folder in Google Drive");
     }
 
-    // 3️ - Save Subject in Database
+    // 3. Save Subject in Database
     const newSubject = await prisma.subject.create({
       data: {
         name,
@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
       },
     });
 
-// 4️ - Cache the new Google Drive Folder ID in DB
+// 4. Cache the new Google Drive Folder ID in DB
     await prisma.driveFolder.create({
       data: {
         name: name,

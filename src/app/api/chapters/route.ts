@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 1️ - Find the Parent Subject to get its ID
+    // 1. Find the Parent Subject to get its ID
     const parentSubject = await prisma.subject.findUnique({
       where: { id: subjectId },
     });
@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 2️ - Create Folder in Google Drive (Inside the Subject Folder)
+    // 2. Create Folder in Google Drive (Inside the Subject Folder)
     const drive = createDriveClient(user.accessToken, user.refreshToken, user.id);
     const googleFolderId = await createFolder(drive, name, subjectDriveFolder.googleFolderId);
 
@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
       throw new Error("Failed to create folder in Google Drive");
     }
 
-    // 3️ - Save Chapter in Database
+    // 3. Save Chapter in Database
     const newChapter = await prisma.chapter.create({
       data: {
         name,
@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    // 4️ - Cache the new Google Drive Folder ID in DB
+    // 4. Cache the new Google Drive Folder ID in DB
     await prisma.driveFolder.create({
       data: {
         name: name, // Folder ka naam DB me save kar rahe hain

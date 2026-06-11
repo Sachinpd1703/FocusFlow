@@ -6,7 +6,7 @@ import { createDriveClient, initializeUserDriveFolders } from "@/services/drive"
 
 export async function POST() {
   try {
-    // 1️ - Get authenticated user
+    // 1. Get authenticated user
     const user = await getUser();
 
     if (!user || !user.accessToken) {
@@ -16,10 +16,10 @@ export async function POST() {
       );
     }
 
-    // 2️ - Create Drive Client
+    // 2. Create Drive Client
     const drive = createDriveClient(user.accessToken, user.refreshToken, user.id);
 
-    // 3️ - Initialize Folders
+    // 3. Initialize Folders
     const result = await initializeUserDriveFolders(drive, user.id);
 
     return NextResponse.json(result, { status: 200 });

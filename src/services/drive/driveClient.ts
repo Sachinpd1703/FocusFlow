@@ -7,20 +7,20 @@ export function createDriveClient(
   refreshToken: string | null,
   userId: string
 ) {
-  // 1️ - Initialize OAuth2 with Client Credentials
+  // 1. Initialize OAuth2 with Client Credentials
   const auth = new google.auth.OAuth2(
     process.env.GOOGLE_CLIENT_ID,
     process.env.GOOGLE_CLIENT_SECRET,
     // Redirect URI yahan zaroori nahi hai kyunki hum naya login nahi kara rahe
   );
 
-  // 2️ - Set BOTH tokens. refreshToken is the key to auto-refresh!
+  // 2. Set BOTH tokens. refreshToken is the key to auto-refresh!
   auth.setCredentials({
     access_token: accessToken,
     refresh_token: refreshToken, 
   });
 
-  // 3️ - Event Listener: Jab SDK khud token refresh karega, hum DB update kar denge
+  // 3. Event Listener: Jab SDK khud token refresh karega, hum DB update kar denge
   auth.on("tokens", (tokens) => {
     if (tokens.access_token) {
       console.log(`Google token auto-refreshed for user: ${userId}`);

@@ -11,7 +11,7 @@ export async function initializeUserDriveFolders(
   try {
     const prisma = getPrismaClient();
 
-    // 1️ - Check if root folder already exists in DB
+    // 1. Check if root folder already exists in DB
     const existingRoot = await prisma.driveFolder.findFirst({
       where: {
         userId: userId,
@@ -24,7 +24,7 @@ export async function initializeUserDriveFolders(
       return { success: true, message: "Folders already initialized" };
     }
 
-    // 2️ - Create Root Folder in Google Drive
+    // 2. Create Root Folder in Google Drive
     const rootDriveFolderId = await createFolder(drive, "FocusFlow");
 
     // Save Root Folder to DB
@@ -37,7 +37,7 @@ export async function initializeUserDriveFolders(
       },
     });
 
-    // 3️ - Define Subfolders
+    // 3. Define Subfolders
     const subfolders = [
       { name: "Academic", type: "SPACE" },
       { name: "Project", type: "SPACE" },
@@ -46,7 +46,7 @@ export async function initializeUserDriveFolders(
     ] as const;
 
 
-    // 4️ - Create Subfolders in Drive & Save to DB
+    // 4. Create Subfolders in Drive & Save to DB
     for (const folder of subfolders) {
       const subFolderDriveId = await createFolder(
         drive,

@@ -36,7 +36,7 @@ export default function WorkspaceManager() {
           {/* Space Header */}
           <div className="flex items-center justify-between border-b border-gray-200 pb-2">
             <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
-              {space.type === "ACADEMIC" ? "📚" : space.type === "PROJECT" ? "🚀" : "👤"} {space.name} Space
+              {space.name} Space
             </h2>
             <button 
               onClick={() => setActiveModal({ type: "subject", parentId: space.id })}
@@ -59,7 +59,7 @@ export default function WorkspaceManager() {
                   className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col"
                 >
                   <div className="flex justify-between items-start mb-4">
-                    <h3 className="font-semibold text-lg text-gray-900 truncate">📘 {subject.name}</h3>
+                    <h3 className="font-semibold text-lg text-gray-900 truncate">{subject.name}</h3>
                     <button 
                       onClick={() => setActiveModal({ type: "chapter", parentId: subject.id })}
                       className="text-gray-400 hover:text-blue-600 transition-colors bg-gray-50 hover:bg-blue-50 rounded-full p-1" 
@@ -78,7 +78,7 @@ export default function WorkspaceManager() {
                     ) : (
                       subject.chapters.map((chapter) => (
                         <div key={chapter.id} className="text-sm text-gray-700 bg-white px-2 py-1.5 rounded border border-gray-200 shadow-sm truncate">
-                          📄 {chapter.name}
+                          {chapter.name}
                         </div>
                       ))
                     )}
