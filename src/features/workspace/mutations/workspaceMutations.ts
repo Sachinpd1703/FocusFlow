@@ -4,7 +4,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { workspaceKeys } from "../../notes/workspace/queries/workspaceQueries";
 
-// 1️ - Create Subject Hook
+// 1. Create Subject Hook
 export function useCreateSubject() {
   const queryClient = useQueryClient();
 
@@ -30,7 +30,7 @@ export function useCreateSubject() {
   });
 }
 
-// 2️ - Create Chapter Hook
+// 2. Create Chapter Hook
 export function useCreateChapter() {
   const queryClient = useQueryClient();
 

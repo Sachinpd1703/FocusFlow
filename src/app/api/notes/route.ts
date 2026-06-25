@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    // 1️ - Validate Request Body
+    // 1. Validate Request Body
     const body = await req.json().catch(() => ({}));
     const parsed = createNoteSchema.safeParse(body);
 
@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
 
     const { title } = parsed.data;
 
-    // 2️ - Get 'Recent' Folder from DB
+    // 2. Get 'Recent' Folder from DB
     const recentFolder = await prisma.driveFolder.findFirst({
       where: {
         userId: user.id,
@@ -75,10 +75,10 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 3️ - Create Drive Client
+    // 3. Create Drive Client
     const drive = createDriveClient(user.accessToken, user.refreshToken, user.id);
 
-    // 4️ - Create Note File in Google Drive
+    // 4. Create Note File in Google Drive
     const fileName = `note-${Date.now()}.json`;
     const driveFileId = await createFile(
       drive,
@@ -94,7 +94,7 @@ export async function POST(req: NextRequest) {
        throw new Error("Failed to get Drive File ID");
     }
 
-    // 5️ - Create DB Record
+    // 5. Create DB Record
     const note = await prisma.note.create({
       data: {
         userId: user.id,
@@ -106,7 +106,7 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    // 6️ - Return Created Note
+    // 6. Return Created Note
     return NextResponse.json({ success: true, note }, { status: 201 });
 
   } catch (error) {

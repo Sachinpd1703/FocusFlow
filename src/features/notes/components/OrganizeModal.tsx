@@ -35,7 +35,7 @@ export default function OrganizeModal({ noteId, isOpen, onClose }: OrganizeModal
       },
       {
         onSuccess: () => {
-          alert("Note moved successfully! ✅");
+          alert("Note moved successfully.");
           onClose();
         },
         onError: (err) => {
@@ -51,31 +51,32 @@ export default function OrganizeModal({ noteId, isOpen, onClose }: OrganizeModal
     ?.find((sub) => sub.id === selectedSubjectId);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
-      <div className="bg-white rounded-xl shadow-xl w-full max-w-md p-6 transform transition-all">
-        <h3 className="text-xl font-bold text-gray-900 mb-2">Organize Note</h3>
-        <p className="text-sm text-gray-500 mb-6">Move this draft to a specific Subject or Chapter.</p>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm pointer-events-auto">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 transform transition-all pointer-events-auto border border-gray-200">
+        <h3 className="text-2xl font-bold text-gray-900 mb-2">Organize Note</h3>
+        <p className="text-sm text-gray-600 mb-6">Move this draft to a specific Subject or Chapter.</p>
 
         {isLoadingWorkspace ? (
           <div className="text-sm text-gray-500 mb-6 animate-pulse">Loading workspace...</div>
         ) : (
-          <div className="space-y-4 mb-6">
+          <div className="space-y-5 mb-6">
             {/* SUBJECT DROPDOWN */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Select Subject</label>
+              <label className="block text-sm font-semibold text-gray-800 mb-2">Select Subject</label>
               <select 
                 value={selectedSubjectId}
                 onChange={(e) => {
                   setSelectedSubjectId(e.target.value);
                   setSelectedChapterId(""); // Reset chapter on subject change
                 }}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none text-gray-800"
+                title="Select a subject for your note"
+                className="w-full border-2 border-gray-300 rounded-lg px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none text-gray-800 font-medium bg-white cursor-pointer hover:border-gray-400 transition-colors"
               >
-                <option value="">-- Choose Subject --</option>
+                <option value="" className="text-gray-600">-- Choose Subject --</option>
                 {workspace?.map((space) => (
-                  <optgroup key={space.id} label={`📁 ${space.name} Space`}>
+                  <optgroup key={space.id} label={`${space.name} Space`}>
                     {space.subjects.map((subject) => (
-                      <option key={subject.id} value={subject.id}>
+                      <option key={subject.id} value={subject.id} className="text-gray-800">
                         {subject.name}
                       </option>
                     ))}
@@ -86,16 +87,17 @@ export default function OrganizeModal({ noteId, isOpen, onClose }: OrganizeModal
 
             {/* CHAPTER DROPDOWN (Only visible if Subject has chapters) */}
             {selectedSubject && selectedSubject.chapters.length > 0 && (
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Select Chapter (Optional)</label>
+              <div className="animate-in slide-in-from-top-2">
+                <label className="block text-sm font-semibold text-gray-800 mb-2">Select Chapter (Optional)</label>
                 <select 
                   value={selectedChapterId}
                   onChange={(e) => setSelectedChapterId(e.target.value)}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none text-gray-800"
+                  title="Select a chapter (optional) to organize your note"
+                  className="w-full border-2 border-gray-300 rounded-lg px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none text-gray-800 font-medium bg-white cursor-pointer hover:border-gray-400 transition-colors"
                 >
-                  <option value="">-- Main Subject Folder --</option>
+                  <option value="" className="text-gray-600">-- Main Subject Folder --</option>
                   {selectedSubject.chapters.map((chapter) => (
-                    <option key={chapter.id} value={chapter.id}>
+                    <option key={chapter.id} value={chapter.id} className="text-gray-800">
                       {chapter.name}
                     </option>
                   ))}
@@ -105,18 +107,18 @@ export default function OrganizeModal({ noteId, isOpen, onClose }: OrganizeModal
           </div>
         )}
 
-        <div className="flex justify-end gap-3">
+        <div className="flex justify-end gap-3 pt-4">
           <button 
             onClick={onClose}
-            className="px-4 py-2 text-gray-600 font-medium hover:bg-gray-100 rounded-lg transition-colors"
+            className="px-6 py-2.5 text-gray-700 font-semibold hover:bg-gray-100 rounded-lg transition-all duration-200 hover:scale-105"
           >
             Cancel
           </button>
           <button 
             onClick={handleOrganize}
             disabled={isMoving || !selectedSubjectId}
-            className={`px-4 py-2 text-white font-medium rounded-lg transition-colors ${
-              (isMoving || !selectedSubjectId) ? "bg-blue-400 cursor-not-allowed" : "bg-blue-600 hover:bg-blue-700"
+            className={`px-6 py-2.5 text-white font-semibold rounded-lg transition-all duration-200 transform hover:scale-105 ${
+              (isMoving || !selectedSubjectId) ? "bg-gray-400 cursor-not-allowed opacity-50" : "bg-gradient-to-r from-blue-600 to-blue-700 hover:shadow-lg hover:shadow-blue-500/30"
             }`}
           >
             {isMoving ? "Moving..." : "Move Note"}

@@ -3,7 +3,7 @@
 
 import { useSyncExternalStore } from "react";
 
-// 1️ - Browser events ko sunne ka function
+// 1. Browser events ko sunne ka function
 function subscribe(callback: () => void) {
   window.addEventListener("online", callback);
   window.addEventListener("offline", callback);
@@ -14,12 +14,12 @@ function subscribe(callback: () => void) {
   };
 }
 
-// 2️ - Current status nikalne ka function
+// 2. Current status nikalne ka function
 function getSnapshot() {
   return navigator.onLine;
 }
 
-// 3️ - Server Side Rendering (SSR) ke liye default value
+// 3. Server Side Rendering (SSR) ke liye default value
 function getServerSnapshot() {
   return true; 
 }

@@ -19,7 +19,7 @@ export function useAutosave({
   const [saveStatus, setSaveStatus] = useState<"Saved" | "Saving..." | "Unsaved">("Saved");
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // 1️ - Title ko ref me save karenge
+  // 1. Title ko ref me save karenge
   const latestTitle = useRef(title);
   useEffect(() => {
     latestTitle.current = title;
@@ -43,7 +43,7 @@ export function useAutosave({
     );
   }, [editor, saveNote]);
 
-  // 2️ - TipTap Editor ke changes ko sunne ke liye
+  // 2. TipTap Editor ke changes ko sunne ke liye
   useEffect(() => {
     if (!editor) return;
 
@@ -61,7 +61,7 @@ export function useAutosave({
     };
   }, [editor, triggerSave]);
 
-  // 3️ - Naya function jo Input box (Title) ke liye hai
+  // 3. Naya function jo Input box (Title) ke liye hai
   const markTitleUnsaved = useCallback(() => {
     setSaveStatus("Unsaved");
     if (timeoutRef.current) clearTimeout(timeoutRef.current);

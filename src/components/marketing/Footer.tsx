@@ -117,7 +117,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-[#8b5cf6]/60 pt-8 text-center text-white/55">
           <p>
-            © {new Date().getFullYear()} FocusFlow. Built with ❤️ for students.
+            © {new Date().getFullYear()} FocusFlow. Built for students.
           </p>
         </div>
       </div>

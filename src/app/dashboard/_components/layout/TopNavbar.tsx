@@ -53,6 +53,11 @@ export default function TopNavbar({
         </div>
 
         <div className="flex items-center gap-2 sm:gap-4">
+          {/* Future AI Search Placeholder */}
+          <div className="hidden md:flex items-center bg-neutral-100 px-3 py-1.5 rounded-lg text-sm text-neutral-500 hover:bg-neutral-200 transition-colors cursor-text">
+            Search or ask AI...
+          </div>
+
           <Link
             href="/dashboard/tasks/global?filter=today"
             className="hidden rounded-lg bg-neutral-100 px-3 py-2 text-sm text-neutral-600 transition hover:bg-neutral-200 md:inline-flex"
@@ -60,9 +65,17 @@ export default function TopNavbar({
             Open planner
           </Link>
 
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-300 text-sm font-medium text-neutral-700">
-            U
-          </div>
+          {/* User Profile Menu */}
+          <button 
+            className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-neutral-100 transition-colors group"
+            title="User profile menu"
+            aria-label="User profile menu"
+          >
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-semibold text-sm">
+              U
+            </div>
+            <span className="hidden sm:inline text-sm font-medium text-neutral-700 group-hover:text-neutral-900">Profile</span>
+          </button>
         </div>
       </div>
     </header>

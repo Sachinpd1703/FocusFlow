@@ -12,7 +12,7 @@ import { useNetwork } from "@/hooks/useNetwork";
 import OrganizeModal from "../components/OrganizeModal";
 import DeleteNoteModal from "../components/DeleteNoteModal";
 
-// 1️ - THE INNER COMPONENT (Renders only WHEN data is fully loaded)
+// 1. THE INNER COMPONENT (Renders only WHEN data is fully loaded)
 function EditorInner({
   noteId,
   initialContent,
@@ -133,7 +133,7 @@ function EditorInner({
   );
 }
 
-// 2️ - THE WRAPPER COMPONENT (Handles fetching and loading states)
+// 2. THE WRAPPER COMPONENT (Handles fetching and loading states)
 export default function Editor({ noteId }: { noteId: string }) {
   const { data: noteContent, isLoading, isError } = useNoteContent(noteId);
 

@@ -30,12 +30,12 @@ export default function Sidebar({
         <Link
           href="/dashboard"
           onClick={closeMobileNav}
-          className="flex items-center gap-2 rounded-lg px-2 py-1 transition-colors hover:bg-neutral-100"
+          className="flex items-center gap-3 rounded-lg transition-all hover:bg-indigo-50 px-3 py-2 w-full"
           aria-label="Go to dashboard home"
         >
-          <div className="h-8 w-8 rounded-lg bg-indigo-600" />
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-indigo-700 flex items-center justify-center text-white font-bold flex-shrink-0">F</div>
           {!isCollapsed && (
-            <span className="text-lg font-semibold tracking-tight">
+            <span className="text-lg font-bold tracking-tight bg-gradient-to-r from-indigo-600 to-indigo-700 bg-clip-text text-transparent">
               FocusFlow
             </span>
           )}
