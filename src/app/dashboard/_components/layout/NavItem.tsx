@@ -12,9 +12,10 @@ type Props = {
   item: SidebarItem
   pathname: string
   collapsed: boolean
+  onNavigate?: () => void
 }
 
-export default function NavItem({ item, pathname, collapsed }: Props) {
+export default function NavItem({ item, pathname, collapsed, onNavigate }: Props) {
   const Icon = item.icon
   const isActive =
     pathname === item.href ||
@@ -23,6 +24,7 @@ export default function NavItem({ item, pathname, collapsed }: Props) {
   return (
     <Link
       href={item.href}
+      onClick={onNavigate}
       className={`
         flex items-center
         ${collapsed ? "justify-center px-2 py-3" : "px-3 py-2.5 gap-3"}

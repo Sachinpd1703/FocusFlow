@@ -35,7 +35,7 @@ We create the{" "}
         {/* CTA Buttons */}
         <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
           <a
-            href="/api/auth/login"
+            href="/login"
             className="inline-flex items-center gap-2 rounded-full bg-[#8b5cf6] px-8 py-3.5 text-lg font-semibold text-white transition-colors hover:bg-[#a78bfa]"
           >
             Get started

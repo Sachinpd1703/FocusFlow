@@ -1,4 +1,3 @@
-// src/app/dashboard/_components/layout/DashboardLayout.tsx
 "use client"
 
 import { ReactNode, useEffect, useState } from "react"
@@ -14,20 +13,38 @@ export default function DashboardLayout({ children }: Props) {
     if (typeof window === "undefined") return false
     return localStorage.getItem("ff-sidebar-collapsed") === "true"
   })
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
 
-  // Persist whenever it changes
   useEffect(() => {
     localStorage.setItem("ff-sidebar-collapsed", String(collapsed))
   }, [collapsed])
 
   return (
-    <div className="min-h-screen bg-neutral-50 text-neutral-900 flex">
-      <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} />
+    <div className="min-h-screen bg-neutral-50 text-neutral-900 lg:flex">
+      <Sidebar
+        collapsed={collapsed}
+        mobileNavOpen={mobileNavOpen}
+        setMobileNavOpen={setMobileNavOpen}
+      />
 
-      <div className="flex flex-col flex-1">
-        <TopNavbar collapsed={collapsed} setCollapsed={setCollapsed} />
+      {mobileNavOpen ? (
+        <button
+          type="button"
+          aria-label="Close navigation"
+          onClick={() => setMobileNavOpen(false)}
+          className="fixed inset-0 z-30 bg-neutral-950/35 lg:hidden"
+        />
+      ) : null}
 
-        <main className="flex-1 p-8 overflow-y-auto">
+      <div className="flex min-h-screen min-w-0 flex-1 flex-col">
+        <TopNavbar
+          collapsed={collapsed}
+          setCollapsed={setCollapsed}
+          mobileNavOpen={mobileNavOpen}
+          setMobileNavOpen={setMobileNavOpen}
+        />
+
+        <main className="flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
           {children}
         </main>
       </div>

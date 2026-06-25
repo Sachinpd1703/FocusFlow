@@ -13,6 +13,7 @@ type Props = {
   items: SidebarItem[]
   pathname: string
   collapsed: boolean
+  onNavigate?: () => void
 }
 
 export default function SidebarGroup({
@@ -20,6 +21,7 @@ export default function SidebarGroup({
   items,
   pathname,
   collapsed,
+  onNavigate,
 }: Props) {
   return (
     <div className="space-y-3">
@@ -38,6 +40,7 @@ export default function SidebarGroup({
             item={item}
             pathname={pathname}
             collapsed={collapsed}
+            onNavigate={onNavigate}
           />
         ))}
       </div>

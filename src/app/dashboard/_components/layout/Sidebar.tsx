@@ -1,5 +1,3 @@
-// src/app/dashboard/_components/layout/Sidebar.tsx
-
 "use client"
 
 import Link from "next/link"
@@ -9,39 +7,50 @@ import SidebarGroup from "./SidebarGroup"
 
 type Props = {
   collapsed: boolean
-  setCollapsed: Dispatch<SetStateAction<boolean>>
+  mobileNavOpen: boolean
+  setMobileNavOpen: Dispatch<SetStateAction<boolean>>
 }
 
-export default function Sidebar({ collapsed }: Props) {
+export default function Sidebar({
+  collapsed,
+  mobileNavOpen,
+  setMobileNavOpen,
+}: Props) {
   const pathname = usePathname()
+  const isCollapsed = collapsed && !mobileNavOpen
+  const closeMobileNav = () => setMobileNavOpen(false)
 
   return (
     <aside
-      className={`
-        ${collapsed ? "w-[80px]" : "w-[260px]"}
-        bg-white
-        border-r border-neutral-200
-        transition-all duration-200 ease-in-out
-        flex flex-col
-      `}
+      className={`fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col border-r border-neutral-200 bg-white transition-transform duration-200 ease-in-out lg:static lg:z-auto ${
+        mobileNavOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+      } ${isCollapsed ? "lg:w-[80px]" : "lg:w-[260px]"}`}
     >
-      {/* Logo Area */}
-      <div className="h-16 flex items-center px-4 border-b border-neutral-200">
+      <div className="flex h-16 items-center justify-between border-b border-neutral-200 px-4">
         <Link
           href="/dashboard"
-          className="flex items-center gap-2 rounded-lg transition-colors hover:bg-neutral-100 px-2 py-1"
+          onClick={closeMobileNav}
+          className="flex items-center gap-2 rounded-lg px-2 py-1 transition-colors hover:bg-neutral-100"
           aria-label="Go to dashboard home"
         >
-          <div className="w-8 h-8 rounded-lg bg-indigo-600" />
-          {!collapsed && (
+          <div className="h-8 w-8 rounded-lg bg-indigo-600" />
+          {!isCollapsed && (
             <span className="text-lg font-semibold tracking-tight">
               FocusFlow
             </span>
           )}
         </Link>
+
+        <button
+          type="button"
+          onClick={() => setMobileNavOpen(false)}
+          className="rounded-lg p-2 transition-colors hover:bg-neutral-100 lg:hidden"
+          aria-label="Close navigation"
+        >
+          <CloseIcon />
+        </button>
       </div>
 
-      {/* Navigation */}
       <div className="flex-1 overflow-y-auto px-3 py-6 space-y-8">
         <SidebarGroup
           title="Workspace"
@@ -68,7 +77,8 @@ export default function Sidebar({ collapsed }: Props) {
               icon: CheckIcon,
             },
           ]}
-          collapsed={collapsed}
+          collapsed={isCollapsed}
+          onNavigate={closeMobileNav}
         />
 
         <SidebarGroup
@@ -86,7 +96,8 @@ export default function Sidebar({ collapsed }: Props) {
               icon: LightbulbIcon,
             },
           ]}
-          collapsed={collapsed}
+          collapsed={isCollapsed}
+          onNavigate={closeMobileNav}
         />
 
         <SidebarGroup
@@ -104,22 +115,23 @@ export default function Sidebar({ collapsed }: Props) {
               icon: TimerIcon,
             },
           ]}
-          collapsed={collapsed}
+          collapsed={isCollapsed}
+          onNavigate={closeMobileNav}
         />
       </div>
       
       <div className="border-t border-neutral-200 p-4">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-neutral-300" />
-          {!collapsed && (
-            <div>
-              <p className="text-sm font-medium">User</p>
+          <div className="h-8 w-8 rounded-full bg-neutral-300" />
+          {!isCollapsed && (
+            <div className="min-w-0">
+              <p className="truncate text-sm font-medium">User</p>
               <p className="text-xs text-neutral-500">Free Plan</p>
             </div>
           )}
         </div>
-        {!collapsed && (
-          <div className="mt-3 flex justify-center hover:bg-gray-100 rounded-md">
+        {!isCollapsed && (
+          <div className="mt-3 flex justify-center rounded-md hover:bg-gray-100">
             <LogoutButton />
           </div>
         )}
@@ -127,10 +139,6 @@ export default function Sidebar({ collapsed }: Props) {
     </aside>
   )
 }
-
-/* ------------------ */
-/* Placeholder Icons  */
-/* ------------------ */
 
 function HomeIcon() {
   return (
@@ -180,32 +188,41 @@ function ChartIcon() {
   )
 }
 
-function LogoutButton() {
-  const router = useRouter();
-  const handleLogout = async () => {
-    try {
-      await fetch("/api/auth/logout", { method: "POST" });
-      router.push("/");
-    } catch (err) {
-      console.error("Logout failed", err);
-    }
-  };
-
-  return (
-    <button
-      onClick={handleLogout}
-      className="w-full text-center text-sm text-red-600 hover:text-red-700"
-    >
-      Logout
-    </button>
-  );
-}
-
 function TimerIcon() {
   return (
     <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
       <circle cx="12" cy="13" r="8" />
       <path d="M12 13l4-2M9 2h6" />
     </svg>
+  )
+}
+
+function CloseIcon() {
+  return (
+    <svg className="h-5 w-5 text-neutral-700" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  )
+}
+
+function LogoutButton() {
+  const router = useRouter()
+
+  const handleLogout = async () => {
+    try {
+      await fetch("/api/auth/logout", { method: "POST" })
+      router.push("/")
+    } catch (err) {
+      console.error("Logout failed", err)
+    }
+  }
+
+  return (
+    <button
+      onClick={handleLogout}
+      className="w-full py-1 text-center text-sm text-red-600 hover:text-red-700"
+    >
+      Logout
+    </button>
   )
 }
