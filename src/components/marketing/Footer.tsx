@@ -63,7 +63,7 @@ export default function Footer() {
               </li>
 
               <li>
-                <a href="/api/auth/login" className="text-white/65 hover:text-[#ddd6fe] transition-colors">
+                <a href="/login" className="text-white/65 hover:text-[#ddd6fe] transition-colors">
                   Login
                 </a>
               </li>

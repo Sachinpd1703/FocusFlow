@@ -59,7 +59,7 @@ export default function Navbar({ isAuthenticated = false }: NavbarProps) {
           {/* Right - Actions */}
           <div className="hidden sm:flex items-center gap-3">
             <a
-              href={isAuthenticated ? "/dashboard" : "/api/auth/login"}
+              href={isAuthenticated ? "/dashboard" : "/login"}
               className="rounded-xl bg-[#8b5cf6] px-5 py-2.5 text-white font-semibold shadow-[0_0_0_1px_rgba(255,255,255,0.08)_inset] hover:bg-[#a78bfa] transition-colors"
             >
               {isAuthenticated ? "Dashboard" : "Get started"}
@@ -93,7 +93,7 @@ export default function Navbar({ isAuthenticated = false }: NavbarProps) {
 
           <div className="mt-4 flex gap-3">
             <a
-              href={isAuthenticated ? "/dashboard" : "/api/auth/login"}
+              href={isAuthenticated ? "/dashboard" : "/login"}
               className="flex-1 rounded-xl bg-[#8b5cf6] px-4 py-2.5 text-center text-white font-semibold hover:bg-[#a78bfa] transition-colors"
             >
               {isAuthenticated ? "Dashboard" : "Get started"}

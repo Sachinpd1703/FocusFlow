@@ -62,3 +62,19 @@ export function useNotes(subjectId: string | null) {
     enabled: !!subjectId, 
   });
 }
+
+export function useAllNotes() {
+  return useQuery({
+    queryKey: ["notes", "all"],
+    queryFn: async (): Promise<Note[]> => {
+      const response = await fetch("/api/notes");
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch notes");
+      }
+
+      const data = await response.json();
+      return data.notes;
+    },
+  });
+}
