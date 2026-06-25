@@ -10,23 +10,6 @@ import { useCreateNote } from "@/features/notes/mutations/createNote"
 import { useWorkspace } from "@/features/notes/workspace/queries/workspaceQueries"
 import { useGlobalTasks } from "@/features/tasks/api"
 
-function DashboardStat({
-  label,
-  value,
-  hint,
-}: {
-  label: string
-  value: string
-  hint: string
-}) {
-  return (
-    <Card className="rounded-2xl p-5 sm:p-6">
-      <p className="text-sm text-neutral-500">{label}</p>
-      <h3 className="mt-3 text-3xl font-semibold tracking-tight text-neutral-900">{value}</h3>
-      <p className="mt-2 text-sm text-neutral-500">{hint}</p>
-    </Card>
-  )
-}
 
 function LoadingBlock() {
   return <div className="h-32 animate-pulse rounded-2xl bg-neutral-100" />
@@ -56,11 +39,6 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-8 relative">
-      {/* Animated Background Blobs */}
-      <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-indigo-100 to-transparent rounded-full blur-3xl opacity-20 animate-pulse" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-purple-100 to-transparent rounded-full blur-3xl opacity-20 animate-pulse-delayed" />
-      </div>
 
       <section className="rounded-[1.75rem] border border-neutral-200 bg-white p-5 shadow-sm sm:p-6 lg:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">

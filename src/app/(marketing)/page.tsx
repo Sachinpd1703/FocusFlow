@@ -2,7 +2,6 @@
 
 import Navbar from "@/components/marketing/Navbar";
 import Hero from "@/components/marketing/Hero";
-import TrustedBy from "@/components/marketing/TrustedBy";
 import Features from "@/components/marketing/Features";
 import HowItWorks from "@/components/marketing/HowItWorks";
 import Testimonials from "@/components/marketing/Testimonials";

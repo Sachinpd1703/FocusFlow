@@ -21,7 +21,7 @@ export default function TopNavbar({
   const pageTitle = getPageTitle(pathname)
 
   return (
-    <header className="sticky top-0 z-20 border-b border-neutral-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-20 border-b border-[#0a1128]/15 bg-white/60 backdrop-blur-md">
       <div className="flex min-h-16 items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-3 sm:gap-4">
           <button

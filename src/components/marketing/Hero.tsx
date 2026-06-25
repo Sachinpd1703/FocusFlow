@@ -1,6 +1,6 @@
 // src/components/marketing/Hero.tsx
 "use client";
-import { ArrowRight, Play, Check } from "lucide-react";
+import { Play, Check } from "lucide-react";
 
 export default function Hero() {
   return (

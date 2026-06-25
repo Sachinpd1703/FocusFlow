@@ -9,18 +9,48 @@ type Props = {
 }
 
 export default function DashboardLayout({ children }: Props) {
-  const [collapsed, setCollapsed] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false
-    return localStorage.getItem("ff-sidebar-collapsed") === "true"
-  })
+  const [collapsed, setCollapsed] = useState<boolean>(false)
+  const [mounted, setMounted] = useState(false)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
 
   useEffect(() => {
-    localStorage.setItem("ff-sidebar-collapsed", String(collapsed))
-  }, [collapsed])
+    const timer = setTimeout(() => {
+      setMounted(true)
+      const saved = localStorage.getItem("ff-sidebar-collapsed")
+      if (saved !== null) {
+        setCollapsed(saved === "true")
+      }
+    }, 0)
+    return () => clearTimeout(timer)
+  }, [])
+
+  useEffect(() => {
+    if (mounted) {
+      localStorage.setItem("ff-sidebar-collapsed", String(collapsed))
+    }
+  }, [collapsed, mounted])
+
+  if (!mounted) {
+    return (
+      <div className="h-screen bg-[linear-gradient(180deg,#fffdf8_0%,#fff5ea_100%)] text-neutral-900 lg:flex overflow-hidden relative">
+        <div className="hidden lg:flex w-[260px] flex-col border-r border-white/10 bg-[#0a1128] h-full shrink-0" />
+        <div className="flex-1 flex flex-col h-full">
+          <div className="h-16 border-b border-[#0a1128]/15 bg-white/60 w-full" />
+          <div className="flex-1 px-4 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8" />
+        </div>
+      </div>
+    )
+  }
 
   return (
-    <div className="min-h-screen bg-neutral-50 text-neutral-900 lg:flex">
+    <div className="h-screen bg-[linear-gradient(180deg,#fffdf8_0%,#fff5ea_100%)] text-neutral-900 lg:flex overflow-hidden relative">
+      {/* Animated Background Blobs */}
+      <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div className="absolute top-0 right-0 w-[30rem] h-[30rem] bg-gradient-to-bl from-orange-200/20 to-transparent rounded-full blur-3xl opacity-30 animate-pulse" />
+        <div className="absolute bottom-0 left-0 w-[30rem] h-[30rem] bg-gradient-to-tr from-amber-200/20 to-transparent rounded-full blur-3xl opacity-30 animate-pulse-delayed" />
+        <div className="absolute top-1/3 left-1/3 w-[35rem] h-[35rem] bg-gradient-to-tr from-rose-200/15 to-transparent rounded-full blur-3xl opacity-25 animate-pulse" style={{ animationDelay: "1.5s" }} />
+      </div>
+
       <Sidebar
         collapsed={collapsed}
         mobileNavOpen={mobileNavOpen}
@@ -36,7 +66,7 @@ export default function DashboardLayout({ children }: Props) {
         />
       ) : null}
 
-      <div className="flex min-h-screen min-w-0 flex-1 flex-col">
+      <div className="flex h-full min-w-0 flex-1 flex-col overflow-hidden">
         <TopNavbar
           collapsed={collapsed}
           setCollapsed={setCollapsed}

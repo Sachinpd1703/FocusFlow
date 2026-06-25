@@ -10,8 +10,8 @@ export const metadata = {
 export default function WorkspacePage() {
   return (
     <DriveInitGuard>
-      <div className="h-full flex flex-col bg-gray-50">
-        <div className="px-8 py-6 border-b border-gray-200 bg-white">
+      <div className="h-full flex flex-col overflow-hidden rounded-[2rem] border border-white/70 bg-white/60 backdrop-blur-md shadow-[0_30px_80px_-48px_rgba(47,36,24,0.7)]">
+        <div className="px-8 py-6 border-b border-white/40 bg-white/40 backdrop-blur-sm">
           <h1 className="text-3xl font-bold text-gray-900">Workspace & Syllabus</h1>
           <p className="text-gray-500 mt-2">
             Organize your academic journey. Create subjects and chapters to keep your notes structured.

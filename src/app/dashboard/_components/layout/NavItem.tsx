@@ -32,8 +32,8 @@ export default function NavItem({ item, pathname, collapsed, onNavigate }: Props
         transition-colors duration-150
         ${
           isActive
-            ? "bg-neutral-100 text-neutral-900"
-            : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
+            ? "bg-white/10 text-white"
+            : "text-slate-400 hover:bg-white/5 hover:text-white"
         }
       `}
     >
