@@ -22,20 +22,20 @@ export default function Sidebar({
 
   return (
     <aside
-      className={`fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col border-r border-neutral-200 bg-white transition-transform duration-200 ease-in-out lg:static lg:z-auto ${
+      className={`fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col border-r border-white/10 bg-[#0a1128] backdrop-blur-md transition-transform duration-200 ease-in-out lg:static lg:z-auto ${
         mobileNavOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
       } ${isCollapsed ? "lg:w-[80px]" : "lg:w-[260px]"}`}
     >
-      <div className="flex h-16 items-center justify-between border-b border-neutral-200 px-4">
+      <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
         <Link
           href="/dashboard"
           onClick={closeMobileNav}
-          className="flex items-center gap-3 rounded-lg transition-all hover:bg-indigo-50 px-3 py-2 w-full"
+          className="flex items-center gap-3 rounded-lg transition-all hover:bg-white/5 px-3 py-2 w-full"
           aria-label="Go to dashboard home"
         >
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-indigo-700 flex items-center justify-center text-white font-bold flex-shrink-0">F</div>
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-pink-500 flex items-center justify-center text-white font-bold flex-shrink-0">F</div>
           {!isCollapsed && (
-            <span className="text-lg font-bold tracking-tight bg-gradient-to-r from-indigo-600 to-indigo-700 bg-clip-text text-transparent">
+            <span className="text-lg font-bold tracking-tight bg-gradient-to-r from-indigo-300 to-pink-300 bg-clip-text text-transparent">
               FocusFlow
             </span>
           )}
@@ -44,7 +44,7 @@ export default function Sidebar({
         <button
           type="button"
           onClick={() => setMobileNavOpen(false)}
-          className="rounded-lg p-2 transition-colors hover:bg-neutral-100 lg:hidden"
+          className="rounded-lg p-2 transition-colors hover:bg-white/10 lg:hidden"
           aria-label="Close navigation"
         >
           <CloseIcon />
@@ -120,18 +120,18 @@ export default function Sidebar({
         />
       </div>
       
-      <div className="border-t border-neutral-200 p-4">
+      <div className="border-t border-white/10 p-4">
         <div className="flex items-center gap-3">
-          <div className="h-8 w-8 rounded-full bg-neutral-300" />
+          <div className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center text-white text-xs font-semibold">U</div>
           {!isCollapsed && (
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium">User</p>
-              <p className="text-xs text-neutral-500">Free Plan</p>
+              <p className="truncate text-sm font-medium text-white">User</p>
+              <p className="text-xs text-slate-400">Free Plan</p>
             </div>
           )}
         </div>
         {!isCollapsed && (
-          <div className="mt-3 flex justify-center rounded-md hover:bg-gray-100">
+          <div className="mt-3 flex justify-center rounded-md hover:bg-white/5">
             <LogoutButton />
           </div>
         )}
@@ -199,7 +199,7 @@ function TimerIcon() {
 
 function CloseIcon() {
   return (
-    <svg className="h-5 w-5 text-neutral-700" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+    <svg className="h-5 w-5 text-slate-200" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
       <path d="M6 6l12 12M18 6L6 18" />
     </svg>
   )
@@ -220,7 +220,7 @@ function LogoutButton() {
   return (
     <button
       onClick={handleLogout}
-      className="w-full py-1 text-center text-sm text-red-600 hover:text-red-700"
+      className="w-full py-1 text-center text-sm text-red-400 hover:text-red-300"
     >
       Logout
     </button>

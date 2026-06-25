@@ -27,7 +27,7 @@ export default function SidebarGroup({
     <div className="space-y-3">
       {/* Section Title */}
       {!collapsed && (
-        <p className="text-xs font-medium uppercase tracking-wider text-neutral-400 px-3">
+        <p className="text-xs font-medium uppercase tracking-wider text-slate-500 px-3">
           {title}
         </p>
       )}
