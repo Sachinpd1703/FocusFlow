@@ -20,7 +20,7 @@ export default function DashboardLayout({ children }: Props) {
   }, [collapsed])
 
   return (
-    <div className="min-h-screen bg-neutral-50 text-neutral-900 lg:flex">
+    <div className="h-screen bg-neutral-50 text-neutral-900 lg:flex overflow-hidden">
       <Sidebar
         collapsed={collapsed}
         mobileNavOpen={mobileNavOpen}
@@ -36,7 +36,7 @@ export default function DashboardLayout({ children }: Props) {
         />
       ) : null}
 
-      <div className="flex min-h-screen min-w-0 flex-1 flex-col">
+      <div className="flex h-full min-w-0 flex-1 flex-col overflow-hidden">
         <TopNavbar
           collapsed={collapsed}
           setCollapsed={setCollapsed}
