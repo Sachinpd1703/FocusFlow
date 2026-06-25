@@ -120,11 +120,13 @@ export async function GET(req: NextRequest) {
     }
 
     // 5. Find or Create User
+    let isNew = false;
     let user = await prisma.user.findUnique({
       where: { googleId: sub },
     });
 
     if (!user) {
+      isNew = true;
       user = await prisma.user.create({
         data: {
           googleId: sub,
@@ -160,10 +162,12 @@ export async function GET(req: NextRequest) {
       }
     );
 
-    // 7. Redirect to Dashboard
-    const response = NextResponse.redirect(
-      new URL("/dashboard", req.url)
-    );
+    // 7. Redirect to Dashboard or Setup Password onboarding page
+    const redirectUrl = isNew
+      ? new URL("/setup-password", req.url)
+      : new URL("/dashboard", req.url);
+
+    const response = NextResponse.redirect(redirectUrl);
 
     // 8. Set Secure httpOnly Cookie
     response.cookies.set("focusflow_token", appToken, {
