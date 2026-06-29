@@ -1,6 +1,6 @@
 "use client";
 
-import HomePage from "./pages/HomePage";
+import HomePage from "./components/HomePage";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import LenisScroll from "./components/LenisScroll";
