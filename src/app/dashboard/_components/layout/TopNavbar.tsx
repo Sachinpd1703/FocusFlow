@@ -69,8 +69,9 @@ export default function TopNavbar({
           </Link>
 
           {/* User Profile Menu */}
-          <button 
-            className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-slate-50 transition-all duration-200 group"
+          <Link
+            href="/dashboard/profile"
+            className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-slate-50 transition-all duration-200 group cursor-pointer"
             title="User profile menu"
             aria-label="User profile menu"
           >
@@ -78,7 +79,7 @@ export default function TopNavbar({
               U
             </div>
             <span className="hidden sm:inline text-sm font-medium text-[#64748B] group-hover:text-[#17203A]">Profile</span>
-          </button>
+          </Link>
         </div>
       </div>
     </header>
