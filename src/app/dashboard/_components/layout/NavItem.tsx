@@ -28,11 +28,11 @@ export default function NavItem({ item, pathname, collapsed, onNavigate }: Props
       className={`
         flex items-center
         ${collapsed ? "justify-center px-2 py-3" : "px-3 py-2.5 gap-3"}
-        rounded-lg
-        transition-colors duration-150
+        rounded-xl
+        transition-all duration-200
         ${
           isActive
-            ? "bg-white/10 text-white"
+            ? "bg-gradient-to-r from-[#5B4BFF] to-[#7C3AED] text-white shadow-md shadow-[#5B4BFF]/25 font-medium"
             : "text-slate-400 hover:bg-white/5 hover:text-white"
         }
       `}

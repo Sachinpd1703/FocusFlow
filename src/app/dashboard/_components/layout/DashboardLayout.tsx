@@ -43,12 +43,12 @@ export default function DashboardLayout({ children }: Props) {
   }
 
   return (
-    <div className="h-screen bg-[linear-gradient(180deg,#fffdf8_0%,#fff5ea_100%)] text-neutral-900 lg:flex overflow-hidden relative">
+    <div className="h-screen bg-[#F8F9FC] text-[#17203A] lg:flex overflow-hidden relative">
       {/* Animated Background Blobs */}
       <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 right-0 w-[30rem] h-[30rem] bg-gradient-to-bl from-orange-200/20 to-transparent rounded-full blur-3xl opacity-30 animate-pulse" />
-        <div className="absolute bottom-0 left-0 w-[30rem] h-[30rem] bg-gradient-to-tr from-amber-200/20 to-transparent rounded-full blur-3xl opacity-30 animate-pulse-delayed" />
-        <div className="absolute top-1/3 left-1/3 w-[35rem] h-[35rem] bg-gradient-to-tr from-rose-200/15 to-transparent rounded-full blur-3xl opacity-25 animate-pulse" style={{ animationDelay: "1.5s" }} />
+        <div className="absolute top-0 right-0 w-[30rem] h-[30rem] bg-gradient-to-bl from-indigo-200/15 to-transparent rounded-full blur-3xl opacity-40 animate-pulse" />
+        <div className="absolute bottom-0 left-0 w-[30rem] h-[30rem] bg-gradient-to-tr from-violet-200/15 to-transparent rounded-full blur-3xl opacity-40 animate-pulse-delayed" />
+        <div className="absolute top-1/3 left-1/3 w-[35rem] h-[35rem] bg-gradient-to-tr from-blue-200/10 to-transparent rounded-full blur-3xl opacity-30 animate-pulse" style={{ animationDelay: "1.5s" }} />
       </div>
 
       <Sidebar

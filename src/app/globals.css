@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F8F9FC;
+  --foreground: #17203A;
 }
 
 @theme inline {
@@ -214,21 +214,21 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #000000; /* All black track */
+  background: transparent; /* Transparent track to blend with sidebar/content */
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2a2a2a; /* Dark gray thumb */
-  border-radius: 4px;
+  background: rgba(100, 116, 139, 0.2); /* Soft slate gray thumb */
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f3f;
+  background: rgba(100, 116, 139, 0.4);
 }
 
 /* Firefox support */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #2a2a2a #000000;
+  scrollbar-color: rgba(100, 116, 139, 0.2) transparent;
 }
 

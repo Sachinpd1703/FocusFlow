@@ -21,13 +21,13 @@ export default function TopNavbar({
   const pageTitle = getPageTitle(pathname)
 
   return (
-    <header className="sticky top-0 z-20 border-b border-[#0a1128]/15 bg-white/60 backdrop-blur-md">
-      <div className="flex min-h-16 items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-20 border-b border-slate-100 bg-white/80 backdrop-blur-md">
+      <div className="flex min-h-16 items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-3.5">
         <div className="flex min-w-0 items-center gap-3 sm:gap-4">
           <button
             type="button"
             onClick={() => setMobileNavOpen((prev) => !prev)}
-            className="rounded-lg p-2 transition-colors hover:bg-neutral-100 lg:hidden"
+            className="rounded-xl border border-slate-200/80 p-2 transition-all duration-200 hover:bg-slate-50 lg:hidden"
             aria-label={mobileNavOpen ? "Close navigation" : "Open navigation"}
           >
             <MenuIcon />
@@ -36,17 +36,17 @@ export default function TopNavbar({
           <button
             type="button"
             onClick={() => setCollapsed((prev) => !prev)}
-            className="hidden rounded-lg p-2 transition-colors hover:bg-neutral-100 lg:inline-flex"
+            className="hidden rounded-xl border border-slate-200/80 p-2 transition-all duration-200 hover:bg-slate-50 lg:inline-flex"
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             <MenuIcon />
           </button>
 
           <div className="min-w-0">
-            <h1 className="truncate text-base font-semibold tracking-tight text-neutral-900 sm:text-lg">
+            <h1 className="truncate text-base font-semibold tracking-tight text-[#17203A] sm:text-lg">
               {pageTitle}
             </h1>
-            <p className="hidden text-sm text-neutral-500 sm:block">
+            <p className="hidden text-xs text-[#64748B] sm:block mt-0.5">
               Your workspace is synced live instead of showing placeholder content.
             </p>
           </div>
@@ -54,27 +54,30 @@ export default function TopNavbar({
 
         <div className="flex items-center gap-2 sm:gap-4">
           {/* Future AI Search Placeholder */}
-          <div className="hidden md:flex items-center bg-neutral-100 px-3 py-1.5 rounded-lg text-sm text-neutral-500 hover:bg-neutral-200 transition-colors cursor-text">
-            Search or ask AI...
+          <div className="hidden md:flex items-center gap-2 border border-slate-200 bg-slate-50/50 hover:bg-slate-50 px-3 py-2 rounded-xl text-sm text-[#64748B] hover:text-[#17203A] transition-all duration-200 cursor-text">
+            <svg className="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <span>Search or ask AI...</span>
           </div>
 
           <Link
             href="/dashboard/tasks/global?filter=today"
-            className="hidden rounded-lg bg-neutral-100 px-3 py-2 text-sm text-neutral-600 transition hover:bg-neutral-200 md:inline-flex"
+            className="hidden rounded-xl border border-slate-200 bg-white hover:bg-slate-50/80 px-4 py-2 text-sm font-medium text-slate-600 transition-all duration-200 md:inline-flex hover:shadow-sm"
           >
             Open planner
           </Link>
 
           {/* User Profile Menu */}
           <button 
-            className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-neutral-100 transition-colors group"
+            className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-slate-50 transition-all duration-200 group"
             title="User profile menu"
             aria-label="User profile menu"
           >
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-semibold text-sm">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#5B4BFF] to-[#8B5CF6] flex items-center justify-center text-white font-bold text-sm shadow-sm shadow-[#5B4BFF]/25">
               U
             </div>
-            <span className="hidden sm:inline text-sm font-medium text-neutral-700 group-hover:text-neutral-900">Profile</span>
+            <span className="hidden sm:inline text-sm font-medium text-[#64748B] group-hover:text-[#17203A]">Profile</span>
           </button>
         </div>
       </div>
