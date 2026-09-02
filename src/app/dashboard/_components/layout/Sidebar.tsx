@@ -22,20 +22,22 @@ export default function Sidebar({
 
   return (
     <aside
-      className={`fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col border-r border-white/10 bg-[#0a1128] backdrop-blur-md transition-transform duration-200 ease-in-out lg:static lg:z-auto ${
+      className={`fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col border-r border-white/5 bg-gradient-to-b from-[#180F33] via-[#0E0721] to-[#05020E] backdrop-blur-md transition-transform duration-200 ease-in-out lg:static lg:z-auto ${
         mobileNavOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
       } ${isCollapsed ? "lg:w-[80px]" : "lg:w-[260px]"}`}
     >
-      <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
+      <div className="flex h-16 items-center justify-between border-b border-white/5 px-4">
         <Link
           href="/dashboard"
           onClick={closeMobileNav}
-          className="flex items-center gap-3 rounded-lg transition-all hover:bg-white/5 px-3 py-2 w-full"
+          className="flex items-center gap-3 rounded-xl transition-all hover:bg-white/5 px-3 py-2 w-full"
           aria-label="Go to dashboard home"
         >
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-pink-500 flex items-center justify-center text-white font-bold flex-shrink-0">F</div>
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#5B4BFF] to-[#8B5CF6] flex items-center justify-center text-white font-bold flex-shrink-0">
+            F
+          </div>
           {!isCollapsed && (
-            <span className="text-lg font-bold tracking-tight bg-gradient-to-r from-indigo-300 to-pink-300 bg-clip-text text-transparent">
+            <span className="text-lg font-bold tracking-tight bg-gradient-to-r from-[#C7D2FE] to-[#F472B6] bg-clip-text text-transparent">
               FocusFlow
             </span>
           )}
@@ -120,21 +122,25 @@ export default function Sidebar({
         />
       </div>
       
-      <div className="border-t border-white/10 p-4">
-        <div className="flex items-center gap-3">
-          <div className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center text-white text-xs font-semibold">U</div>
+      <div className="border-t border-white/5 p-4">
+        <div className="rounded-2xl bg-white/5 p-3">
+          <div className="flex items-center gap-3">
+            <div className="h-9 w-9 rounded-full bg-gradient-to-tr from-[#5B4BFF] to-[#8B5CF6] flex items-center justify-center text-white text-sm font-bold flex-shrink-0">
+              U
+            </div>
+            {!isCollapsed && (
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-semibold text-white">User</p>
+                <p className="text-xs text-indigo-200/50">Free Plan</p>
+              </div>
+            )}
+          </div>
           {!isCollapsed && (
-            <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-white">User</p>
-              <p className="text-xs text-slate-400">Free Plan</p>
+            <div className="mt-3 border-t border-white/5 pt-2.5">
+              <LogoutButton />
             </div>
           )}
         </div>
-        {!isCollapsed && (
-          <div className="mt-3 flex justify-center rounded-md hover:bg-white/5">
-            <LogoutButton />
-          </div>
-        )}
       </div>
     </aside>
   )

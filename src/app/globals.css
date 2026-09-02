@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F8F9FC;
+  --foreground: #17203A;
 }
 
 @theme inline {
@@ -206,3 +206,29 @@ body {
 .animate-pulse-delayed {
   animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) 1s infinite;
 }
+
+/* Custom Scrollbar Styles to prevent bright white tracks */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent; /* Transparent track to blend with sidebar/content */
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.2); /* Soft slate gray thumb */
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.4);
+}
+
+/* Firefox support */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.2) transparent;
+}
+
