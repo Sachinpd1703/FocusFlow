@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { Dispatch, SetStateAction } from "react"
 import { usePathname } from "next/navigation"
+import { Menu, X } from "lucide-react"
 
 type Props = {
   collapsed: boolean
@@ -21,60 +22,62 @@ export default function TopNavbar({
   const pageTitle = getPageTitle(pathname)
 
   return (
-    <header className="sticky top-0 z-20 border-b border-[#0a1128]/15 bg-white/60 backdrop-blur-md">
+    <header className="sticky top-0 z-20 border-b border-amber-900/10 bg-[#FFFDF9]/85 backdrop-blur-md">
       <div className="flex min-h-16 items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+          {/* Mobile Hamburger Toggle Button */}
           <button
             type="button"
             onClick={() => setMobileNavOpen((prev) => !prev)}
-            className="rounded-lg p-2 transition-colors hover:bg-neutral-100 lg:hidden"
+            className="inline-flex items-center justify-center rounded-xl border border-amber-900/15 bg-[#F5EAD9] p-2 text-[#241C14] hover:bg-[#EADCC9] shadow-xs transition-all active:scale-95 lg:hidden"
             aria-label={mobileNavOpen ? "Close navigation" : "Open navigation"}
           >
-            <MenuIcon />
+            {mobileNavOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
 
+          {/* Desktop Sidebar Collapse Toggle */}
           <button
             type="button"
             onClick={() => setCollapsed((prev) => !prev)}
-            className="hidden rounded-lg p-2 transition-colors hover:bg-neutral-100 lg:inline-flex"
+            className="hidden rounded-xl border border-amber-900/10 bg-[#F5EAD9]/50 p-2 text-[#241C14] hover:bg-[#F5EAD9] transition-colors lg:inline-flex"
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
-            <MenuIcon />
+            <Menu className="h-5 w-5" />
           </button>
 
           <div className="min-w-0">
-            <h1 className="truncate text-base font-semibold tracking-tight text-neutral-900 sm:text-lg">
+            <h1 className="truncate text-base font-extrabold tracking-tight text-[#241C14] sm:text-lg">
               {pageTitle}
             </h1>
-            <p className="hidden text-sm text-neutral-500 sm:block">
+            <p className="hidden text-xs text-[#8C5217]/75 font-semibold sm:block">
               Your workspace is synced live instead of showing placeholder content.
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2 sm:gap-4">
-          {/* Future AI Search Placeholder */}
-          <div className="hidden md:flex items-center bg-neutral-100 px-3 py-1.5 rounded-lg text-sm text-neutral-500 hover:bg-neutral-200 transition-colors cursor-text">
+          {/* AI Search Pill */}
+          <div className="hidden md:flex items-center bg-[#F5EAD9]/50 border border-amber-900/10 px-3.5 py-1.5 rounded-full text-xs font-bold text-[#8C5217] hover:bg-[#F5EAD9]/80 transition-colors cursor-text">
             Search or ask AI...
           </div>
 
           <Link
             href="/dashboard/tasks/global?filter=today"
-            className="hidden rounded-lg bg-neutral-100 px-3 py-2 text-sm text-neutral-600 transition hover:bg-neutral-200 md:inline-flex"
+            className="hidden rounded-full bg-[#F5EAD9] border border-amber-900/10 px-3.5 py-1.5 text-xs font-extrabold text-[#8C5217] transition hover:bg-[#EADCC9] md:inline-flex"
           >
             Open planner
           </Link>
 
           {/* User Profile Menu */}
-          <button 
-            className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-neutral-100 transition-colors group"
+          <button
+            className="flex items-center gap-2.5 px-2.5 py-1 rounded-full hover:bg-[#F5EAD9]/60 transition-colors group"
             title="User profile menu"
             aria-label="User profile menu"
           >
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-semibold text-sm">
+            <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#D99A43] to-[#8C5217] flex items-center justify-center text-white font-extrabold text-xs shadow-xs">
               U
             </div>
-            <span className="hidden sm:inline text-sm font-medium text-neutral-700 group-hover:text-neutral-900">Profile</span>
+            <span className="hidden sm:inline text-xs font-bold text-[#241C14] group-hover:text-[#8C5217]">Profile</span>
           </button>
         </div>
       </div>
@@ -92,18 +95,4 @@ function getPageTitle(pathname: string): string {
   if (pathname.startsWith("/dashboard/workspace")) return "Workspace"
 
   return "Dashboard"
-}
-
-function MenuIcon() {
-  return (
-    <svg
-      className="h-5 w-5 text-neutral-700"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      viewBox="0 0 24 24"
-    >
-      <path d="M4 6h16M4 12h16M4 18h16" />
-    </svg>
-  )
 }

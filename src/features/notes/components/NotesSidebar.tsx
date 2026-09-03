@@ -21,7 +21,7 @@ function NotesSidebarContent() {
   };
 
   return (
-    <aside className="w-64 border-r border-gray-200 h-full p-4 flex flex-col gap-6 bg-gray-50/50 overflow-y-auto">
+    <aside className="w-full border-b border-amber-900/10 p-4 bg-[#FFFDF9] lg:w-72 lg:border-b-0 lg:border-r lg:h-full flex flex-col gap-5 overflow-y-auto shrink-0">
       {/* Create Note Button */}
       <div>
         <NewNoteButton />
@@ -29,16 +29,16 @@ function NotesSidebarContent() {
 
       {/* Quick Views */}
       <div>
-        <div className="font-semibold text-gray-500 text-xs uppercase tracking-wider mb-2">
+        <div className="font-extrabold text-[#8C5217]/80 text-xs uppercase tracking-wider mb-2">
           Quick Views
         </div>
         <nav className="flex flex-col gap-1">
           <Link 
             href="/dashboard/notes?view=drafts" 
-            className={`px-3 py-2 rounded-md transition-colors text-sm font-medium flex items-center justify-between ${
-              currentView === "drafts" || !currentView && !currentSubjectId
-                ? "bg-white shadow-sm border border-gray-200 text-gray-900" 
-                : "text-gray-600 hover:bg-gray-100"
+            className={`px-3 py-2 rounded-xl transition-all text-sm font-bold flex items-center justify-between ${
+              currentView === "drafts" || (!currentView && !currentSubjectId)
+                ? "bg-[#241C14] text-white shadow-md" 
+                : "text-[#574C40] hover:bg-[#F5EAD9]/60 hover:text-[#241C14]"
             }`}
           >
             <span>Drafts</span>
@@ -48,19 +48,19 @@ function NotesSidebarContent() {
 
       {/* Dynamic Workspace */}
       <div className="flex-1">
-        <div className="font-semibold text-gray-500 text-xs uppercase tracking-wider mb-2 flex items-center justify-between">
+        <div className="font-extrabold text-[#8C5217]/80 text-xs uppercase tracking-wider mb-2 flex items-center justify-between">
           <span>My Spaces</span>
         </div>
         
         {isLoading ? (
-          <div className="text-sm text-gray-400 animate-pulse px-2">Loading folders...</div>
+          <div className="text-sm text-[#8C5217]/60 animate-pulse px-2">Loading folders...</div>
         ) : (
           <nav className="flex flex-col gap-1">
             {workspace?.map((space) => (
               <div key={space.id} className="mb-2">
                 <button 
                   onClick={() => toggleSpace(space.id)}
-                  className="w-full flex items-center justify-between text-gray-800 px-2 py-1.5 rounded-md hover:bg-gray-200 transition-colors text-sm font-semibold"
+                  className="w-full flex items-center justify-between text-[#241C14] px-2.5 py-1.5 rounded-xl hover:bg-[#F5EAD9]/60 transition-colors text-sm font-bold"
                 >
                   <span className="flex items-center gap-2">
                     {space.name}
@@ -68,18 +68,18 @@ function NotesSidebarContent() {
                 </button>
 
                 {expandedSpaces[space.id] && (
-                  <div className="ml-4 mt-1 flex flex-col gap-1 border-l-2 border-gray-100 pl-2">
+                  <div className="ml-3 mt-1 flex flex-col gap-1 border-l-2 border-amber-900/10 pl-2.5">
                     {space.subjects.length === 0 ? (
-                      <span className="text-xs text-gray-400 italic px-2">No subjects yet</span>
+                      <span className="text-xs text-[#8C5217]/60 italic px-2">No subjects yet</span>
                     ) : (
                       space.subjects.map((subject) => (
                         <Link 
                           key={subject.id}
                           href={`/dashboard/notes?subjectId=${subject.id}`} 
-                          className={`text-sm px-2 py-1.5 rounded-md transition-colors block truncate ${
+                          className={`text-sm px-2.5 py-1.5 rounded-xl transition-all block truncate font-semibold ${
                             currentSubjectId === subject.id
-                              ? "bg-blue-50 text-blue-700 font-medium"
-                              : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+                              ? "bg-[#241C14] text-white font-bold shadow-md"
+                              : "text-[#574C40] hover:bg-[#F5EAD9]/50 hover:text-[#241C14]"
                           }`}
                         >
                           {subject.name}
@@ -99,7 +99,7 @@ function NotesSidebarContent() {
 
 export default function NotesSidebar() {
   return (
-    <Suspense fallback={<div className="w-64 border-r border-gray-200 h-full p-4 bg-gray-50/50 animate-pulse">Loading sidebar...</div>}>
+    <Suspense fallback={<div className="w-64 border-r border-amber-900/10 h-full p-4 bg-[#FFFDF9] animate-pulse">Loading sidebar...</div>}>
       <NotesSidebarContent />
     </Suspense>
   );

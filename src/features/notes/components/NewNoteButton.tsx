@@ -10,10 +10,10 @@ export default function NewNoteButton() {
     <button
       onClick={() => mutate("Untitled Note")}
       disabled={isPending}
-      className={`w-full flex justify-center items-center py-2 px-4 rounded-lg font-medium text-white transition-all shadow-sm ${
+      className={`w-full flex justify-center items-center py-2.5 px-4 rounded-xl font-bold text-white transition-all shadow-md shadow-amber-900/15 ${
         isPending 
-          ? "bg-blue-400 cursor-not-allowed" 
-          : "bg-blue-600 hover:bg-blue-700 active:scale-95"
+          ? "bg-amber-800/50 cursor-not-allowed opacity-70" 
+          : "bg-gradient-to-r from-[#9E6524] to-[#754415] hover:from-[#8B561D] hover:to-[#64380E] hover:shadow-lg active:scale-95"
       }`}
     >
       {isPending ? (

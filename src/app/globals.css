@@ -96,6 +96,7 @@ body {
 }
 
 @keyframes ffScheduleFloat {
+
   0%,
   100% {
     transform: translateY(0);
@@ -107,6 +108,7 @@ body {
 }
 
 @keyframes ffDialPulse {
+
   0%,
   100% {
     transform: scale(1);
@@ -118,6 +120,7 @@ body {
 }
 
 @keyframes ffRingSweep {
+
   0%,
   100% {
     stroke-dashoffset: 120;
@@ -131,6 +134,7 @@ body {
 }
 
 @keyframes ffTogglePulse {
+
   0%,
   100% {
     transform: translateX(0);
@@ -160,6 +164,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .ff-schedule-item,
   .ff-focus-dial,
   .ff-focus-ring,
@@ -180,6 +185,7 @@ body {
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -187,9 +193,12 @@ body {
 }
 
 @keyframes bounceSubtle {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-4px);
   }
@@ -206,3 +215,40 @@ body {
 .animate-pulse-delayed {
   animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) 1s infinite;
 }
+
+/* Infinite Marquee Animation for Testimonials */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* TipTap Editor Styles */
+.ProseMirror {
+  outline: none;
+  min-height: 400px;
+  color: #241C14;
+  cursor: text;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  color: #8C5217;
+  opacity: 0.5;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}

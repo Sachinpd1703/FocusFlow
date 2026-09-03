@@ -10,7 +10,7 @@ export default async function NoteEditorPage({
   const { noteId } = await params;
 
   return (
-    <div className="flex-1 h-full bg-white overflow-y-auto">
+    <div className="flex-1 h-full w-full min-w-0 bg-[#FAF6F0] overflow-y-auto">
       <Editor noteId={noteId} />
     </div>
   );

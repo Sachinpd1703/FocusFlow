@@ -6,6 +6,7 @@ import {
   AlertCircle,
   ArrowRight,
   CalendarDays,
+  Check,
   CircleDashed,
   Clock3,
   Filter,
@@ -354,10 +355,10 @@ function TaskComposer({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-[2rem] border border-white/70 bg-white/90 p-4 shadow-[0_22px_50px_-30px_rgba(73,48,22,0.45)] backdrop-blur"
+      className="rounded-3xl border border-amber-900/10 bg-[#FFFDF9]/95 p-5 shadow-[0_16px_40px_rgba(120,80,30,0.06)] backdrop-blur-md"
     >
       <div className="flex items-start gap-3">
-        <div className="mt-1 rounded-2xl bg-[#eff8f5] p-2 text-[#2f6b5f]">
+        <div className="mt-1 rounded-xl bg-[#F5EAD9] p-2 text-[#8C5217]">
           <Plus className="h-4 w-4" />
         </div>
         <div className="flex-1">
@@ -366,13 +367,13 @@ function TaskComposer({
               value={title}
               onChange={(event) => setTitle(event.target.value)}
               placeholder="Add a task and keep the momentum moving"
-              className="min-w-0 flex-1 rounded-2xl border border-[#e9dcc8] bg-[#fffcf7] px-4 py-3 text-sm text-[#2f2418] outline-none transition focus:border-[#d7b995] focus:ring-2 focus:ring-[#f6dec1]"
+              className="min-w-0 flex-1 rounded-xl border border-amber-900/15 bg-[#FFFDF9] px-4 py-3 text-sm text-[#241C14] placeholder-[#8C5217]/50 font-medium outline-none transition focus:ring-2 focus:ring-amber-600 focus:border-[#8C5217]"
             />
 
             <button
               type="submit"
               disabled={!title.trim() || !selectedSpaceId || isSubmitting}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2f6b5f] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#24564c] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#9E6524] to-[#754415] px-5 py-3 text-sm font-bold text-white shadow-md shadow-amber-900/15 transition hover:from-[#8B561D] hover:to-[#64380E] disabled:cursor-not-allowed disabled:opacity-60"
             >
               Capture task
               <ArrowRight className="h-4 w-4" />
@@ -392,10 +393,10 @@ function TaskComposer({
                     key={preset.id}
                     type="button"
                     onClick={() => setDuePreset(preset.id as "NONE" | "TODAY" | "TOMORROW")}
-                    className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
                       isActive
-                        ? "bg-[#2f2418] text-white"
-                        : "border border-[#eadfcd] bg-white text-[#755b3d] hover:border-[#d7b995]"
+                        ? "bg-[#241C14] text-white shadow-xs"
+                        : "border border-amber-900/10 bg-[#FFFDF9] text-[#574C40] hover:bg-[#F5EAD9]/60 hover:text-[#241C14]"
                     }`}
                   >
                     {preset.label}
@@ -459,60 +460,67 @@ function TaskRow({ task, isSelected, mode, onSelect, onToggleComplete }: TaskRow
 
   return (
     <div
-      className={`group rounded-[1.6rem] border bg-white/90 transition ${
+      className={`group rounded-2xl sm:rounded-3xl border bg-[#FFFDF9] transition p-3.5 sm:p-4 ${
         isSelected
-          ? "border-[#d6b48d] shadow-[0_18px_35px_-28px_rgba(106,73,38,0.65)]"
-          : "border-white/60 shadow-[0_12px_30px_-30px_rgba(47,36,24,0.6)] hover:border-[#e9d5b5]"
+          ? "border-amber-900/30 shadow-md"
+          : "border-amber-900/10 shadow-xs hover:border-amber-900/25"
       }`}
     >
-      <div className="flex items-start gap-3 p-4">
+      <div className="flex items-start gap-3">
         <button
           type="button"
-          onClick={() => onToggleComplete(task)}
-          className={`mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition ${
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleComplete(task);
+          }}
+          className={`group/btn mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-all duration-200 cursor-pointer ${
             isDone
-              ? "border-[#2f6b5f] bg-[#2f6b5f] text-white"
-              : "border-[#cfbda3] text-transparent hover:border-[#2f6b5f] hover:text-[#2f6b5f]"
+              ? "border-[#241C14] bg-[#241C14] text-white shadow-xs scale-105"
+              : "border-amber-900/30 bg-[#FFFDF9] text-[#8C5217] hover:border-[#241C14] hover:bg-[#241C14] hover:text-white"
           }`}
           aria-label={isDone ? "Mark task as open" : "Mark task as complete"}
         >
-          <CircleDashed className="h-4 w-4" />
+          {isDone ? (
+            <Check className="h-3.5 w-3.5 stroke-[3]" />
+          ) : (
+            <Check className="h-3.5 w-3.5 stroke-[2.5] opacity-0 group-hover/btn:opacity-100 transition-opacity" />
+          )}
         </button>
 
         <button type="button" onClick={() => onSelect(task.id)} className="min-w-0 flex-1 text-left">
-          <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-3">
             <div className="min-w-0">
               <h4
-                className={`text-sm font-semibold ${
-                  isDone ? "text-[#9d907f] line-through" : "text-[#2f2418]"
+                className={`text-sm font-extrabold ${
+                  isDone ? "text-[#8C5217]/50 line-through" : "text-[#241C14]"
                 }`}
               >
                 {task.title}
               </h4>
               {task.description ? (
-                <p className="mt-1 line-clamp-2 text-sm text-[#82674c]">{task.description}</p>
+                <p className="mt-1 line-clamp-2 text-xs sm:text-sm font-medium text-[#574C40]">{task.description}</p>
               ) : null}
             </div>
 
-            <div className="flex flex-wrap justify-end gap-2">
+            <div className="flex flex-wrap items-center justify-start sm:justify-end gap-1.5 sm:gap-2 mt-1 sm:mt-0">
               {isFocused ? (
-                <span className="rounded-full bg-[#efeaff] px-2.5 py-1 text-[11px] font-semibold text-[#6b4fd3]">
+                <span className="rounded-full bg-[#F5EAD9] border border-amber-900/10 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-extrabold text-[#8C5217]">
                   In focus
                 </span>
               ) : null}
               {task.priority === "HIGH" ? (
-                <span className="rounded-full bg-[#fff1ea] px-2.5 py-1 text-[11px] font-semibold text-[#ca5b31]">
+                <span className="rounded-full bg-[#FDF4EE] border border-amber-900/10 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-extrabold text-[#B85B28]">
                   P1
                 </span>
               ) : task.priority === "LOW" ? (
-                <span className="rounded-full bg-[#eef7f3] px-2.5 py-1 text-[11px] font-semibold text-[#2f6b5f]">
+                <span className="rounded-full bg-[#E1EFE1] border border-emerald-900/10 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-extrabold text-[#2D6A4F]">
                   P3
                 </span>
               ) : null}
               {dateLabel ? (
                 <span
-                  className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                    isOverdue ? "bg-[#fff0ea] text-[#c0502b]" : "bg-[#fff7ea] text-[#8b6b3f]"
+                  className={`rounded-full px-2.5 py-0.5 text-[10px] sm:text-[11px] font-extrabold border ${
+                    isOverdue ? "bg-[#FDF4EE] text-[#B85B28] border-amber-900/10" : "bg-[#F5EAD9] text-[#8C5217] border-amber-900/10"
                   }`}
                 >
                   {dateLabel}
@@ -521,20 +529,20 @@ function TaskRow({ task, isSelected, mode, onSelect, onToggleComplete }: TaskRow
             </div>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[#8c7151]">
+          <div className="mt-3 flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] font-semibold text-[#8C5217]/80">
             {mode === "global" && task.space ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#f3ede4] px-2.5 py-1">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#F5EAD9]/60 border border-amber-900/10 px-2.5 py-0.5">
                 <FolderKanban className="h-3 w-3" />
                 {task.space.name}
               </span>
             ) : null}
             {task.subject ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#eff8f5] px-2.5 py-1 text-[#2f6b5f]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#E1EFE1]/80 border border-emerald-900/10 px-2.5 py-0.5 text-[#2D6A4F]">
                 <Layers3 className="h-3 w-3" />
                 {task.subject.name}
               </span>
             ) : null}
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#f7f1e8] px-2.5 py-1">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#F5EAD9]/40 border border-amber-900/10 px-2.5 py-0.5">
               <Clock3 className="h-3 w-3" />
               {isDone ? "Completed" : isFocused ? "Currently active" : "Open"}
             </span>
@@ -701,20 +709,20 @@ export function TaskPlanner({
   }
 
   return (
-    <div className="relative flex h-full min-h-0 flex-col overflow-hidden bg-[radial-gradient(circle_at_top_left,_rgba(255,240,215,0.9),_transparent_38%),linear-gradient(180deg,#fffdf8_0%,#fff8ef_55%,#fff6f0_100%)]">
-      <div className="border-b border-white/70 px-4 py-5 sm:px-6">
-        <div className="flex flex-col gap-5">
+    <div className="relative flex h-full w-full min-w-0 flex-1 flex-col overflow-y-auto lg:overflow-hidden bg-[#FAF6F0]">
+      <div className="border-b border-amber-900/10 p-3 sm:p-6">
+        <div className="flex flex-col gap-4 sm:gap-5">
           <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#ecdcc5] bg-white/75 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#8c7151]">
-                <span className="h-3.5 w-3.5" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-amber-900/10 bg-[#F5EAD9]/80 px-3 py-0.5 sm:px-3.5 sm:py-1 text-xs font-extrabold uppercase tracking-wider text-[#8C5217] shadow-xs">
+                <Target className="h-3.5 w-3.5 text-[#C07E2B]" />
                 Task studio
               </div>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#2f2418]">{title}</h2>
-              <p className="mt-2 max-w-3xl text-sm leading-6 text-[#7f6447]">{subtitle}</p>
+              <h2 className="mt-2 sm:mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#241C14]">{title}</h2>
+              <p className="mt-1 max-w-3xl text-xs sm:text-sm font-semibold leading-relaxed text-[#574C40]">{subtitle}</p>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2 xl:w-[30rem] xl:grid-cols-4">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 xl:w-[30rem]">
               <SummaryCard icon={<Target className="h-4 w-4" />} label="Open tasks" value={String(stats.open)} />
               <SummaryCard icon={<CalendarDays className="h-4 w-4" />} label="Due today" value={String(stats.dueToday)} />
               <SummaryCard icon={<Flame className="h-4 w-4" />} label="In focus" value={String(stats.focus)} />
@@ -723,7 +731,7 @@ export function TaskPlanner({
           </div>
 
           <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-            <div className="flex flex-wrap gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 max-w-full no-scrollbar">
               {filterOptions.map((option) => {
                 const isActive = filter === option.id;
                 return (
@@ -731,10 +739,10 @@ export function TaskPlanner({
                     key={option.id}
                     type="button"
                     onClick={() => setFilter(option.id)}
-                    className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
+                    className={`shrink-0 rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-extrabold transition-all ${
                       isActive
-                        ? "bg-[#2f2418] text-white shadow-lg shadow-[#2f2418]/10"
-                        : "border border-[#eadfcd] bg-white/75 text-[#6f573b] hover:border-[#d7b995]"
+                        ? "bg-[#241C14] text-white shadow-md"
+                        : "border border-amber-900/10 bg-[#FFFDF9] text-[#574C40] hover:bg-[#F5EAD9] hover:text-[#241C14]"
                     }`}
                   >
                     {option.label}
@@ -772,8 +780,8 @@ export function TaskPlanner({
         </div>
       </div>
 
-      <div className="flex min-h-0 flex-1">
-        <div className="min-w-0 flex-1 overflow-y-auto px-4 py-6 sm:px-6">
+      <div className="flex min-h-0 flex-1 overflow-y-auto lg:overflow-visible">
+        <div className="min-w-0 flex-1 overflow-y-auto px-4 py-4 sm:py-6 sm:px-6 pb-28 sm:pb-12">
           <div className="space-y-4">
             {sections.some((section) => section.tasks.length > 0) ? (
               sections.map((section) => (
@@ -801,13 +809,13 @@ export function TaskPlanner({
         </div>
 
         {!selectedTask ? (
-          <aside className="hidden w-[22rem] shrink-0 border-l border-white/70 bg-white/45 p-6 xl:block">
-            <div className="rounded-[2rem] border border-white/80 bg-[#fffaf3] p-5 shadow-[0_18px_40px_-32px_rgba(47,36,24,0.7)]">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8c7151]">Focus guide</p>
-              <h3 className="mt-3 text-xl font-semibold text-[#2f2418]">
+          <aside className="hidden w-80 shrink-0 border-l border-amber-900/10 bg-[#FFFDF9]/40 p-6 xl:block overflow-y-auto">
+            <div className="rounded-3xl border border-amber-900/10 bg-[#FFFDF9] p-6 shadow-xs">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#8C5217]">Focus guide</p>
+              <h3 className="mt-3 text-xl font-extrabold text-[#241C14]">
                 Keep the list light and the next step obvious.
               </h3>
-              <div className="mt-5 space-y-4 text-sm leading-6 text-[#7f6447]">
+              <div className="mt-5 space-y-4 text-sm font-medium leading-relaxed text-[#574C40]">
                 <p>Use Today for commitment, Upcoming for planning, and In focus for the few tasks already in motion.</p>
                 <p>Open any task to add notes, refine the schedule, and keep subject context tidy.</p>
                 <p>When the list starts feeling heavy, move work out of Today before adding more.</p>

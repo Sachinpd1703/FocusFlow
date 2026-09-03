@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
     const prisma = getPrismaClient();
     const user = await getUser();
 
-    if (!user || !user.accessToken) {
+    if (!user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
@@ -60,53 +60,54 @@ export async function POST(req: NextRequest) {
 
     const { title } = parsed.data;
 
-    // 2. Get 'Recent' Folder from DB
-    const recentFolder = await prisma.driveFolder.findFirst({
-      where: {
-        userId: user.id,
-        type: "RECENT",
-      },
-    });
+    let driveFileId = `local-note-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
+    let googleFolderId = "local-recent";
 
-    if (!recentFolder) {
-      return NextResponse.json(
-        { error: "Recent folder not initialized. Please login again." },
-        { status: 500 }
-      );
-    }
+    // 2. Try to get 'Recent' Folder from DB if user has accessToken
+    if (user.accessToken) {
+      try {
+        const recentFolder = await prisma.driveFolder.findFirst({
+          where: {
+            userId: user.id,
+            type: "RECENT",
+          },
+        });
 
-    // 3. Create Drive Client
-    const drive = createDriveClient(user.accessToken, user.refreshToken, user.id);
-
-    // 4. Create Note File in Google Drive
-    const fileName = `note-${Date.now()}.json`;
-    const driveFileId = await createFile(
-      drive,
-      recentFolder.googleFolderId,
-      fileName,
-      {
-        ...DEFAULT_NOTE_CONTENT,
-        title: title ?? "",
+        if (recentFolder) {
+          googleFolderId = recentFolder.googleFolderId;
+          const drive = createDriveClient(user.accessToken, user.refreshToken, user.id);
+          const fileName = `note-${Date.now()}.json`;
+          const createdDriveId = await createFile(
+            drive,
+            recentFolder.googleFolderId,
+            fileName,
+            {
+              ...DEFAULT_NOTE_CONTENT,
+              title: title ?? "",
+            }
+          );
+          if (createdDriveId) {
+            driveFileId = createdDriveId;
+          }
+        }
+      } catch (driveErr) {
+        console.warn("Google Drive note creation fallback to local DB:", driveErr);
       }
-    );
-
-    if (!driveFileId) {
-       throw new Error("Failed to get Drive File ID");
     }
 
-    // 5. Create DB Record
+    // 3. Create DB Record
     const note = await prisma.note.create({
       data: {
         userId: user.id,
         title: title ?? null,
         status: "DRAFT",
         driveFileId,
-        driveFolderId: recentFolder.googleFolderId,
+        driveFolderId: googleFolderId,
         position: 0,
       },
     });
 
-    // 6. Return Created Note
+    // 4. Return Created Note
     return NextResponse.json({ success: true, note }, { status: 201 });
 
   } catch (error) {

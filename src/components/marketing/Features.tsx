@@ -1,40 +1,45 @@
 // src/components/marketing/Features.tsx
 
-import { Circle, ThumbsUp, Zap } from "lucide-react";
+import { Circle, ThumbsUp, Zap, Sparkles } from "lucide-react";
 
 export default function Features() {
   return (
-    <section className="relative overflow-hidden bg-black py-24" id="features">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(65%_100%_at_50%_0%,rgba(139,92,246,0.3)_0%,rgba(0,0,0,0)_70%)]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-[radial-gradient(80%_120%_at_50%_100%,rgba(139,92,246,0.24)_0%,rgba(0,0,0,0)_72%)]" />
+    <section className="relative overflow-hidden bg-[#FAF6F0] py-24 text-[#231A12]" id="features">
+      {/* Background Soft Glows & Grids */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(245,234,217,0.7)_0%,rgba(250,246,240,0)_70%)]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-[radial-gradient(75%_120%_at_50%_100%,rgba(245,234,217,0.5)_0%,rgba(250,246,240,0)_72%)]" />
 
       <div className="relative mx-auto max-w-7xl px-6">
-        <div className="mx-auto mb-14 max-w-3xl text-center">
-          <span className="inline-flex rounded-full border border-[#8b5cf6]/70 bg-[#8b5cf6]/25 px-7 py-2 text-sm font-semibold text-[#ddd6fe] md:text-base">
-            Features
+        {/* Header */}
+        <div className="mx-auto mb-16 max-w-3xl text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-900/10 bg-[#F5EAD9]/80 px-6 py-2 text-xs sm:text-sm font-bold text-[#8C571D] shadow-xs backdrop-blur-xs">
+            <Sparkles className="w-4 h-4 text-[#C07E2B]" />
+            <span>Features</span>
           </span>
-          <h2 className="mt-6 text-3xl font-black tracking-tight text-white md:text-5xl">
+          <h2 className="mt-6 text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#231A12]">
             What you get
           </h2>
-          <p className="mt-3 text-sm text-white/70 md:text-lg">
-            Everything you need to ace your exam. Smart tools for students, by
-            students.
+          <p className="mt-4 text-base sm:text-lg text-[#5A4E42] font-medium leading-relaxed">
+            Everything you need to ace your exam. Smart tools for students, by students.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <article className="feature-card rounded-3xl border border-[#8b5cf6]/55 bg-[#0a121d] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#8b5cf6]/90 hover:shadow-[0_16px_50px_rgba(139,92,246,0.35)]">
-            <div className="mb-6 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#8b5cf6]/55 text-[#ddd6fe]">
-              <Zap className="h-5 w-5" />
+        {/* Feature Cards Grid */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+          {/* Card 1: AI Auto-Scheduler */}
+          <article className="rounded-3xl border border-amber-900/10 bg-[#FFFDF9]/90 backdrop-blur-md p-7 shadow-[0_16px_40px_rgba(120,80,30,0.07)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-amber-900/20">
+            <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-900/10 bg-[#F5EAD9] text-[#8C571D]">
+              <Zap className="h-6 w-6 fill-[#8C571D]" />
             </div>
-            <h3 className="text-xl font-bold text-white md:text-2xl">AI Auto-Scheduler</h3>
-            <p className="mt-3 text-sm text-white/60 md:text-base">
-              Launch production-ready plans in minutes with prebuilt scheduling
-              blocks.
+            <h3 className="text-xl font-bold text-[#231A12] md:text-2xl">
+              AI Auto-Scheduler
+            </h3>
+            <p className="mt-3 text-sm text-[#5A4E42] leading-relaxed">
+              Launch production-ready study plans in minutes with prebuilt scheduling blocks.
             </p>
 
             <div className="mt-6">
-              <div className="grid grid-cols-7 gap-1 text-center text-[11px] text-indigo-100/50 md:text-xs">
+              <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-[#8C571D]/70 mb-3">
                 <span>Mon</span>
                 <span>Tue</span>
                 <span>Wed</span>
@@ -44,42 +49,56 @@ export default function Features() {
                 <span>Sun</span>
               </div>
 
-              <div className="ff-schedule-list mt-3 space-y-2.5">
-                <div className="ff-schedule-item rounded-xl border border-[#7c93af]/45 bg-[#d9e4f0] p-3">
-                  <p className="text-sm font-semibold text-[#24364b] md:text-base">Data Structure - Arrays</p>
-                  <p className="text-xs text-[#3a4f67] md:text-sm">9:00 AM - 11:00 AM</p>
+              <div className="space-y-2.5">
+                <div className="rounded-xl border border-amber-900/10 bg-[#FAF1E4] p-3 shadow-xs">
+                  <p className="text-xs font-extrabold text-[#231A12]">
+                    Data Structure - Arrays
+                  </p>
+                  <p className="text-[11px] font-bold text-[#8C571D]">
+                    9:00 AM - 11:00 AM
+                  </p>
                 </div>
-                <div className="ff-schedule-item rounded-xl border border-[#8da3bd]/45 bg-[#e2eaf3] p-3">
-                  <p className="text-sm font-semibold text-[#2d4057] md:text-base">Physics - Mechanics</p>
-                  <p className="text-xs text-[#465d77] md:text-sm">2:00 PM - 4:00 PM</p>
+                <div className="rounded-xl border border-amber-900/10 bg-[#FAF1E4]/70 p-3 shadow-xs">
+                  <p className="text-xs font-extrabold text-[#231A12]">
+                    Physics - Mechanics
+                  </p>
+                  <p className="text-[11px] font-bold text-[#8C571D]">
+                    2:00 PM - 4:00 PM
+                  </p>
                 </div>
-                <div className="ff-schedule-item rounded-xl border border-[#94a9c2]/45 bg-[#ebf1f7] p-3">
-                  <p className="text-sm font-semibold text-[#31465e] md:text-base">Chemistry - Organic</p>
-                  <p className="text-xs text-[#4a617b] md:text-sm">6:00 PM - 7:30 PM</p>
+                <div className="rounded-xl border border-amber-900/10 bg-[#FAF1E4]/40 p-3 shadow-xs">
+                  <p className="text-xs font-extrabold text-[#231A12]">
+                    Chemistry - Organic
+                  </p>
+                  <p className="text-[11px] font-bold text-[#8C571D]">
+                    6:00 PM - 7:30 PM
+                  </p>
                 </div>
               </div>
             </div>
           </article>
 
-          <article className="feature-card rounded-3xl border border-[#8b5cf6]/80 bg-[#0a121d] p-6 shadow-[0_0_0_1px_rgba(139,92,246,0.35)_inset] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(139,92,246,0.3)]">
-            <div className="mb-6 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#8b5cf6]/55 text-[#ddd6fe]">
-              <ThumbsUp className="h-5 w-5" />
+          {/* Card 2: Deep Focus Mode */}
+          <article className="rounded-3xl border border-amber-900/10 bg-[#FFFDF9]/90 backdrop-blur-md p-7 shadow-[0_16px_40px_rgba(120,80,30,0.07)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-amber-900/20">
+            <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-900/10 bg-[#F5EAD9] text-[#8C571D]">
+              <ThumbsUp className="h-6 w-6" />
             </div>
-            <h3 className="text-xl font-bold text-white md:text-2xl">Deep Focus Mode</h3>
-            <p className="mt-3 text-sm text-white/60 md:text-base">
+            <h3 className="text-xl font-bold text-[#231A12] md:text-2xl">
+              Deep Focus Mode
+            </h3>
+            <p className="mt-3 text-sm text-[#5A4E42] leading-relaxed">
               25:00 timer with distraction blocking that keeps you locked in.
             </p>
 
             <div className="mt-8 flex justify-center">
-              <div className="ff-focus-dial relative h-44 w-44">
+              <div className="relative h-44 w-44">
                 <svg className="h-44 w-44 -rotate-90" viewBox="0 0 176 176">
-                  <circle cx="88" cy="88" r="70" stroke="#cbd5e1" strokeOpacity="0.35" strokeWidth="14" fill="none" />
+                  <circle cx="88" cy="88" r="70" stroke="#EFE7DC" strokeWidth="14" fill="none" />
                   <circle
-                    className="ff-focus-ring"
                     cx="88"
                     cy="88"
                     r="70"
-                    stroke="url(#focusGradient)"
+                    stroke="url(#focusGoldenGradient)"
                     strokeWidth="14"
                     fill="none"
                     strokeDasharray="439.8"
@@ -87,54 +106,55 @@ export default function Features() {
                     strokeLinecap="round"
                   />
                   <defs>
-                    <linearGradient id="focusGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#8b5cf6" />
-                      <stop offset="100%" stopColor="#c4b5fd" />
+                    <linearGradient id="focusGoldenGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#D99A43" />
+                      <stop offset="100%" stopColor="#8C5217" />
                     </linearGradient>
                   </defs>
                 </svg>
-                <div className="absolute inset-0 flex items-center justify-center text-4xl font-bold text-white md:text-5xl">
+                <div className="absolute inset-0 flex items-center justify-center text-4xl font-extrabold text-[#231A12]">
                   25:00
                 </div>
               </div>
             </div>
 
-            <div className="mt-7 flex items-center justify-between rounded-2xl bg-slate-200/95 px-5 py-4">
-              <span className="text-base font-semibold text-slate-700 md:text-lg">Block Distractions</span>
-              <div className="ff-toggle-track relative h-8 w-16 rounded-full bg-gradient-to-r from-[#8b5cf6] to-[#a78bfa]">
-                <div className="ff-toggle-knob absolute right-1 top-1 h-6 w-6 rounded-full bg-white" />
+            <div className="mt-7 flex items-center justify-between rounded-2xl bg-[#F5EAD9]/70 border border-amber-900/10 px-5 py-3.5">
+              <span className="text-sm font-extrabold text-[#231A12]">Block Distractions</span>
+              <div className="relative h-7 w-14 rounded-full bg-gradient-to-r from-[#9E6524] to-[#754415] p-1">
+                <div className="absolute right-1 top-1 h-5 w-5 rounded-full bg-white shadow-xs" />
               </div>
             </div>
           </article>
 
-          <article className="feature-card rounded-3xl border border-[#8b5cf6]/55 bg-[#0a121d] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#8b5cf6]/90 hover:shadow-[0_16px_50px_rgba(139,92,246,0.35)]">
-            <div className="mb-6 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#8b5cf6]/55 text-[#ddd6fe]">
-              <Circle className="h-5 w-5" />
+          {/* Card 3: Performance Analytics */}
+          <article className="rounded-3xl border border-amber-900/10 bg-[#FFFDF9]/90 backdrop-blur-md p-7 shadow-[0_16px_40px_rgba(120,80,30,0.07)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-amber-900/20">
+            <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-900/10 bg-[#F5EAD9] text-[#8C571D]">
+              <Circle className="h-6 w-6" />
             </div>
-            <h3 className="text-xl font-bold text-white md:text-2xl">Performance Analytics</h3>
-            <p className="mt-3 text-sm text-white/60 md:text-base">
+            <h3 className="text-xl font-bold text-[#231A12] md:text-2xl">
+              Performance Analytics
+            </h3>
+            <p className="mt-3 text-sm text-[#5A4E42] leading-relaxed">
               Visual progress trends with weekly learning metrics at a glance.
             </p>
 
-            <div className="mt-7 overflow-hidden rounded-2xl border border-[#8b5cf6]/35 bg-[#8b5cf6]/15 p-4">
-              <svg className="ff-analytics-svg h-36 w-full" viewBox="0 0 320 120" preserveAspectRatio="none">
+            <div className="mt-7 overflow-hidden rounded-2xl border border-amber-900/10 bg-[#FAF1E4]/80 p-4">
+              <svg className="h-36 w-full" viewBox="0 0 320 120" preserveAspectRatio="none">
                 <path
-                  className="ff-analytics-area"
                   d="M 0 110 L 0 95 L 40 86 L 80 76 L 120 68 L 160 63 L 200 58 L 240 50 L 280 40 L 320 34 L 320 110 Z"
-                  fill="url(#analyticsFill)"
+                  fill="url(#analyticsGoldenFill)"
                 />
                 <path
-                  className="ff-analytics-line"
                   d="M 0 95 L 40 86 L 80 76 L 120 68 L 160 63 L 200 58 L 240 50 L 280 40 L 320 34"
                   fill="none"
-                  stroke="#c4b5fd"
+                  stroke="#9E6524"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                 />
                 <defs>
-                  <linearGradient id="analyticsFill" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.65" />
-                    <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.1" />
+                  <linearGradient id="analyticsGoldenFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#C07E2B" stopOpacity="0.4" />
+                    <stop offset="100%" stopColor="#C07E2B" stopOpacity="0.05" />
                   </linearGradient>
                 </defs>
               </svg>
@@ -142,16 +162,16 @@ export default function Features() {
 
             <div className="mt-6 grid grid-cols-3 gap-2 text-center">
               <div>
-                <p className="text-3xl font-bold text-white md:text-4xl">24.5h</p>
-                <p className="mt-1 text-sm text-white/65">This Week</p>
+                <p className="text-2xl font-black text-[#231A12] md:text-3xl">24.5h</p>
+                <p className="mt-1 text-xs font-bold text-[#5A4E42]">This Week</p>
               </div>
               <div>
-                <p className="text-3xl font-bold text-[#c4b5fd] md:text-4xl">+18%</p>
-                <p className="mt-1 text-sm text-white/65">vs Last Week</p>
+                <p className="text-2xl font-black text-[#8C571D] md:text-3xl">+18%</p>
+                <p className="mt-1 text-xs font-bold text-[#5A4E42]">vs Last Week</p>
               </div>
               <div>
-                <p className="text-3xl font-bold text-[#b4c6da] md:text-4xl">94%</p>
-                <p className="mt-1 text-sm text-white/65">Goal Progress</p>
+                <p className="text-2xl font-black text-[#231A12] md:text-3xl">94%</p>
+                <p className="mt-1 text-xs font-bold text-[#5A4E42]">Goal Progress</p>
               </div>
             </div>
           </article>
@@ -159,4 +179,4 @@ export default function Features() {
       </div>
     </section>
   );
-}
+}

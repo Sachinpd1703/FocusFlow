@@ -28,19 +28,18 @@ export default function NavItem({ item, pathname, collapsed, onNavigate }: Props
       className={`
         flex items-center
         ${collapsed ? "justify-center px-2 py-3" : "px-3 py-2.5 gap-3"}
-        rounded-lg
-        transition-colors duration-150
-        ${
-          isActive
-            ? "bg-white/10 text-white"
-            : "text-slate-400 hover:bg-white/5 hover:text-white"
+        rounded-xl
+        transition-all duration-200
+        ${isActive
+          ? "bg-[#241C14] text-white shadow-md font-bold"
+          : "text-[#574C40] hover:bg-[#F5EAD9]/70 hover:text-[#241C14] font-semibold"
         }
       `}
     >
       <Icon />
 
       {!collapsed && (
-        <span className="text-sm font-medium">{item.label}</span>
+        <span className="text-sm font-semibold">{item.label}</span>
       )}
     </Link>
   )

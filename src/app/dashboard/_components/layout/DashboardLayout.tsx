@@ -32,10 +32,10 @@ export default function DashboardLayout({ children }: Props) {
 
   if (!mounted) {
     return (
-      <div className="h-screen bg-[linear-gradient(180deg,#fffdf8_0%,#fff5ea_100%)] text-neutral-900 lg:flex overflow-hidden relative">
-        <div className="hidden lg:flex w-[260px] flex-col border-r border-white/10 bg-[#0a1128] h-full shrink-0" />
+      <div className="h-screen bg-[#FAF6F0] text-[#241C14] lg:flex overflow-hidden relative">
+        <div className="hidden lg:flex w-[260px] flex-col border-r border-amber-900/10 bg-[#FAF6F0] h-full shrink-0" />
         <div className="flex-1 flex flex-col h-full">
-          <div className="h-16 border-b border-[#0a1128]/15 bg-white/60 w-full" />
+          <div className="h-16 border-b border-amber-900/10 bg-[#FFFDF9]/85 w-full" />
           <div className="flex-1 px-4 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8" />
         </div>
       </div>
@@ -43,26 +43,28 @@ export default function DashboardLayout({ children }: Props) {
   }
 
   return (
-    <div className="h-screen bg-[linear-gradient(180deg,#fffdf8_0%,#fff5ea_100%)] text-neutral-900 lg:flex overflow-hidden relative">
-      {/* Animated Background Blobs */}
+    <div className="h-screen bg-[#FAF6F0] text-[#241C14] lg:flex overflow-hidden relative">
+      {/* Ambient Radial Soft Glows */}
       <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 right-0 w-[30rem] h-[30rem] bg-gradient-to-bl from-orange-200/20 to-transparent rounded-full blur-3xl opacity-30 animate-pulse" />
-        <div className="absolute bottom-0 left-0 w-[30rem] h-[30rem] bg-gradient-to-tr from-amber-200/20 to-transparent rounded-full blur-3xl opacity-30 animate-pulse-delayed" />
-        <div className="absolute top-1/3 left-1/3 w-[35rem] h-[35rem] bg-gradient-to-tr from-rose-200/15 to-transparent rounded-full blur-3xl opacity-25 animate-pulse" style={{ animationDelay: "1.5s" }} />
+        <div className="absolute top-0 right-0 w-[40rem] h-[40rem] bg-gradient-to-b from-[#F5E6D3]/60 via-[#F7EFE5]/30 to-transparent rounded-full blur-3xl opacity-70 animate-pulse" />
+        <div className="absolute bottom-0 left-0 w-[35rem] h-[35rem] bg-[#F3E2CE]/40 rounded-full blur-3xl opacity-60 animate-pulse-delayed" />
+        <div className="absolute top-1/3 left-1/3 w-[30rem] h-[30rem] bg-gradient-to-tr from-[#F5EAD9]/40 to-transparent rounded-full blur-3xl opacity-50" style={{ animationDelay: "1.5s" }} />
       </div>
 
+      {/* Main Sidebar (Desktop + Mobile Drawer) */}
       <Sidebar
         collapsed={collapsed}
         mobileNavOpen={mobileNavOpen}
         setMobileNavOpen={setMobileNavOpen}
       />
 
+      {/* Mobile Drawer Backdrop Overlay */}
       {mobileNavOpen ? (
         <button
           type="button"
           aria-label="Close navigation"
           onClick={() => setMobileNavOpen(false)}
-          className="fixed inset-0 z-30 bg-neutral-950/35 lg:hidden"
+          className="fixed inset-0 z-30 bg-[#241C14]/40 backdrop-blur-sm transition-opacity lg:hidden"
         />
       ) : null}
 
@@ -74,7 +76,7 @@ export default function DashboardLayout({ children }: Props) {
           setMobileNavOpen={setMobileNavOpen}
         />
 
-        <main className="flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
+        <main className="flex-1 overflow-y-auto w-full">
           {children}
         </main>
       </div>

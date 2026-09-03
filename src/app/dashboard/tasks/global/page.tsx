@@ -22,9 +22,9 @@ export default async function GlobalTasksPage({
 
   return (
     <DriveInitGuard>
-      <div className="flex h-full w-full flex-col overflow-hidden rounded-[2rem] border border-white/70 bg-[linear-gradient(180deg,#fffdf8_0%,#fff5ea_100%)] shadow-[0_30px_80px_-48px_rgba(47,36,24,0.7)] lg:flex-row">
+      <div className="flex h-full w-full flex-col overflow-y-auto lg:overflow-hidden bg-[#FAF6F0] lg:flex-row">
         <TasksSidebar />
-        <div className="flex-1 overflow-hidden">
+        <div className="flex-1 min-w-0 min-h-0 h-full w-full overflow-y-auto lg:overflow-hidden flex flex-col">
           <GlobalTaskList filter={filterParam} />
         </div>
       </div>
