@@ -201,7 +201,7 @@ export default function DashboardPage() {
                 router.push("/dashboard/workspace");
               }} className="whitespace-nowrap bg-[#FFFDF9] border border-amber-900/10 hover:bg-[#F5EAD9]">
                 View Workspace
-              </button>
+              </Button>
             </div>
           </div>
         </Card>

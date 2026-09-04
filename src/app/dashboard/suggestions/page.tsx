@@ -227,6 +227,9 @@ export default function SuggestionsPage() {
                 </div>
               </div>
             )
+          })}
+        </div>
+      )}
     </div>
   )
 }
