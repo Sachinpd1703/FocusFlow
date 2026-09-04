@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { Dispatch, SetStateAction } from "react"
 import { usePathname } from "next/navigation"
+import { Menu, X } from "lucide-react"
 
 type Props = {
   collapsed: boolean
@@ -21,65 +22,63 @@ export default function TopNavbar({
   const pageTitle = getPageTitle(pathname)
 
   return (
-    <header className="sticky top-0 z-20 border-b border-slate-100 bg-white/80 backdrop-blur-md">
-      <div className="flex min-h-16 items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-3.5">
+    <header className="sticky top-0 z-20 border-b border-amber-900/10 bg-[#FFFDF9]/85 backdrop-blur-md">
+      <div className="flex min-h-16 items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+          {/* Mobile Hamburger Toggle Button */}
           <button
             type="button"
             onClick={() => setMobileNavOpen((prev) => !prev)}
-            className="rounded-xl border border-slate-200/80 p-2 transition-all duration-200 hover:bg-slate-50 lg:hidden"
+            className="inline-flex items-center justify-center rounded-xl border border-amber-900/15 bg-[#F5EAD9] p-2 text-[#241C14] hover:bg-[#EADCC9] shadow-xs transition-all active:scale-95 lg:hidden"
             aria-label={mobileNavOpen ? "Close navigation" : "Open navigation"}
           >
-            <MenuIcon />
+            {mobileNavOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
 
+          {/* Desktop Sidebar Collapse Toggle */}
           <button
             type="button"
             onClick={() => setCollapsed((prev) => !prev)}
-            className="hidden rounded-xl border border-slate-200/80 p-2 transition-all duration-200 hover:bg-slate-50 lg:inline-flex"
+            className="hidden rounded-xl border border-amber-900/10 bg-[#F5EAD9]/50 p-2 text-[#241C14] hover:bg-[#F5EAD9] transition-colors lg:inline-flex"
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
-            <MenuIcon />
+            <Menu className="h-5 w-5" />
           </button>
 
           <div className="min-w-0">
-            <h1 className="truncate text-base font-semibold tracking-tight text-[#17203A] sm:text-lg">
+            <h1 className="truncate text-base font-extrabold tracking-tight text-[#241C14] sm:text-lg">
               {pageTitle}
             </h1>
-            <p className="hidden text-xs text-[#64748B] sm:block mt-0.5">
+            <p className="hidden text-xs text-[#8C5217]/75 font-semibold sm:block">
               Your workspace is synced live instead of showing placeholder content.
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2 sm:gap-4">
-          {/* Future AI Search Placeholder */}
-          <div className="hidden md:flex items-center gap-2 border border-slate-200 bg-slate-50/50 hover:bg-slate-50 px-3 py-2 rounded-xl text-sm text-[#64748B] hover:text-[#17203A] transition-all duration-200 cursor-text">
-            <svg className="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-            <span>Search or ask AI...</span>
+          {/* AI Search Pill */}
+          <div className="hidden md:flex items-center bg-[#F5EAD9]/50 border border-amber-900/10 px-3.5 py-1.5 rounded-full text-xs font-bold text-[#8C5217] hover:bg-[#F5EAD9]/80 transition-colors cursor-text">
+            Search or ask AI...
           </div>
 
           <Link
             href="/dashboard/tasks/global?filter=today"
-            className="hidden rounded-xl border border-slate-200 bg-white hover:bg-slate-50/80 px-4 py-2 text-sm font-medium text-slate-600 transition-all duration-200 md:inline-flex hover:shadow-sm"
+            className="hidden rounded-full bg-[#F5EAD9] border border-amber-900/10 px-3.5 py-1.5 text-xs font-extrabold text-[#8C5217] transition hover:bg-[#EADCC9] md:inline-flex"
           >
             Open planner
           </Link>
 
           {/* User Profile Menu */}
-          <Link
-            href="/dashboard/profile"
-            className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-slate-50 transition-all duration-200 group cursor-pointer"
+          <button
+            className="flex items-center gap-2.5 px-2.5 py-1 rounded-full hover:bg-[#F5EAD9]/60 transition-colors group"
             title="User profile menu"
             aria-label="User profile menu"
           >
-            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#5B4BFF] to-[#8B5CF6] flex items-center justify-center text-white font-bold text-sm shadow-sm shadow-[#5B4BFF]/25">
+            <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#D99A43] to-[#8C5217] flex items-center justify-center text-white font-extrabold text-xs shadow-xs">
               U
             </div>
-            <span className="hidden sm:inline text-sm font-medium text-[#64748B] group-hover:text-[#17203A]">Profile</span>
-          </Link>
+            <span className="hidden sm:inline text-xs font-bold text-[#241C14] group-hover:text-[#8C5217]">Profile</span>
+          </button>
         </div>
       </div>
     </header>
@@ -96,18 +95,4 @@ function getPageTitle(pathname: string): string {
   if (pathname.startsWith("/dashboard/workspace")) return "Workspace"
 
   return "Dashboard"
-}
-
-function MenuIcon() {
-  return (
-    <svg
-      className="h-5 w-5 text-neutral-700"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      viewBox="0 0 24 24"
-    >
-      <path d="M4 6h16M4 12h16M4 18h16" />
-    </svg>
-  )
 }

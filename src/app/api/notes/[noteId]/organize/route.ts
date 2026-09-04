@@ -14,16 +14,16 @@ export async function PATCH(
     const prisma = getPrismaClient();
     const user = await getUser();
 
-    if (!user || !user.accessToken) {
+    if (!user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
     const { noteId } = await params;
     const body = await req.json().catch(() => null);
 
-    if (!body || (!body.spaceId && !body.chapterId)) {
+    if (!body || (!body.spaceId && !body.subjectId && !body.chapterId)) {
       return NextResponse.json(
-        { error: "Target location (spaceId or chapterId) is required" },
+        { error: "Target location (spaceId, subjectId or chapterId) is required" },
         { status: 400 }
       );
     }
@@ -42,44 +42,33 @@ export async function PATCH(
       return NextResponse.json({ error: "Note not found" }, { status: 404 });
     }
 
-    // 2. Resolve Target Google Drive Folder ID
-    // Production me ya toh frontend seedha targetDriveFolderId bhejta hai, 
-    // ya hum DB se chapterId/spaceId ke through nikalte hain.
-    let targetFolderGoogleId = targetDriveFolderId;
+    let targetFolderGoogleId = targetDriveFolderId || note.driveFolderId || "local-organized";
 
-    if (!targetFolderGoogleId) {
-      const folderRecord = await prisma.driveFolder.findFirst({
-        where: {
-          userId: user.id,
-          OR: [
-            { chapterId: chapterId || undefined },
-            { spaceId: spaceId || undefined },
-          ],
-        },
-        orderBy: { type: 'desc' } // chapter ko priority dega
-      });
+    // 2. Try to move file in Google Drive if user has accessToken and note is in Drive
+    if (user.accessToken && !note.driveFileId.startsWith("local-note-")) {
+      try {
+        const folderRecord = await prisma.driveFolder.findFirst({
+          where: {
+            userId: user.id,
+            OR: [
+              { chapterId: chapterId || undefined },
+              { spaceId: spaceId || undefined },
+            ],
+          },
+          orderBy: { type: "desc" },
+        });
 
-      if (!folderRecord) {
-        return NextResponse.json(
-          { error: "Target Drive folder not found in database" },
-          { status: 404 }
-        );
+        if (folderRecord) {
+          targetFolderGoogleId = folderRecord.googleFolderId;
+          const drive = createDriveClient(user.accessToken, user.refreshToken, user.id);
+          await moveFile(drive, note.driveFileId, note.driveFolderId, targetFolderGoogleId);
+        }
+      } catch (driveErr) {
+        console.warn("Google Drive move note fallback:", driveErr);
       }
-      targetFolderGoogleId = folderRecord.googleFolderId;
     }
 
-    // 3. Setup Drive Client
-    const drive = createDriveClient(user.accessToken, user.refreshToken, user.id);
-
-    // 4. Move File in Google Drive (Atomic Update)
-    await moveFile(
-      drive,
-      note.driveFileId,
-      note.driveFolderId, // Old parent (Usually 'Recent')
-      targetFolderGoogleId // New parent
-    );
-
-    // 5. Update DB Metadata
+    // 3. Update DB Metadata
     const updatedNote = await prisma.note.update({
       where: { id: note.id },
       data: {

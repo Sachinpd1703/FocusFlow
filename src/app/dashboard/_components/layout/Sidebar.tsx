@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { Dispatch, SetStateAction } from "react"
 import { usePathname, useRouter } from "next/navigation"
+import { Zap, X } from "lucide-react"
 import SidebarGroup from "./SidebarGroup"
 
 type Props = {
@@ -22,22 +23,21 @@ export default function Sidebar({
 
   return (
     <aside
-      className={`fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col border-r border-white/5 bg-gradient-to-b from-[#180F33] via-[#0E0721] to-[#05020E] backdrop-blur-md transition-transform duration-200 ease-in-out lg:static lg:z-auto ${
-        mobileNavOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
-      } ${isCollapsed ? "lg:w-[80px]" : "lg:w-[260px]"}`}
+      className={`fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col border-r border-amber-900/10 bg-[#FAF6F0] backdrop-blur-md transition-transform duration-200 ease-in-out lg:static lg:z-auto ${mobileNavOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+        } ${isCollapsed ? "lg:w-[80px]" : "lg:w-[260px]"}`}
     >
-      <div className="flex h-16 items-center justify-between border-b border-white/5 px-4">
+      <div className="flex h-16 items-center justify-between border-b border-amber-900/10 px-4">
         <Link
           href="/dashboard"
           onClick={closeMobileNav}
-          className="flex items-center gap-3 rounded-xl transition-all hover:bg-white/5 px-3 py-2 w-full"
+          className="flex items-center gap-2.5 rounded-xl transition-all hover:bg-[#F5EAD9]/60 px-3 py-2 w-full group"
           aria-label="Go to dashboard home"
         >
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#5B4BFF] to-[#8B5CF6] flex items-center justify-center text-white font-bold flex-shrink-0">
-            F
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#D99A43] to-[#8C5217] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform flex-shrink-0">
+            <Zap className="w-5 h-5 text-white fill-white" />
           </div>
           {!isCollapsed && (
-            <span className="text-lg font-bold tracking-tight bg-gradient-to-r from-[#C7D2FE] to-[#F472B6] bg-clip-text text-transparent">
+            <span className="text-xl font-extrabold tracking-tight text-[#241C14]">
               FocusFlow
             </span>
           )}
@@ -46,10 +46,10 @@ export default function Sidebar({
         <button
           type="button"
           onClick={() => setMobileNavOpen(false)}
-          className="rounded-lg p-2 transition-colors hover:bg-white/10 lg:hidden"
+          className="rounded-xl p-2 transition-colors bg-[#F5EAD9]/60 border border-amber-900/10 text-[#241C14] hover:bg-[#EADCC9] lg:hidden"
           aria-label="Close navigation"
         >
-          <CloseIcon />
+          <X className="h-5 w-5" />
         </button>
       </div>
 
@@ -121,26 +121,24 @@ export default function Sidebar({
           onNavigate={closeMobileNav}
         />
       </div>
-      
-      <div className="border-t border-white/5 p-4">
-        <div className="rounded-2xl bg-white/5 p-3">
-          <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-full bg-gradient-to-tr from-[#5B4BFF] to-[#8B5CF6] flex items-center justify-center text-white text-sm font-bold flex-shrink-0">
-              U
-            </div>
-            {!isCollapsed && (
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-white">User</p>
-                <p className="text-xs text-indigo-200/50">Free Plan</p>
-              </div>
-            )}
+
+      <div className="border-t border-amber-900/10 p-4">
+        <div className="flex items-center gap-3">
+          <div className="h-8 w-8 rounded-full bg-gradient-to-br from-[#D99A43] to-[#8C5217] text-white flex items-center justify-center text-xs font-extrabold shadow-xs shrink-0">
+            U
           </div>
           {!isCollapsed && (
-            <div className="mt-3 border-t border-white/5 pt-2.5">
-              <LogoutButton />
+            <div className="min-w-0">
+              <p className="truncate text-sm font-bold text-[#241C14]">User</p>
+              <p className="text-xs text-[#8C5217]/75 font-semibold">Free Plan</p>
             </div>
           )}
         </div>
+        {!isCollapsed && (
+          <div className="mt-3 flex justify-center">
+            <LogoutButton />
+          </div>
+        )}
       </div>
     </aside>
   )
@@ -203,14 +201,6 @@ function TimerIcon() {
   )
 }
 
-function CloseIcon() {
-  return (
-    <svg className="h-5 w-5 text-slate-200" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-      <path d="M6 6l12 12M18 6L6 18" />
-    </svg>
-  )
-}
-
 function LogoutButton() {
   const router = useRouter()
 
@@ -226,7 +216,7 @@ function LogoutButton() {
   return (
     <button
       onClick={handleLogout}
-      className="w-full py-1 text-center text-sm text-red-400 hover:text-red-300"
+      className="w-full py-1.5 px-3 text-center text-xs font-bold text-[#8C5217] hover:text-[#64380E] hover:bg-[#F5EAD9]/80 rounded-lg transition-colors"
     >
       Logout
     </button>

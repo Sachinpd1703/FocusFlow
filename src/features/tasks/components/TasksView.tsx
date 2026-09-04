@@ -75,8 +75,10 @@ function TasksViewContent() {
 
 export default function TasksView() {
   return (
-    <Suspense fallback={<div className="h-full animate-pulse rounded-[2rem] bg-[#f4eadb]" />}>
-      <TasksViewContent />
-    </Suspense>
+    <div className="flex-1 min-w-0 min-h-0 h-full w-full overflow-y-auto lg:overflow-hidden flex flex-col">
+      <Suspense fallback={<div className="h-full w-full animate-pulse bg-[#FAF6F0]" />}>
+        <TasksViewContent />
+      </Suspense>
+    </div>
   );
 }

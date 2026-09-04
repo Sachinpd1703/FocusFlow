@@ -1,56 +1,57 @@
 // src/components/marketing/FinalCTA.tsx
 
-import { Sparkles } from "lucide-react";
+import { Sparkles, ArrowRight } from "lucide-react";
 
 export default function FinalCTA() {
   return (
-    <section className="relative overflow-hidden bg-black py-24">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(139,92,246,0.18)_0%,rgba(0,0,0,0)_75%)]" />
+    <section className="relative overflow-hidden bg-[#FAF6F0] py-24 text-[#231A12]">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(245,234,217,0.6)_0%,rgba(250,246,240,0)_75%)]" />
       <div className="max-w-5xl mx-auto px-6">
-        <div className="relative overflow-hidden rounded-4xl border border-[#8b5cf6]/70 bg-gradient-to-br from-[#0b1127] to-[#201b55] p-16 shadow-[0_30px_90px_rgba(139,92,246,0.45)]">
+        <div className="relative overflow-hidden rounded-3xl sm:rounded-4xl border border-amber-900/15 bg-gradient-to-br from-[#FFFDF9] via-[#FAF1E4] to-[#F3E5D0] p-10 sm:p-16 shadow-[0_24px_60px_rgba(120,80,30,0.12)]">
+          {/* Glowing Ambient Orbs */}
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#E5A54B] rounded-full blur-[128px] opacity-20 pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#D99A43] rounded-full blur-[100px] opacity-15 pointer-events-none" />
 
-          {/* Glowing orbs */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#8b5cf6] rounded-full blur-[128px] opacity-30" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#8b5cf6] rounded-full blur-[100px] opacity-20" />
-
-          {/* Floating sparkles */}
-          <div className="absolute top-8 left-12 text-[#ddd6fe] opacity-60 animate-pulse">
-            <Sparkles className="w-8 h-8" />
-          </div>
-          <div className="absolute top-16 right-20 text-[#ddd6fe] opacity-50 animate-pulse [animation-delay:500ms]">
-            <Sparkles className="w-6 h-6" />
-          </div>
-          <div className="absolute bottom-12 left-24 text-[#ddd6fe] opacity-60 animate-pulse [animation-delay:1000ms]">
+          {/* Floating Sparkles */}
+          <div className="absolute top-8 left-12 text-[#C07E2B] opacity-70 animate-pulse">
             <Sparkles className="w-7 h-7" />
           </div>
-          <div className="absolute bottom-20 right-16 text-[#ddd6fe] opacity-50 animate-pulse [animation-delay:1500ms]">
+          <div className="absolute top-16 right-20 text-[#C07E2B] opacity-60 animate-pulse [animation-delay:500ms]">
+            <Sparkles className="w-5 h-5" />
+          </div>
+          <div className="absolute bottom-12 left-24 text-[#C07E2B] opacity-70 animate-pulse [animation-delay:1000ms]">
+            <Sparkles className="w-6 h-6" />
+          </div>
+          <div className="absolute bottom-20 right-16 text-[#C07E2B] opacity-60 animate-pulse [animation-delay:1500ms]">
             <Sparkles className="w-5 h-5" />
           </div>
 
           {/* Content */}
           <div className="relative z-10 text-center space-y-6">
-            <h2 className="text-5xl md:text-6xl font-extrabold text-white leading-tight">
-              Ready to master your time ?
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-[#231A12] leading-tight">
+              Ready to master your time?
             </h2>
 
-            <p className="text-lg text-slate-300 max-w-2xl mx-auto md:text-xl">
-              Join students who are organizing their academic life with
-              FocusFlow and finally studying with clarity.
+            <p className="text-base sm:text-lg md:text-xl text-[#5A4E42] font-medium max-w-2xl mx-auto leading-relaxed">
+              Join students who are organizing their academic life with FocusFlow and finally studying with clarity.
             </p>
 
             <div className="pt-4">
-              <button className="rounded-xl bg-[#8b5cf6] px-12 py-4 text-lg font-bold text-white shadow-xl transition-all duration-300 hover:scale-105 hover:bg-[#a78bfa] hover:shadow-2xl">
-                Start for Free
-              </button>
+              <a
+                href="/login"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#9E6524] to-[#754415] px-10 py-4 text-base sm:text-lg font-bold text-white shadow-xl shadow-amber-900/20 hover:from-[#8B561D] hover:to-[#64380E] hover:scale-[1.03] transition-all active:scale-95"
+              >
+                <span>Start for Free</span>
+                <ArrowRight className="w-5 h-5" />
+              </a>
             </div>
           </div>
 
-          {/* Abstract shapes */}
-          <div className="absolute top-1/4 -left-8 w-32 h-32 border-2 border-[#8b5cf6]/30 rounded-3xl rotate-12 opacity-40" />
-          <div className="absolute bottom-1/4 -right-8 w-28 h-28 border-2 border-[#8b5cf6]/30 rounded-full opacity-30" />
-          <div className="absolute top-1/3 right-1/4 w-20 h-20 border-2 border-[#8b5cf6]/20 rounded-2xl -rotate-45 opacity-25" />
+          {/* Abstract Floating Shapes */}
+          <div className="absolute top-1/4 -left-8 w-32 h-32 border border-amber-900/10 rounded-3xl rotate-12 opacity-30 pointer-events-none" />
+          <div className="absolute bottom-1/4 -right-8 w-28 h-28 border border-amber-900/10 rounded-full opacity-30 pointer-events-none" />
         </div>
       </div>
     </section>
   );
-}
+}

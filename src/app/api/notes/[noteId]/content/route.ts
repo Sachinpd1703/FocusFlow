@@ -6,6 +6,8 @@ import { getUser } from "@/lib/auth/getUser"; // Apne auth helper ka path match 
 
 import { createDriveClient, getFile, updateFile } from "@/services/drive";
 
+import { DEFAULT_NOTE_CONTENT } from "@/constants/defaultNoteContent";
+
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ noteId: string }> }
@@ -14,18 +16,17 @@ export async function GET(
     const prisma = getPrismaClient();
     const user = await getUser();
 
-    if (!user || !user.accessToken) {
+    if (!user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    // Await params as required in newer Next.js versions
     const { noteId } = await params;
 
     // 1. DB se Note ka Metadata uthao
     const note = await prisma.note.findFirst({
       where: {
         id: noteId,
-        userId: user.id, // Ensure user owns this note
+        userId: user.id,
       },
     });
 
@@ -33,17 +34,28 @@ export async function GET(
       return NextResponse.json({ error: "Note not found" }, { status: 404 });
     }
 
-    // 2. Drive Client Setup
-    const drive = createDriveClient(user.accessToken, user.refreshToken, user.id);
+    let content = {
+      ...DEFAULT_NOTE_CONTENT,
+      title: note.title || "",
+    };
 
-    // 3. Google Drive se Content Fetch karo
-    const content = await getFile(drive, note.driveFileId);
-
-    if (!content) {
-       throw new Error("File content is empty or unreadable");
+    // 2. Try Drive Client Setup if user has accessToken
+    if (user.accessToken && !note.driveFileId.startsWith("local-note-")) {
+      try {
+        const drive = createDriveClient(user.accessToken, user.refreshToken, user.id);
+        const driveContent = await getFile(drive, note.driveFileId);
+        if (driveContent) {
+          content = {
+            ...DEFAULT_NOTE_CONTENT,
+            ...driveContent,
+            title: driveContent.title ?? note.title ?? "",
+          };
+        }
+      } catch (driveErr) {
+        console.warn("Google Drive fetch content fallback:", driveErr);
+      }
     }
 
-    // 4. Return Content to Editor
     return NextResponse.json({ success: true, content }, { status: 200 });
 
   } catch (error) {
@@ -63,7 +75,7 @@ export async function PATCH(
     const prisma = getPrismaClient();
     const user = await getUser();
 
-    if (!user || !user.accessToken) {
+    if (!user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
@@ -77,7 +89,7 @@ export async function PATCH(
       );
     }
 
-    // 1. Verify Ownership & Get Drive File ID
+    // 1. Verify Ownership
     const note = await prisma.note.findFirst({
       where: {
         id: noteId,
@@ -89,17 +101,21 @@ export async function PATCH(
       return NextResponse.json({ error: "Note not found" }, { status: 404 });
     }
 
-    // 2. Setup Drive Client
-    const drive = createDriveClient(user.accessToken, user.refreshToken, user.id);
+    // 2. Try Drive Client Setup if user has accessToken
+    if (user.accessToken && !note.driveFileId.startsWith("local-note-")) {
+      try {
+        const drive = createDriveClient(user.accessToken, user.refreshToken, user.id);
+        await updateFile(drive, note.driveFileId, body);
+      } catch (driveErr) {
+        console.warn("Google Drive update file fallback:", driveErr);
+      }
+    }
 
-    // 3. Overwrite File in Google Drive
-    await updateFile(drive, note.driveFileId, body);
-
-    // 4. Update `updatedAt` in DB Metadata
+    // 3. Update title and updatedAt in DB Metadata
     await prisma.note.update({
       where: { id: note.id },
       data: {
-        title: body.title || note.title, // Agar title change hua hai toh DB me bhi update karo
+        title: body.title || note.title,
         updatedAt: new Date(),
       },
     });

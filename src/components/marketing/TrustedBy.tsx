@@ -4,7 +4,7 @@ export default function TrustedBy() {
   return (
     <section className="bg-white py-16">
       <div className="max-w-6xl mx-auto px-6">
-        
+
         {/* Label */}
         <p className="text-xs uppercase tracking-wider text-center text-gray-400 mb-12">
           Powered by Modern Technology
@@ -12,7 +12,7 @@ export default function TrustedBy() {
 
         {/* Logo Strip */}
         <div className="flex items-center justify-center gap-16 flex-wrap grayscale opacity-50">
-          
+
           {/* React Logo */}
           <svg className="h-10 w-auto" viewBox="0 0 841 595" fill="currentColor">
             <g>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { Zap, ArrowRight, Sparkles } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -40,31 +41,49 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0d1520] px-4 py-12 sm:px-6 lg:px-8">
-      <div className="w-full max-w-md space-y-8 rounded-2xl border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur-md">
+    <div className="relative flex min-h-screen items-center justify-center bg-[#FAF6F0] text-[#231A12] px-4 py-12 sm:px-6 lg:px-8 overflow-hidden">
+      {/* Background Radial Glows */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(245,234,217,0.8)_0%,rgba(250,246,240,0)_70%)]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-[radial-gradient(75%_120%_at_50%_100%,rgba(245,234,217,0.6)_0%,rgba(250,246,240,0)_75%)]" />
+
+      {/* Decorative Golden Sparkles */}
+      <div className="absolute top-16 left-12 text-[#E5A54B] opacity-60 pointer-events-none">
+        <Sparkles className="w-5 h-5 animate-pulse" />
+      </div>
+      <div className="absolute bottom-20 right-16 text-[#E5A54B] opacity-60 pointer-events-none">
+        <Sparkles className="w-6 h-6" />
+      </div>
+
+      {/* Main Glass Card */}
+      <div className="relative z-10 w-full max-w-md space-y-8 rounded-3xl border border-amber-900/10 bg-[#FFFDF9]/95 p-8 sm:p-10 shadow-[0_20px_60px_rgba(120,80,30,0.08)] backdrop-blur-md">
         <div className="text-center">
-          <Link href="/" className="inline-flex items-center gap-2">
-            <div className="h-9 w-9 rounded-xl bg-[#8b5cf6] shadow-[0_0_15px_rgba(139,92,246,0.5)]" />
-            <span className="text-2xl font-bold tracking-tight text-white">FocusFlow</span>
+          <Link href="/" className="inline-flex items-center gap-2.5 group">
+            <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-[#D99A43] to-[#8C5217] flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform">
+              <Zap className="h-5 w-5 text-white fill-white" />
+            </div>
+            <span className="text-2xl font-extrabold tracking-tight text-[#231A12]">
+              FocusFlow
+            </span>
           </Link>
-          <h2 className="mt-6 text-3xl font-extrabold tracking-tight text-white">
+
+          <h2 className="mt-6 text-3xl font-black tracking-tight text-[#231A12]">
             Welcome back
           </h2>
-          <p className="mt-2 text-sm text-white/60">
-            Sign in to access your notes, tasks, and spaces
+          <p className="mt-2 text-sm font-medium text-[#5A4E42]">
+            Sign in to access your AI study plan, notes, and tasks
           </p>
         </div>
 
         {error && (
-          <div className="rounded-xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-400">
+          <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs font-bold text-rose-700 shadow-xs">
             {error}
           </div>
         )}
 
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-          <div className="space-y-4 rounded-md shadow-sm">
+        <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
+          <div className="space-y-4">
             <div>
-              <label htmlFor="email-address" className="sr-only">
+              <label htmlFor="email-address" className="block text-xs font-extrabold text-[#231A12] mb-1.5">
                 Email address
               </label>
               <input
@@ -75,12 +94,12 @@ export default function LoginPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="relative block w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-white/40 focus:border-[#8b5cf6] focus:outline-none focus:ring-1 focus:ring-[#8b5cf6] sm:text-sm"
-                placeholder="Email address"
+                className="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3 text-sm text-[#231A12] placeholder-[#A49688] outline-none focus:border-[#9E6524] focus:ring-2 focus:ring-[#9E6524]/20 transition-all shadow-xs"
+                placeholder="name@example.com"
               />
             </div>
             <div>
-              <label htmlFor="password" className="sr-only">
+              <label htmlFor="password" className="block text-xs font-extrabold text-[#231A12] mb-1.5">
                 Password
               </label>
               <input
@@ -91,19 +110,20 @@ export default function LoginPage() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="relative block w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-white/40 focus:border-[#8b5cf6] focus:outline-none focus:ring-1 focus:ring-[#8b5cf6] sm:text-sm"
-                placeholder="Password"
+                className="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3 text-sm text-[#231A12] placeholder-[#A49688] outline-none focus:border-[#9E6524] focus:ring-2 focus:ring-[#9E6524]/20 transition-all shadow-xs"
+                placeholder="••••••••"
               />
             </div>
           </div>
 
-          <div>
+          <div className="pt-2">
             <button
               type="submit"
               disabled={loading}
-              className="group relative flex w-full justify-center rounded-xl bg-[#8b5cf6] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#a78bfa] focus:outline-none focus:ring-2 focus:ring-[#8b5cf6] focus:ring-offset-2 focus:ring-offset-[#0d1520] disabled:opacity-55"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#9E6524] to-[#754415] px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-amber-900/15 hover:from-[#8B561D] hover:to-[#64380E] hover:shadow-lg transition-all active:scale-95 disabled:opacity-60 cursor-pointer"
             >
-              {loading ? "Signing in..." : "Sign in"}
+              <span>{loading ? "Signing in..." : "Sign in"}</span>
+              {!loading && <ArrowRight className="w-4 h-4" />}
             </button>
           </div>
         </form>
@@ -111,17 +131,17 @@ export default function LoginPage() {
         <div className="mt-6">
           <div className="relative">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-white/10" />
+              <div className="w-full border-t border-amber-900/10" />
             </div>
-            <div className="relative flex justify-center text-sm">
-              <span className="bg-[#0d1520] px-2 text-white/55">Or continue with</span>
+            <div className="relative flex justify-center text-xs">
+              <span className="bg-[#FFFDF9] px-3 font-bold text-[#8C7D6F]">Or continue with</span>
             </div>
           </div>
 
           <div className="mt-6">
             <a
               href="/api/auth/login"
-              className="flex w-full items-center justify-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus:outline-none"
+              className="flex w-full items-center justify-center gap-3 rounded-full border border-amber-900/10 bg-white px-4 py-3 text-sm font-bold text-[#231A12] shadow-xs hover:bg-[#FAF6F0] transition-colors"
             >
               <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
                 <path
@@ -141,14 +161,14 @@ export default function LoginPage() {
                   fill="#EA4335"
                 />
               </svg>
-              Google
+              <span>Google</span>
             </a>
           </div>
         </div>
 
-        <div className="text-center text-sm text-white/55">
+        <div className="text-center text-xs font-semibold text-[#5A4E42]">
           Don&apos;t have an account?{" "}
-          <Link href="/register" className="font-semibold text-[#a78bfa] hover:text-[#c084fc] transition-colors">
+          <Link href="/register" className="font-bold text-[#9E6524] hover:text-[#754415] hover:underline transition-colors">
             Sign up
           </Link>
         </div>
@@ -156,3 +176,4 @@ export default function LoginPage() {
     </div>
   );
 }
+

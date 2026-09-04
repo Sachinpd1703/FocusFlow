@@ -20,13 +20,13 @@ function SidebarLink({
   return (
     <Link
       href={href}
-      className={`flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium transition ${
+      className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all ${
         active
-          ? "bg-[#2f2418] text-white shadow-lg shadow-[#2f2418]/10"
-          : "text-[#5d4630] hover:bg-white/70"
+          ? "bg-[#241C14] text-white shadow-md font-bold"
+          : "text-[#574C40] hover:bg-[#F5EAD9]/60 hover:text-[#241C14]"
       }`}
     >
-      <span className={`${active ? "text-white" : "text-[#9f7f56]"}`}>{icon}</span>
+      <span className={`${active ? "text-white" : "text-[#8C5217]"}`}>{icon}</span>
       <span className="truncate">{label}</span>
     </Link>
   );
@@ -41,6 +41,7 @@ function TasksSidebarContent() {
 
   const { data: workspace, isLoading } = useWorkspace();
   const [expandedSpaces, setExpandedSpaces] = useState<Record<string, boolean>>({});
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   const toggleSpace = (spaceId: string) => {
     setExpandedSpaces((previous) => ({
@@ -50,16 +51,31 @@ function TasksSidebarContent() {
   };
 
   return (
-    <aside className="w-full shrink-0 border-b border-white/60 bg-[linear-gradient(180deg,#fffaf2_0%,#fff6eb_100%)] p-4 lg:w-80 lg:border-b-0 lg:border-r">
-      <div className="rounded-[2rem] border border-white/70 bg-white/80 p-5 shadow-[0_18px_40px_-34px_rgba(47,36,24,0.75)]">
-        <div className="flex items-start gap-3">
-          <div className="rounded-2xl bg-[#f4ead7] p-3 text-[#9f7f56]">
-            <span className="block h-5 w-5" aria-hidden="true" />
+    <aside className="w-full shrink-0 border-b border-amber-900/10 bg-[#FAF6F0] p-3 sm:p-4 lg:w-80 lg:border-b-0 lg:border-r flex flex-col lg:h-full lg:overflow-y-auto">
+      {/* Mobile Collapsible Banner Toggle */}
+      <div className="lg:hidden mb-2">
+        <button
+          type="button"
+          onClick={() => setIsMobileOpen((prev) => !prev)}
+          className="w-full flex items-center justify-between rounded-2xl border border-amber-900/10 bg-[#FFFDF9] px-4 py-3 text-sm font-extrabold text-[#241C14] shadow-xs"
+        >
+          <div className="flex items-center gap-2.5">
+            <FolderKanban className="h-4 w-4 text-[#8C5217]" />
+            <span>Spaces & Task Navigation</span>
+          </div>
+          <ChevronDown className={`h-4 w-4 text-[#8C5217] transition-transform ${isMobileOpen ? "rotate-180" : ""}`} />
+        </button>
+      </div>
+
+      <div className={`rounded-3xl border border-amber-900/10 bg-[#FFFDF9]/90 p-4 sm:p-5 shadow-xs flex-1 transition-all ${isMobileOpen ? "block" : "hidden lg:block"}`}>
+        <div className="flex items-center gap-3">
+          <div className="rounded-2xl bg-[#F5EAD9] p-2.5 text-[#8C5217] border border-amber-900/10">
+            <FolderKanban className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-xl font-semibold text-[#2f2418]">Task Planner</h2>
-            <p className="mt-1 text-sm leading-6 text-[#7f6447]">
-              Capture fast, plan calmly, and stay close to the work that matters.
+            <h2 className="text-lg font-extrabold text-[#241C14]">Task Planner</h2>
+            <p className="text-xs font-semibold text-[#8C5217]/70 mt-0.5">
+              Organize your tasks & study goals
             </p>
           </div>
         </div>

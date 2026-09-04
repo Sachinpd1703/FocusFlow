@@ -1,172 +1,156 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import Card from "../_components/ui/Card"
-import Button from "../_components/ui/Button"
+import { useState, useCallback } from "react"
+import FocusTimerDisplay from "@/features/focus/components/FocusTimerDisplay"
+import TaskSpotlight from "@/features/focus/components/TaskSpotlight"
+import AmbientSoundPlayer from "@/features/focus/components/AmbientSoundPlayer"
+import ScratchpadDrawer from "@/features/focus/components/ScratchpadDrawer"
+import SessionCompletionModal from "@/features/focus/components/SessionCompletionModal"
+import { useFocusTimer } from "@/features/focus/hooks/useFocusTimer"
+import { useAmbientSound } from "@/features/focus/hooks/useAmbientSound"
+import { FocusTheme, TimerMode } from "@/features/focus/types"
+import { Maximize2, Minimize2, Sun, Moon, Leaf, Sparkles } from "lucide-react"
 
-type TimerMode = "study" | "shortBreak" | "longBreak"
+export default function FocusPage() {
+  const [theme, setTheme] = useState<FocusTheme>("WARM")
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false)
+  const [selectedTaskId, setSelectedTaskId] = useState<string | undefined>(undefined)
 
-const MODE_LIMITS: Record<TimerMode, number> = {
-  study: 25 * 60,
-  shortBreak: 5 * 60,
-  longBreak: 15 * 60,
-}
+  const [modalOpen, setModalOpen] = useState<boolean>(false)
+  const [lastDurationMins, setLastDurationMins] = useState<number>(25)
 
-export default function FocusModePage() {
-  const [mode, setMode] = useState<TimerMode>("study")
-  const [timeLeft, setTimeLeft] = useState<number>(MODE_LIMITS.study)
-  const [isActive, setIsActive] = useState<boolean>(false)
+  const handleSessionComplete = useCallback((mode: TimerMode, durationSeconds: number) => {
+    setLastDurationMins(Math.max(1, Math.round(durationSeconds / 60)))
+    setModalOpen(true)
+  }, [])
 
-  useEffect(() => {
-    setTimeLeft(MODE_LIMITS[mode])
-    setIsActive(false)
-  }, [mode])
+  const timer = useFocusTimer({
+    onSessionComplete: handleSessionComplete,
+  })
 
-  useEffect(() => {
-    let interval: NodeJS.Timeout | null = null
+  const ambient = useAmbientSound()
 
-    if (isActive && timeLeft > 0) {
-      interval = setInterval(() => {
-        setTimeLeft((prev) => prev - 1)
-      }, 1000)
-    } else if (timeLeft === 0) {
-      setIsActive(false)
-      // Optional alarm sound can be added here
+  // Fullscreen toggle handler
+  const toggleFullscreen = () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {})
+      setIsFullscreen(true)
+    } else {
+      document.exitFullscreen().catch(() => {})
+      setIsFullscreen(false)
     }
-
-    return () => {
-      if (interval) clearInterval(interval)
-    }
-  }, [isActive, timeLeft])
-
-  const toggleTimer = () => setIsActive(!isActive)
-  
-  const resetTimer = () => {
-    setIsActive(false)
-    setTimeLeft(MODE_LIMITS[mode])
   }
 
-  const formatTime = (seconds: number) => {
-    const mins = Math.floor(seconds / 60)
-    const secs = seconds % 60
-    return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`
+  // Theme styles wrapper
+  let bgTheme = "bg-gradient-to-b from-[#FFFDF9] via-[#FAF6F0] to-[#F5EAD9]/50 text-[#241C14]"
+  if (theme === "DARK") {
+    bgTheme = "bg-gradient-to-b from-stone-950 via-stone-900 to-black text-stone-100"
+  } else if (theme === "MATCHA") {
+    bgTheme = "bg-gradient-to-b from-emerald-950/20 via-[#F3F8F5] to-emerald-100/30 text-emerald-950"
   }
-
-  const progressPercentage = (timeLeft / MODE_LIMITS[mode]) * 100
 
   return (
-    <div className="space-y-8 max-w-4xl">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-3xl font-bold text-[#17203A]">Focus Mode</h1>
-        <p className="text-sm text-[#64748B]">Activate the Pomodoro timer to focus on your studies without distractions.</p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {/* Timer Card */}
-        <Card className="md:col-span-2 bg-white border border-slate-100 hover:shadow-sm cursor-default flex flex-col items-center justify-center p-8">
-          {/* Mode Selector */}
-          <div className="flex bg-slate-50 border border-slate-200/50 p-1 rounded-xl gap-1.5 mb-8">
-            <button
-              onClick={() => setMode("study")}
-              className={`px-4 py-2 text-xs font-semibold rounded-lg transition-all duration-200 ${
-                mode === "study"
-                  ? "bg-[#5B4BFF] text-white shadow-sm shadow-[#5B4BFF]/20"
-                  : "text-[#64748B] hover:text-[#17203A] hover:bg-slate-100/50"
-              }`}
-            >
-              Study Focus
-            </button>
-            <button
-              onClick={() => setMode("shortBreak")}
-              className={`px-4 py-2 text-xs font-semibold rounded-lg transition-all duration-200 ${
-                mode === "shortBreak"
-                  ? "bg-[#5B4BFF] text-white shadow-sm shadow-[#5B4BFF]/20"
-                  : "text-[#64748B] hover:text-[#17203A] hover:bg-slate-100/50"
-              }`}
-            >
-              Short Break
-            </button>
-            <button
-              onClick={() => setMode("longBreak")}
-              className={`px-4 py-2 text-xs font-semibold rounded-lg transition-all duration-200 ${
-                mode === "longBreak"
-                  ? "bg-[#5B4BFF] text-white shadow-sm shadow-[#5B4BFF]/20"
-                  : "text-[#64748B] hover:text-[#17203A] hover:bg-slate-100/50"
-              }`}
-            >
-              Long Break
-            </button>
+    <div className={`min-h-[calc(100vh-4rem)] p-4 sm:p-8 flex flex-col justify-between space-y-6 sm:space-y-8 rounded-3xl transition-colors duration-500 relative overflow-hidden ${bgTheme}`}>
+      {/* Top Controls Bar */}
+      <div className="flex items-center justify-between gap-4 border-b border-black/5 pb-4">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#D99A43] to-[#8C5217] flex items-center justify-center shadow-xs">
+            <Sparkles className="w-4 h-4 text-white" />
           </div>
-
-          {/* Circle Timer countdown representation */}
-          <div className="relative w-64 h-64 flex items-center justify-center mb-8">
-            <svg className="absolute inset-0 w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="44" stroke="#F1F5F9" strokeWidth="6" fill="transparent" />
-              <circle 
-                cx="50" 
-                cy="50" 
-                r="44" 
-                stroke="#5B4BFF" 
-                strokeWidth="6" 
-                fill="transparent" 
-                strokeDasharray="276"
-                strokeDashoffset={276 - (276 * progressPercentage) / 100}
-                strokeLinecap="round"
-                className="transition-all duration-1000 ease-linear"
-              />
-            </svg>
-            <div className="text-center">
-              <p className="text-5xl font-black text-[#17203A] tracking-tight">{formatTime(timeLeft)}</p>
-              <p className="text-xs font-bold text-[#64748B] uppercase tracking-widest mt-2">
-                {mode === "study" ? "Focus Session" : "Break Time"}
-              </p>
-            </div>
-          </div>
-
-          {/* Control Buttons */}
-          <div className="flex gap-4">
-            <Button onClick={toggleTimer} className="px-8 py-3 font-semibold text-sm w-36">
-              {isActive ? "Pause" : "Start"}
-            </Button>
-            <Button variant="secondary" onClick={resetTimer} className="px-8 py-3 font-semibold text-sm w-36 border border-slate-200">
-              Reset
-            </Button>
-          </div>
-        </Card>
-
-        {/* Sidebar Info Card */}
-        <Card className="md:col-span-1 bg-white border border-slate-100 hover:shadow-sm cursor-default p-6 flex flex-col justify-between">
           <div>
-            <h2 className="text-lg font-bold text-[#17203A] mb-3">Focus Tips</h2>
-            <div className="space-y-4 text-xs text-[#64748B] leading-relaxed">
-              <div className="flex items-start gap-2.5">
-                <span className="text-[#5B4BFF] font-bold">1.</span>
-                <p>Put your phone out of sight to block social notifications.</p>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <span className="text-[#5B4BFF] font-bold">2.</span>
-                <p>Focus on just one specific task during this study window.</p>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <span className="text-[#5B4BFF] font-bold">3.</span>
-                <p>After 25 minutes, get up and stretch for a 5-minute break.</p>
-              </div>
-            </div>
+            <h1 className="text-lg sm:text-xl font-extrabold tracking-tight">
+              Focus Mode
+            </h1>
+            <p className="text-xs opacity-75 font-medium hidden sm:block">
+              Enter deep work flow state with timers, task spotlight & ambient sounds.
+            </p>
+          </div>
+        </div>
+
+        {/* Theme Picker & Fullscreen Toggle */}
+        <div className="flex items-center gap-2">
+          {/* Theme Pills */}
+          <div className="flex items-center gap-1 bg-black/5 p-1 rounded-2xl">
+            <button
+              onClick={() => setTheme("WARM")}
+              className={`p-1.5 rounded-xl transition-all ${
+                theme === "WARM" ? "bg-[#D99A43] text-white shadow-xs" : "opacity-60 hover:opacity-100"
+              }`}
+              title="Warm Coffee Theme"
+            >
+              <Sun className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => setTheme("DARK")}
+              className={`p-1.5 rounded-xl transition-all ${
+                theme === "DARK" ? "bg-stone-800 text-amber-300 shadow-xs" : "opacity-60 hover:opacity-100"
+              }`}
+              title="Dark Zen Theme"
+            >
+              <Moon className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => setTheme("MATCHA")}
+              className={`p-1.5 rounded-xl transition-all ${
+                theme === "MATCHA" ? "bg-emerald-700 text-white shadow-xs" : "opacity-60 hover:opacity-100"
+              }`}
+              title="Cozy Matcha Theme"
+            >
+              <Leaf className="w-4 h-4" />
+            </button>
           </div>
 
-          <div className="mt-8 border-t border-slate-100 pt-6">
-            <h3 className="text-xs font-bold text-[#17203A] uppercase tracking-wider mb-3">Focus Streaks</h3>
-            <div className="flex gap-2">
-              {["M", "T", "W", "T", "F"].map((d, idx) => (
-                <div key={idx} className="flex-1 text-center py-2 bg-indigo-50/50 border border-indigo-100/50 rounded-lg">
-                  <span className="text-[10px] font-bold text-[#5B4BFF]">{d}</span>
-                  <div className="w-1.5 h-1.5 bg-[#10B981] rounded-full mx-auto mt-1" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </Card>
+          {/* Fullscreen Button */}
+          <button
+            onClick={toggleFullscreen}
+            className="p-2.5 bg-black/5 hover:bg-black/10 rounded-2xl transition-all shrink-0"
+            title="Toggle Zen Fullscreen Mode"
+          >
+            {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+          </button>
+        </div>
       </div>
+
+      {/* Main Focus Area: Timer Display */}
+      <div className="my-auto py-4">
+        <FocusTimerDisplay
+          mode={timer.mode}
+          formattedTime={timer.formattedTime}
+          progressPercentage={timer.progressPercentage}
+          isRunning={timer.isRunning}
+          completedSessionsCount={timer.completedSessionsCount}
+          theme={theme}
+          onToggleTimer={timer.toggleTimer}
+          onResetTimer={timer.resetTimer}
+          onSkipSession={timer.skipSession}
+          onChangeMode={timer.changeMode}
+        />
+      </div>
+
+      {/* Bottom Area: Task Spotlight & Ambient Sound Player */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto w-full pt-4">
+        <TaskSpotlight
+          selectedTaskId={selectedTaskId}
+          setSelectedTaskId={setSelectedTaskId}
+        />
+        <AmbientSoundPlayer
+          activeSound={ambient.activeSound}
+          volume={ambient.volume}
+          onSelectSound={ambient.selectSound}
+          onChangeVolume={ambient.changeVolume}
+        />
+      </div>
+
+      {/* Distraction Scratchpad Drawer */}
+      <ScratchpadDrawer />
+
+      {/* Session Completion Celebration Popup */}
+      <SessionCompletionModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        completedSessionsCount={timer.completedSessionsCount}
+        durationMinutes={lastDurationMins}
+      />
     </div>
   )
 }

@@ -7,8 +7,7 @@ import NotesList from "@/features/notes/components/NotesList";
 export default function NotesPage() {
   return (
     <DriveInitGuard>
-      {/* Height 100% of parent minus any padding, flex for side-by-side layout */}
-      <div className="flex h-full w-full overflow-hidden rounded-[2rem] border border-white/70 bg-white/60 backdrop-blur-md shadow-[0_30px_80px_-48px_rgba(47,36,24,0.7)]">
+      <div className="flex flex-col lg:flex-row h-full w-full min-w-0 overflow-hidden bg-[#FAF6F0]">
         <NotesSidebar />
         <NotesList />
       </div>

@@ -24,9 +24,9 @@ const statusOptions: Array<{ value: TaskStatus; label: string }> = [
 ];
 
 const priorityOptions: Array<{ value: TaskPriority; label: string }> = [
-  { value: "HIGH", label: "P1" },
-  { value: "MEDIUM", label: "P2" },
-  { value: "LOW", label: "P3" },
+  { value: "HIGH", label: "P1 - High" },
+  { value: "MEDIUM", label: "P2 - Medium" },
+  { value: "LOW", label: "P3 - Low" },
 ];
 
 function toDateTimeLocalValue(value?: string | null) {
@@ -123,9 +123,11 @@ export function TaskDetailsPanel({
     if (!spaceId) return;
 
     setIsSubmitting(true);
-
     try {
-      await onDelete({ taskId: task.id, spaceId });
+      await onDelete({
+        taskId: task.id,
+        spaceId,
+      });
       onClose();
     } finally {
       setIsSubmitting(false);
@@ -133,73 +135,74 @@ export function TaskDetailsPanel({
   };
 
   return (
-    <div className="absolute inset-0 z-30 flex justify-end">
+    <div className="fixed inset-0 z-50 flex justify-end">
+      {/* Mobile & Desktop Backdrop */}
       <button
         type="button"
         aria-label="Close task details"
         onClick={onClose}
-        className="absolute inset-0 bg-slate-950/20 backdrop-blur-[2px]"
+        className="absolute inset-0 bg-[#241C14]/40 backdrop-blur-sm transition-opacity"
       />
 
       <aside
         role="dialog"
         aria-modal="true"
         aria-label="Task details"
-        className="relative flex h-full w-full max-w-[30rem] flex-col border-l border-white/60 bg-[#fffdf8] shadow-2xl shadow-slate-900/10"
+        className="relative flex h-full w-full max-w-full sm:max-w-[28rem] flex-col border-l border-amber-900/10 bg-[#FFFDF9] shadow-2xl animate-in slide-in-from-right duration-200"
       >
-        <div className="flex items-start justify-between border-b border-[#eadfcd] px-5 py-4">
+        <div className="flex items-center justify-between border-b border-amber-900/10 px-4 py-3.5 sm:px-5 sm:py-4 bg-[#FFFDF9]/90 backdrop-blur-md">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#9f7f56]">
+            <p className="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-[#8C5217]">
               Task details
             </p>
-            <h3 className="mt-1 text-lg font-semibold text-[#2f2418]">Refine the plan</h3>
+            <h3 className="mt-0.5 text-base sm:text-lg font-extrabold text-[#241C14]">Refine the plan</h3>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full border border-[#e6dbc9] p-2 text-[#8c7151] transition hover:border-[#d0b38f] hover:text-[#2f2418]"
+            className="rounded-full border border-amber-900/10 bg-[#F5EAD9] p-1.5 sm:p-2 text-[#241C14] hover:bg-[#EADCC9] transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
-          <div className="flex-1 space-y-5 overflow-y-auto px-5 py-5">
-            <label className="block space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8c7151]">
+          <div className="flex-1 space-y-4 sm:space-y-5 overflow-y-auto px-4 py-4 sm:px-5 sm:py-5">
+            <label className="block space-y-1.5 sm:space-y-2">
+              <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-[#8C5217]">
                 Title
               </span>
               <input
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
-                placeholder="Review chapter 6 problems"
-                className="w-full rounded-2xl border border-[#e6dbc9] bg-white px-4 py-3 text-sm text-[#2f2418] outline-none transition focus:border-[#d0b38f] focus:ring-2 focus:ring-[#f5d9b7]"
+                placeholder="Review chapter notes"
+                className="w-full rounded-xl border border-amber-900/15 bg-[#FFFDF9] px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm text-[#241C14] font-medium outline-none transition focus:ring-2 focus:ring-amber-600"
               />
             </label>
 
-            <label className="block space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8c7151]">
-                Notes
+            <label className="block space-y-1.5 sm:space-y-2">
+              <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-[#8C5217]">
+                Notes & Context
               </span>
               <textarea
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
-                rows={5}
+                rows={4}
                 placeholder="Add context, links, or the exact outcome you want."
-                className="w-full rounded-2xl border border-[#e6dbc9] bg-white px-4 py-3 text-sm text-[#2f2418] outline-none transition focus:border-[#d0b38f] focus:ring-2 focus:ring-[#f5d9b7]"
+                className="w-full rounded-xl border border-amber-900/15 bg-[#FFFDF9] px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm text-[#241C14] font-medium outline-none transition focus:ring-2 focus:ring-amber-600"
               />
             </label>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="block space-y-2">
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8c7151]">
+            <div className="grid gap-3 sm:gap-4 grid-cols-2">
+              <label className="block space-y-1.5 sm:space-y-2">
+                <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-[#8C5217]">
                   State
                 </span>
                 <select
                   value={status}
                   onChange={(event) => setStatus(event.target.value as TaskStatus)}
-                  className="w-full rounded-2xl border border-[#e6dbc9] bg-white px-4 py-3 text-sm text-[#2f2418] outline-none transition focus:border-[#d0b38f] focus:ring-2 focus:ring-[#f5d9b7]"
+                  className="w-full rounded-xl border border-amber-900/15 bg-[#FFFDF9] px-3 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm text-[#241C14] font-bold outline-none transition focus:ring-2 focus:ring-amber-600"
                 >
                   {statusOptions.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -209,14 +212,14 @@ export function TaskDetailsPanel({
                 </select>
               </label>
 
-              <label className="block space-y-2">
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8c7151]">
+              <label className="block space-y-1.5 sm:space-y-2">
+                <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-[#8C5217]">
                   Priority
                 </span>
                 <select
                   value={priority}
                   onChange={(event) => setPriority(event.target.value as TaskPriority)}
-                  className="w-full rounded-2xl border border-[#e6dbc9] bg-white px-4 py-3 text-sm text-[#2f2418] outline-none transition focus:border-[#d0b38f] focus:ring-2 focus:ring-[#f5d9b7]"
+                  className="w-full rounded-xl border border-amber-900/15 bg-[#FFFDF9] px-3 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm text-[#241C14] font-bold outline-none transition focus:ring-2 focus:ring-amber-600"
                 >
                   {priorityOptions.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -227,43 +230,43 @@ export function TaskDetailsPanel({
               </label>
             </div>
 
-            <label className="block space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8c7151]">
+            <label className="block space-y-1.5 sm:space-y-2">
+              <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-[#8C5217]">
                 Schedule
               </span>
               <div className="relative">
-                <CalendarDays className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8c7151]" />
+                <CalendarDays className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8C5217]" />
                 <input
                   type="datetime-local"
                   value={dueDate}
                   onChange={(event) => setDueDate(event.target.value)}
-                  className="w-full rounded-2xl border border-[#e6dbc9] bg-white py-3 pl-11 pr-4 text-sm text-[#2f2418] outline-none transition focus:border-[#d0b38f] focus:ring-2 focus:ring-[#f5d9b7]"
+                  className="w-full rounded-xl border border-amber-900/15 bg-[#FFFDF9] py-2 sm:py-2.5 pl-10 pr-3 text-xs sm:text-sm text-[#241C14] font-semibold outline-none transition focus:ring-2 focus:ring-amber-600"
                 />
               </div>
             </label>
 
             <div className="space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8c7151]">
+              <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-[#8C5217]">
                 Project context
               </span>
-              <div className="rounded-2xl border border-[#e6dbc9] bg-[#fff7ed] p-4 text-sm text-[#5d4630]">
-                <div className="flex items-center gap-2 font-medium text-[#2f2418]">
-                  <FolderKanban className="h-4 w-4 text-[#9f7f56]" />
+              <div className="rounded-2xl border border-amber-900/10 bg-[#F5EAD9]/40 p-3.5 sm:p-4 text-xs sm:text-sm text-[#241C14]">
+                <div className="flex items-center gap-2 font-bold text-[#241C14]">
+                  <FolderKanban className="h-4 w-4 text-[#8C5217]" />
                   <span>{currentSpace?.name ?? task.space?.name ?? "Current space"}</span>
                 </div>
-                <p className="mt-1 text-xs text-[#8c7151]">
+                <p className="mt-1 text-[11px] sm:text-xs font-semibold text-[#8C5217]/70">
                   Keep the task scoped to the right study or work area.
                 </p>
 
                 {currentSpace?.subjects && currentSpace.subjects.length > 0 ? (
-                  <label className="mt-4 block space-y-2">
-                    <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8c7151]">
+                  <label className="mt-3 block space-y-1.5">
+                    <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-[#8C5217]">
                       Subject / project
                     </span>
                     <select
                       value={subjectId}
                       onChange={(event) => setSubjectId(event.target.value)}
-                      className="w-full rounded-2xl border border-[#e6dbc9] bg-white px-4 py-3 text-sm text-[#2f2418] outline-none transition focus:border-[#d0b38f] focus:ring-2 focus:ring-[#f5d9b7]"
+                      className="w-full rounded-xl border border-amber-900/15 bg-[#FFFDF9] px-3 py-2 text-xs sm:text-sm text-[#241C14] font-bold outline-none transition focus:ring-2 focus:ring-amber-600"
                     >
                       <option value="">No subject</option>
                       {currentSpace.subjects.map((subject) => (
@@ -278,13 +281,13 @@ export function TaskDetailsPanel({
             </div>
           </div>
 
-          <div className="border-t border-[#eadfcd] bg-white/80 px-5 py-4">
+          <div className="border-t border-amber-900/10 bg-[#FFFDF9] px-4 py-3.5 sm:px-5 sm:py-4">
             <div className="flex items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={handleDelete}
                 disabled={isSubmitting}
-                className="inline-flex items-center gap-2 rounded-full border border-[#e6cbc0] px-4 py-2 text-sm font-medium text-[#9f4b38] transition hover:border-[#d8ad9f] hover:bg-[#fff2ee] disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl border border-amber-900/10 bg-[#FDF4EE] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-bold text-[#B85B28] transition hover:bg-[#F7E2D3] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Trash2 className="h-4 w-4" />
                 Delete
@@ -293,7 +296,7 @@ export function TaskDetailsPanel({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center gap-2 rounded-full bg-[#2f6b5f] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#2f6b5f]/20 transition hover:bg-[#24564c] disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-gradient-to-r from-[#9E6524] to-[#754415] px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-bold text-white shadow-md shadow-amber-900/15 transition hover:from-[#8B561D] hover:to-[#64380E] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Save className="h-4 w-4" />
                 Save changes
