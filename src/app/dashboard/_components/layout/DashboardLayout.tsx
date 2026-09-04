@@ -3,6 +3,7 @@
 import { ReactNode, useEffect, useState } from "react"
 import Sidebar from "./Sidebar"
 import TopNavbar from "./TopNavbar"
+import CommandPalette from "@/components/command/CommandPalette"
 
 type Props = {
   children: ReactNode
@@ -80,6 +81,9 @@ export default function DashboardLayout({ children }: Props) {
           {children}
         </main>
       </div>
+
+      {/* Global Command Palette Modal */}
+      <CommandPalette />
     </div>
   )
 }
