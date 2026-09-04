@@ -617,7 +617,6 @@ export default function AISummaryPage() {
             </div>
           )}
         </div>
-      )}
     </div>
   )
 }

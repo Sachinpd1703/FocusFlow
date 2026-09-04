@@ -171,11 +171,11 @@ export default function DashboardPage() {
                 Create and manage your productivity instantly.
               </p>
             </div>
-            <div className="flex gap-3 mt-auto sm:mt-0">
-              <Button onClick={() => createNote("")} disabled={isCreatingNote} className="whitespace-nowrap">
+            <div className="flex gap-2.5 mt-auto sm:mt-0 sm:self-center shrink-0">
+              <Button onClick={() => createNote("")} disabled={isCreatingNote} className="whitespace-nowrap px-4 py-2.5 text-xs font-semibold">
                 {isCreatingNote ? "Creating..." : "Create Note"}
               </Button>
-              <Button variant="secondary" onClick={() => router.push("/dashboard/tasks")} className="whitespace-nowrap">
+              <Button variant="secondary" onClick={() => router.push("/dashboard/tasks")} className="whitespace-nowrap px-4 py-2.5 text-xs font-semibold">
                 Add Task
               </Button>
             </div>
@@ -201,7 +201,7 @@ export default function DashboardPage() {
                 router.push("/dashboard/workspace");
               }} className="whitespace-nowrap bg-[#FFFDF9] border border-amber-900/10 hover:bg-[#F5EAD9]">
                 View Workspace
-              </Button>
+              </button>
             </div>
           </div>
         </Card>

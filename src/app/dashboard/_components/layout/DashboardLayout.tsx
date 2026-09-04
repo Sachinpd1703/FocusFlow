@@ -44,12 +44,12 @@ export default function DashboardLayout({ children }: Props) {
   }
 
   return (
-    <div className="h-screen bg-[#FAF6F0] text-[#241C14] lg:flex overflow-hidden relative">
-      {/* Ambient Radial Soft Glows */}
+    <div className="h-screen bg-[#F8F9FC] text-[#17203A] lg:flex overflow-hidden relative">
+      {/* Animated Background Blobs */}
       <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 right-0 w-[40rem] h-[40rem] bg-gradient-to-b from-[#F5E6D3]/60 via-[#F7EFE5]/30 to-transparent rounded-full blur-3xl opacity-70 animate-pulse" />
-        <div className="absolute bottom-0 left-0 w-[35rem] h-[35rem] bg-[#F3E2CE]/40 rounded-full blur-3xl opacity-60 animate-pulse-delayed" />
-        <div className="absolute top-1/3 left-1/3 w-[30rem] h-[30rem] bg-gradient-to-tr from-[#F5EAD9]/40 to-transparent rounded-full blur-3xl opacity-50" style={{ animationDelay: "1.5s" }} />
+        <div className="absolute top-0 right-0 w-[30rem] h-[30rem] bg-gradient-to-bl from-indigo-200/15 to-transparent rounded-full blur-3xl opacity-40 animate-pulse" />
+        <div className="absolute bottom-0 left-0 w-[30rem] h-[30rem] bg-gradient-to-tr from-violet-200/15 to-transparent rounded-full blur-3xl opacity-40 animate-pulse-delayed" />
+        <div className="absolute top-1/3 left-1/3 w-[35rem] h-[35rem] bg-gradient-to-tr from-blue-200/10 to-transparent rounded-full blur-3xl opacity-30 animate-pulse" style={{ animationDelay: "1.5s" }} />
       </div>
 
       {/* Main Sidebar (Desktop + Mobile Drawer) */}
