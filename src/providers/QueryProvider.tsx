@@ -22,7 +22,9 @@ export default function QueryProvider({ children }: { children: React.ReactNode 
   return (
     <QueryClientProvider client={queryClient}>
       {children}
-      <ReactQueryDevtools initialIsOpen={false} />
+      <div className="fixed bottom-4 right-6 z-50">
+        <ReactQueryDevtools initialIsOpen={false} buttonPosition="relative" />
+      </div>
     </QueryClientProvider>
   );
 }

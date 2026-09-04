@@ -15,10 +15,10 @@ export default function Card({
   return (
     <div
       className={clsx(
-        "bg-white rounded-xl border border-neutral-200 shadow-sm",
+        "bg-white rounded-2xl border border-slate-100/80 shadow-sm",
         "p-6",
         "transition-all duration-300 ease-out",
-        "hover:shadow-lg hover:border-neutral-300 hover:scale-101",
+        "hover:shadow-md hover:border-slate-200/50 hover:scale-[1.01]",
         "cursor-pointer",
         className
       )}

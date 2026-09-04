@@ -31,7 +31,7 @@ export default function Button({
           "text-[#8C5217] hover:bg-[#F5EAD9]/60 hover:text-[#241C14]":
             variant === "ghost",
         },
-        "px-4 py-2",
+        "px-4 py-2.5",
         className
       )}
       {...props}
