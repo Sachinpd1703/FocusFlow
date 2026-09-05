@@ -60,8 +60,8 @@ export default function Hero() {
         <Sparkles className="w-5 h-5" />
       </div>
 
-      {/* Connecting Golden Glowing SVG Curve Line (Desktop) */}
-      <div className="absolute inset-0 z-0 pointer-events-none hidden lg:block overflow-hidden">
+      {/* Connecting Golden Glowing SVG Curve Line (Visible on Mobile & Desktop) */}
+      <div className="absolute inset-0 z-0 pointer-events-none block overflow-hidden">
         <svg className="w-full h-full" viewBox="0 0 1440 900" fill="none">
           {/* Main Curved Line */}
           <path
@@ -106,11 +106,11 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Hero Content Grid (Left Card - Center Text - Right Card) */}
+        {/* Hero Content Grid (Laptop-Style 3-Column Layout Across All Screens) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
           {/* LEFT FLOATING WIDGETS COLUMN */}
-          <div className="lg:col-span-3 flex flex-col items-center lg:items-start gap-6 z-20">
+          <div className="order-2 lg:order-1 lg:col-span-3 flex flex-col items-center lg:items-start gap-6 z-20">
             {/* Card 1: Today's Focus */}
             <div className="bg-[#FFFDF9]/90 backdrop-blur-md border border-amber-900/10 rounded-2xl p-5 shadow-[0_16px_40px_rgba(120,80,30,0.08)] w-full max-w-[270px] -rotate-2 hover:rotate-0 transition-all duration-300 hover:shadow-xl">
               <div className="flex items-center gap-2.5 mb-4">
@@ -173,7 +173,7 @@ export default function Hero() {
           </div>
 
           {/* CENTER HERO COPY & ACTIONS */}
-          <div className="lg:col-span-6 text-center space-y-6 z-10 px-2 sm:px-4">
+          <div className="order-1 lg:order-2 lg:col-span-6 text-center space-y-6 z-10 px-2 sm:px-4">
             {/* Headline */}
             <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-[#231A12] tracking-tight leading-[1.08] select-none">
               <span>You have tasks.</span>
@@ -205,7 +205,7 @@ export default function Hero() {
             <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
               <a
                 href="/login"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#9E6524] to-[#754415] px-7 py-3.5 text-base font-bold text-white shadow-xl shadow-amber-900/20 hover:from-[#8B561D] hover:to-[#64380E] hover:scale-[1.03] transition-all active:scale-95"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#9E6524] to-[#754415] px-7 py-3.5 text-base font-bold text-white shadow-xl shadow-amber-900/20 hover:from-[#8B561D] hover:to-[#64380E] hover:scale-[1.03] transition-all active:scale-95 min-h-[48px]"
               >
                 <span>Get started</span>
                 <ArrowRight className="w-5 h-5" />
@@ -213,7 +213,7 @@ export default function Hero() {
 
               <button
                 type="button"
-                className="inline-flex items-center gap-2.5 rounded-full bg-white/90 border border-amber-900/10 px-7 py-3.5 text-base font-bold text-[#231A12] shadow-sm hover:bg-white hover:shadow-md hover:scale-[1.03] transition-all active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-2.5 rounded-full bg-white/90 border border-amber-900/10 px-7 py-3.5 text-base font-bold text-[#231A12] shadow-sm hover:bg-white hover:shadow-md hover:scale-[1.03] transition-all active:scale-95 min-h-[48px] cursor-pointer"
               >
                 <div className="w-5 h-5 rounded-full bg-[#231A12] flex items-center justify-center text-white">
                   <Play className="w-2.5 h-2.5 fill-white ml-0.5" />
@@ -244,7 +244,7 @@ export default function Hero() {
           </div>
 
           {/* RIGHT FLOATING WIDGETS COLUMN */}
-          <div className="lg:col-span-3 flex flex-col items-center lg:items-end gap-6 z-20">
+          <div className="order-3 lg:order-3 lg:col-span-3 flex flex-col items-center lg:items-end gap-6 z-20">
             {/* Card 1: AI Study Plan */}
             <div className="relative overflow-hidden bg-[#FFFDF9]/90 backdrop-blur-md border border-amber-900/10 rounded-2xl p-5 shadow-[0_16px_40px_rgba(120,80,30,0.08)] w-full max-w-[270px] rotate-2 hover:rotate-0 transition-all duration-300 hover:shadow-xl">
               {/* Background Concentric SVG Rings */}
