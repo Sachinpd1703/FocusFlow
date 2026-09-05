@@ -3,7 +3,8 @@
 import Link from "next/link"
 import { Dispatch, SetStateAction } from "react"
 import { usePathname } from "next/navigation"
-import { Menu, X } from "lucide-react"
+import { Menu, X, Search } from "lucide-react"
+import { triggerCommandPalette } from "@/components/command/useCommandPalette"
 
 type Props = {
   collapsed: boolean
@@ -56,10 +57,20 @@ export default function TopNavbar({
         </div>
 
         <div className="flex items-center gap-2 sm:gap-4">
-          {/* AI Search Pill */}
-          <div className="hidden md:flex items-center bg-[#F5EAD9]/50 border border-amber-900/10 px-3.5 py-1.5 rounded-full text-xs font-bold text-[#8C5217] hover:bg-[#F5EAD9]/80 transition-colors cursor-text">
-            Search or ask AI...
-          </div>
+          {/* Interactive Command Palette Search Button */}
+          <button
+            type="button"
+            onClick={triggerCommandPalette}
+            className="flex items-center gap-2.5 bg-[#F5EAD9]/60 hover:bg-[#F5EAD9] border border-amber-900/15 px-3.5 py-1.5 rounded-full text-xs font-bold text-[#8C5217] transition-all shadow-2xs group active:scale-95"
+            title="Open Command Palette (Cmd+K)"
+          >
+            <Search className="w-3.5 h-3.5 text-[#D99A43] group-hover:scale-110 transition-transform" />
+            <span className="hidden sm:inline">Search or command...</span>
+            <span className="sm:hidden">Search...</span>
+            <kbd className="hidden md:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-extrabold text-[#8C5217] bg-[#FFFDF9] border border-amber-900/15 rounded-md shadow-2xs">
+              ⌘K
+            </kbd>
+          </button>
 
           <Link
             href="/dashboard/tasks/global?filter=today"
